@@ -1388,7 +1388,7 @@ function scMainBtn(){ var d=S.sc.data, st=scMainState();
 function scMenu(){
   var d=S.sc.data, st=scMainState(), has=scShiftCount()>0;
   var it=function(a,t,sub,cls){ return '<button type="button" role="menuitem" class="sc-ddi'+(cls?' '+cls:'')+'" data-sc="'+a+'"><b>'+t+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</button>'; };
-  var h=it('gen', has?'Generate again':'Generate','From everyone’s set schedule');
+  var h=it('gen', has?'Generate again':'Generate','Set schedules first, then fills open shifts');
   h+=it('copy','Copy last week')+it('tpls','Templates…')+it('fill','Fill a room…');
   if(d.unpublished && scHasPub()) h+='<hr>'+it('discard','Discard changes','Back to what was last published');
   if(st==='publish' && scHasPub()) h+=it('unpublish','Unpublish');
@@ -1790,7 +1790,7 @@ function suRoomEdit(){
   h+='<label class="sc-rep"><input type="checkbox" id="su-ractive"'+(r.active?' checked':'')+'> In use (uncheck to retire it; past weeks keep it)</label>';
   }
   if(tab==='shifts'){ if(r.key){
-    h+='<div class="sc-pres-h" style="margin-top:0">Standard shifts</div><div class="help" style="margin:0 0 6px">“Needed” is how many people that shift needs each day. When you Generate, any needed shift nobody’s set schedule covers becomes an open shift. 0 means it’s just a quick pick.</div>'+
+    h+='<div class="sc-pres-h" style="margin-top:0">Standard shifts</div><div class="help" style="margin:0 0 6px">“Needed” is how many people that shift needs each day. When you Generate, a needed shift nobody’s set schedule covers goes to someone without a set schedule who can work it; if no one can, it’s an open shift. 0 means it’s just a quick pick.</div>'+
       (pre.length?'<div class="sc-list">'+pre.map(function(x){ return '<div class="sc-li"><span class="grow"><b>'+scT(x.s)+'–'+scT(x.e)+'</b></span><span class="sc-step" role="group" aria-label="People needed each day"><button type="button" data-su="pneed" data-id="'+esc(x.id)+'" data-v="'+Math.max(0,(x.need||0)-1)+'" aria-label="Fewer"'+((x.need||0)?'':' disabled')+'>−</button><span><b>'+(x.need||0)+'</b><small>needed</small></span><button type="button" data-su="pneed" data-id="'+esc(x.id)+'" data-v="'+((x.need||0)+1)+'" aria-label="More">+</button></span><button type="button" class="sc-x" data-su="pdel" data-id="'+esc(x.id)+'" aria-label="Remove '+scT(x.s)+' to '+scT(x.e)+'">×</button></div>'; }).join('')+'</div>':'<div class="help" style="margin:0 0 6px">None yet.</div>')+
       '<div class="sc-blk" style="border:0"><input type="time" step="300" id="su-ps" aria-label="Start" value="07:00"><span>to</span><input type="time" step="300" id="su-pe" aria-label="End" value="17:00"><button type="button" class="pill" data-su="padd" style="grid-column:1 / 3">+ Add this shift</button></div>';
   } else h+='<div class="help">Save the room first, then add its standard shifts.</div>'; }
@@ -2047,7 +2047,7 @@ function schedClick(t){
   if(a==='menuclose'){ S.sc.menu=false; render(); return; }
   if(a==='fill'){ S.sc.menu=false; S.sc.bld={ room:null, days:SC_DAYS.map(function(x){ return x[0]; }) }; render(); return; }
   if(a==='gen' || (a==='main' && t.getAttribute('data-st')==='generate')){
-    if(scShiftCount() && !confirm('Generate this week again? Everyone with a set schedule gets it back, and open shifts are worked out again. People without a set schedule keep what they have.')) return;
+    if(scShiftCount() && !confirm('Generate this week again? Everyone with a set schedule gets it back, and open shifts are worked out again. People without a set schedule keep what they have and can be given open shifts.')) return;
     t.disabled=true; S.sc.menu=false; scPost({ action:'sched_generate', center:S.sc.center, week:S.sc.week }).then(scApply); return; }
   if(a==='main'){ a=t.getAttribute('data-st'); }
   if(a==='clear'){ S.sc.menu=false; render(); if(!confirm('Clear every shift this week, including open shifts?')) return; scPost({ action:'sched_clear', center:S.sc.center, week:S.sc.week }).then(scApply); return; }
