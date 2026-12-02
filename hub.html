@@ -38,6 +38,7 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .wbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:#fff;color:#c4211a;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.wbtn.ghost{background:none;color:#fff}.wbtn:disabled{opacity:.6}
 .wait.live .k2:first-child{margin-top:0}.wait.live .k2{font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.85}.wait.live{display:flex!important;align-items:flex-end;gap:16px}.wait.live .wtext{flex:1;min-width:0;align-self:center}.wait.live .wside{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}.wait.live .wacts{display:flex;gap:8px;margin:0}.wic{width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#fff;color:#c4211a;display:grid;place-items:center;cursor:pointer;padding:0}.wic svg{width:22px;height:22px}.wic.ghost{background:transparent;color:#fff}.wic.ok{background:#1f9d45;border-color:#1f9d45;color:#fff}.wic:disabled{opacity:.6}.wait.live .wfoot{display:flex;justify-content:flex-end;margin:0}
 .wnav{display:flex;align-items:center;gap:6px;margin-left:auto}.wch{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer}.wch svg{width:18px;height:18px}.wch:disabled{opacity:.35;cursor:default}
+.sc-offer{display:inline-block;margin-top:4px;border:1px solid var(--blue,#0a66ff);color:var(--blue,#0a66ff);background:transparent;border-radius:999px;font:600 11px/1.2 inherit;padding:4px 8px;cursor:pointer;white-space:nowrap}.sc-offer.on{background:var(--blue,#0a66ff);color:#fff}
 .wait.live .wic{width:36px;height:36px;border:0;background:rgba(255,255,255,.18);color:#fff}.wait.live .wic svg{width:18px;height:18px}.wait.live .wic.ok{background:#1f9d45;color:#fff}
 .wtap{display:block;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}.wtap:active{opacity:.75}
 .wdots{display:flex;gap:6px;padding:0 2px}.wdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.wdots i.on{background:#fff}.wcount{font-size:13px;font-weight:600;padding:0 4px}
@@ -643,9 +644,9 @@ function schedTaskClick(t){
   var wk=scIso(scMonday(new Date())), again=function(r){ if(r&&r.ok){ if(r.message) toast(r.message); signAt=0; signFetch(); } else { t.disabled=false; toast((r&&r.error)||'That didn’t work.'); } };
   if(a==='go'){ scInit(); S.sc.center=x.center; S.sc.week=x.week; S.sc.su=null; setView('sched'); scLoad(); return; }
   if(a==='nudge'){ t.disabled=true; scPost({ action:'sched_nudge', center:x.center, week:x.week }).then(function(r){ if(r&&r.ok){ toast(r.message||'Sent.'); S.signs=r.signs||S.signs; S.stasks=r.tasks||[]; render(); } else again(r); }); return; }
-  if(a==='deny' && !confirm('Deny this request? They’ll get an alert.')) return;
+  if(a==='deny' && !confirm(x.type==='offer'?'Say no? Their open shifts won’t be offered to your staff.':'Deny this request? They’ll get an alert.')) return;
   t.disabled=true; S.stasks=S.stasks.filter(function(y){ return y!==x; });
-  scPost({ action:x.type==='toff'?'sched_toff_decide':'sched_req_decide', center:x.center, week:wk, id:x.id, decision:a==='deny'?'deny':'approve' }).then(function(r){ render(); again(r); }); }
+  scPost({ action:x.type==='toff'?'sched_toff_decide':x.type==='offer'?'sched_offer_decide':'sched_req_decide', center:x.center, week:x.week||wk, id:x.id, decision:a==='deny'?'deny':'approve' }).then(function(r){ render(); again(r); }); }
 function signBannerClick(t){
   var k=(t.getAttribute('data-sign')||t.getAttribute('data-signx')).split('|'), x=(S.signs||[]).find(function(y){ return y.center===k[0] && y.start===k[1]; }); if(!x) return;
   var save=function(action){ scPost({ action:action, center:x.center, date:x.start }).then(function(r){ if(r&&r.ok){ S.signs=r.signs||[]; render(); } else toast((r&&r.error)||'That didn’t save.'); }); };
@@ -678,7 +679,7 @@ function waitTasks(needs){
       s:hrs1(hrs)+' hrs of overtime '+(o.preview?'scheduled next week':'projected this week')+' · '+g.slice(0,4).map(function(p){ return nm(p)+' '+hrs1(p.projected); }).join(', ')+(g.length>4?' +'+(g.length-4)+' more':'')+at(c),
       tap:'data-go="overtime"' }); });
   (S.stasks||[]).filter(function(x){ return x.k!=='OVERTIME' && (!S.center || S.center==='all' || x.center===S.center); }).forEach(function(x){
-    var k=esc(x.key), acts = x.type==='toff'||x.type==='req' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
+    var k=esc(x.key), acts = x.type==='toff'||x.type==='req'||x.type==='offer' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
       : x.type==='nudge' ? '<button type="button" class="wic" data-stask="nudge" data-key="'+k+'" aria-label="Send them a reminder" title="Send them a reminder">'+SEND+'</button>'
       : '';
     t.push({ key:x.key, k:x.k, b:x.b, s:x.s+at(x.center), acts:acts, tap:acts?'':'data-stask="go" data-key="'+k+'"' }); });
@@ -1381,6 +1382,11 @@ function scShiftCount(){ return ((S.sc.data&&S.sc.data.rows)||[]).reduce(functio
 function scOn(hex){ var m=/^#?([0-9a-f]{6})$/i.exec(hex||''); if(!m) return '#fff'; var n=parseInt(m[1],16), y=(0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255; return y>0.6?'#1d1d1f':'#fff'; }
 function scDayKey(days){ return SC_ALL_DAYS.map(function(k){ return ((days||{})[k]||[]).map(function(x){ return x.s+'-'+x.e+'-'+x.p+'-'+(x.d||[]).join('+')+'-'+(x.n||''); }).join(','); }).join('|'); }
 function scChg(){ var out={ people:0, open:false }; ((S.sc.data&&S.sc.data.rows)||[]).forEach(function(r){ if(scDayKey(r.days)===scDayKey(r.published)) return; if(r.staffId==='open') out.open=true; else out.people++; }); return out; }
+// Offer this week's posted open shifts to the other center's staff (their manager approves first).
+function scOfferBtn(){ var d=S.sc.data||{}, o=d.offer, to=d.offerTo==='BV'?'Brandon':'Sioux Falls';
+  if(scRO()) return o&&o.status==='Approved'?'<small>Offered to '+to+'</small>':'<small>Anyone can pick up</small>';
+  var lab=!o||o.status==='Denied'?'Offer to '+to:o.status==='Pending'?'Waiting on '+to:'Offered to '+to;
+  return '<button type="button" class="sc-offer'+(o&&o.status==='Approved'?' on':'')+'" data-sc="offer">'+esc(lab)+'</button>'+(o&&o.status==='Denied'?'<small>'+esc(to)+' said no</small>':''); }
 function scMainState(){ var d=S.sc.data; if(d.unpublished) return 'publish'; if(scHasPub()) return 'unpublish'; return scShiftCount()?'publish':'generate'; }
 function scMainBtn(){ var d=S.sc.data, st=scMainState();
   var cg=scChg(), lab=st==='generate'?'Generate':st==='unpublish'?'Unpublish':'Publish'+(cg.people?' ('+cg.people+')':'');
@@ -1593,7 +1599,7 @@ function schedView(){
       var msg=p.name+' is scheduled '+h2(tot/60)+' hours this week, '+h2((tot-2400)/60)+' over 40. That includes '+h2(oth/60)+' hours at '+oc+'.';
       warn='<button type="button" class="sc-warn" data-sc="info" data-msg="'+esc(msg)+'" aria-label="Overtime includes hours at '+oc+'">!</button>'; }
     var sub;
-    if(p.open) sub='<small>Anyone can pick up</small>';
+    if(p.open) sub=scOfferBtn();
     else { var pay=scPay(p,tot); if(pay!=null) payTot+=pay;
       sub=p.payType==='salaried'?'':'<span class="sc-sub"><small>'+(p.payType==='salaried'?'Salaried':pay!=null?scMoney(pay):'')+'</small><small class="sc-hr">'+(p.payType==='salaried'?h2(tot/60):(tot/60>=50?'<span class="ot-red">'+h2(tot/60)+'</span>':otSplit({ projected:tot/60 })))+'</small>'+warn+'</span>'+
         ''; }
@@ -2050,6 +2056,11 @@ function schedClick(t){
     if(scShiftCount() && !confirm('Generate this week again? Everyone with a set schedule gets it back, and open shifts are worked out again. People without a set schedule keep what they have and can be given open shifts.')) return;
     t.disabled=true; S.sc.menu=false; scPost({ action:'sched_generate', center:S.sc.center, week:S.sc.week }).then(scApply); return; }
   if(a==='main'){ a=t.getAttribute('data-st'); }
+  if(a==='offer'){ var od=S.sc.data||{}, oo=od.offer, oto=od.offerTo==='BV'?'Brandon':'Sioux Falls';
+    if(oo && (oo.status==='Pending'||oo.status==='Approved')){ if(!confirm(oo.status==='Pending'?'Take back the request to '+oto+'?':'Stop offering this week’s open shifts to '+oto+' staff? Pick-ups already asked for stay.')) return;
+      scPost({ action:'sched_offer', op:'withdraw', center:S.sc.center, week:S.sc.week }).then(scApply); return; }
+    if(!confirm('Offer this week’s open shifts to '+oto+' staff?\n\n'+oto+'’s manager approves first. Then their staff can ask to pick them up, and both managers approve each pick-up.')) return;
+    t.disabled=true; scPost({ action:'sched_offer', center:S.sc.center, week:S.sc.week }).then(scApply); return; }
   if(a==='clear'){ S.sc.menu=false; render(); if(!confirm('Clear every shift this week, including open shifts?')) return; scPost({ action:'sched_clear', center:S.sc.center, week:S.sc.week }).then(scApply); return; }
   if(a==='toopen'){ S.sc.toOpen=true; S.sc.toa=null; render(); scToLoad(); return; }
   if(a==='toclose'){ S.sc.toOpen=false; scLoad(); return; }
@@ -2263,12 +2274,13 @@ function scOffChips(id, day){ return scOffOn(id,day).map(function(o){ var lab=o.
 function myBlockLine(b){ var p=myPos(b.p); return '<span class="my-bl" style="--c:'+p.color+'"><b>'+scT(b.s)+'–'+scT(b.e)+'</b> '+esc(p.name)+'</span>'; }
 function myReqSection(d){
   var h='', today=scIso(new Date());
-  if((d.open||[]).length){ h+='<div class="grp">Open shifts you can pick up</div><div class="card">'+d.open.map(function(o,i){ return '<div class="set"><span class="grow"><span style="font-weight:600;display:block">'+esc(toNice(o.date))+'</span><span class="sm">'+myBlockLine(o.block)+'</span></span>'+(o.asked?'<span class="to-st to-pending">Asked</span>':'<button type="button" class="pill go" data-my="pick" data-i="'+i+'">Pick up</button>')+'</div>'; }).join('')+'</div>'; }
+  if((d.open||[]).length){ h+='<div class="grp">Open shifts you can pick up</div><div class="card">'+d.open.map(function(o,i){ return '<div class="set"><span class="grow"><span style="font-weight:600;display:block">'+esc(toNice(o.date))+(o.center?' <span class="to-st to-pending" style="margin-left:4px">At '+(o.center==='BV'?'Brandon':'Sioux Falls')+'</span>':'')+'</span><span class="sm">'+myBlockLine(o.block)+'</span></span>'+(o.asked?'<span class="to-st to-pending">Asked</span>':'<button type="button" class="pill go" data-my="pick" data-i="'+i+'">Pick up</button>')+'</div>'; }).join('')+'</div>'; }
   var rq=d.requests||[];
   if(rq.length){ h+='<div class="grp">Shift requests</div><div class="card">'+rq.map(function(r){
       var what=r.type==='pickup'?'You asked to pick up':r.mine?'You asked '+esc(r.other)+' to take':esc(r.other)+' asked you to take';
       var back=r.back?'<span class="sm">'+(r.mine?'You’d take their ':'You’d give them your ')+esc(toNice(scIso(scDate(r.week, SC_DAYS.findIndex(function(x){ return x[0]===r.back.day; })))))+' '+myBlockLine(r.back)+'</span>':'';
-      var st=r.status==='Pending'?(r.mine?'Waiting on '+esc(r.other):'Needs your answer'):r.status==='Accepted'?'Waiting on your manager':r.status;
+      var st=r.status==='Pending'?(r.mine?'Waiting on '+esc(r.other):'Needs your answer'):r.status==='Accepted'?(r.center?'Waiting on both managers':'Waiting on your manager'):r.status;
+      if(r.center) st+=' · at '+(r.center==='BV'?'Brandon':'Sioux Falls');
       var act=!r.mine&&r.status==='Pending'?'<span class="to-btns"><button type="button" class="pill" data-my="swno" data-id="'+esc(r.id)+'">No</button><button type="button" class="pill go" data-my="swyes" data-id="'+esc(r.id)+'">Yes</button></span>':(r.mine&&(r.status==='Pending'||r.status==='Accepted')?'<button type="button" class="link" data-my="rqcancel" data-id="'+esc(r.id)+'" style="color:#b3261e">Cancel</button>':toStatus(r.status==='Approved'?'Approved':r.status==='Declined'||r.status==='Denied'?'Denied':r.status));
       return '<div class="set"><span class="grow"><span class="sm">'+what+'</span><span style="font-weight:600;display:block">'+esc(toNice(r.date))+' '+myBlockLine(r.block)+'</span>'+back+'<span class="sm">'+st+'</span></span>'+act+'</div>'; }).join('')+'</div>'; }
   return h;
@@ -2352,7 +2364,7 @@ function myClick(t){
   var myAct=function(o,ok){ return scPost(Object.assign({ week:myWeek() }, o)).then(function(r){ if(r&&r.ok){ M.data=r; if(ok) ok(); toast(r.message||'Done.'); } else toast((r&&r.error)||'That didn’t work.'); render(); return r; }); };
   if(a==='swsend'){ var w=M.swap, bk=w.back!=null&&w.opts?w.opts[w.back]:null; t.disabled=true; t.textContent='Asking…';
     scPost({ action:'sched_swap_ask', week:myWeek(), day:w.day, block:w.block, to:w.to, back:bk?{ day:bk.day, s:bk.b.s, e:bk.b.e, p:bk.b.p }:null }).then(function(r){ if(r&&r.ok){ M.data=r; M.swap=null; toast(r.message); } else { w.err=(r&&r.error)||'That didn’t work.'; } render(); }); return; }
-  if(a==='pick'){ var o=M.data.open[+t.getAttribute('data-i')]; if(!confirm('Ask to pick up '+toNice(o.date)+', '+scT(o.block.s)+'–'+scT(o.block.e)+'?')) return; t.disabled=true; myAct({ action:'sched_pickup', day:o.day, block:o.block }); return; }
+  if(a==='pick'){ var o=M.data.open[+t.getAttribute('data-i')]; if(!confirm('Ask to pick up '+toNice(o.date)+', '+scT(o.block.s)+'–'+scT(o.block.e)+(o.center?' at '+(o.center==='BV'?'Brandon':'Sioux Falls')+'? Both managers approve it.':'?'))) return; t.disabled=true; myAct({ action:'sched_pickup', day:o.day, block:o.block, center:o.center||'' }); return; }
   if(a==='swyes'||a==='swno'){ t.disabled=true; myAct({ action:'sched_swap_answer', id:t.getAttribute('data-id'), accept:a==='swyes' }); return; }
   if(a==='rqcancel'){ if(!confirm('Cancel this request?')) return; myAct({ action:'sched_req_cancel', id:t.getAttribute('data-id') }); return; }
   if(a==='toask'){ var T0=M.to||{}, nx=T0.first&&T0.first>scIso(new Date())?T0.first:scIso(scDate(scIso(new Date()),1)); for(var gi=0;gi<7&&[0,6].indexOf(scDate(nx).getDay())>=0;gi++) nx=scIso(scDate(nx,1)); M.req={ type:'', start:nx, end:nx, from:'13:00', to:'18:00', hours:'8', reason:'', note:'' }; render(); return; }
