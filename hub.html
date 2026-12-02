@@ -779,13 +779,13 @@ function overtimeMgrView(o){
   });
   return h;
 }
-// Projected hours as one number with the part over 40 in red: 49.92 → 4 + 9.92, 40.02 → 40 + .02.
+// Projected hours as one number with the part over 40 in red: 49.92 → 4 + 9.92, 40.02 → 40 + .02; 50 and up is all red.
 function otSplit(p){
   var s=h2(p.projected), ov=Number(p.over)||Math.max(0,(Number(p.projected)||0)-40);
   if(!(ov>0)) return esc(s);
   var o=h2(ov); if(ov<1) o=o.replace(/^0/,'');
   if(s.length>o.length && s.slice(-o.length)===o) return esc(s.slice(0,-o.length))+'<span class="ot-red">'+esc(o)+'</span>';
-  return esc(s)+'<span class="ot-over">+'+esc(h2(ov))+'</span>';
+  return '<span class="ot-red">'+esc(s)+'</span>'; // 50 or more: the whole number is red
 }
 // Mon–Fri squares: bold = hours clocked, italic = still scheduled, outlined red = the day they pass 40.
 function otDays(p){
