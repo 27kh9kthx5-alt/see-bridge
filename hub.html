@@ -664,7 +664,18 @@ function waitTasks(needs){
     return { key:'sign:'+x.center+'|'+x.start, k:'SCHEDULE', b:x.title, s:'Print the door sign · closed '+wd+at(x.center),
       acts:'<button type="button" class="wic" data-sign="'+x.center+'|'+x.start+'" aria-label="Print the sign" title="Print the sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>' }; });
   var SEND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
-  (S.stasks||[]).filter(function(x){ return !S.center || S.center==='all' || x.center===S.center; }).forEach(function(x){
+  // Overtime: one card per center from the nightly Overtime report (hours clocked + still scheduled), same numbers as the report.
+  var o=S.data && S.data.overtime;
+  if(o && !o.none && o.runAt && Date.now()-Date.parse(o.runAt)<4*864e5) otCenters().forEach(function(c){
+    var s=o.centers[c]||{}; if(s.ran===false) return;
+    var g=(s.people||[]).filter(otGoing).sort(function(a,b){ return (b.projected||0)-(a.projected||0); }); if(!g.length) return;
+    var fn=function(n){ return String(n||'').trim().split(/\s+/)[0]; }, cnt={}; (s.people||[]).forEach(function(p){ var f=fn(p.name); cnt[f]=(cnt[f]||0)+1; });
+    var nm=function(p){ var w=String(p.name||'').trim().split(/\s+/), f=w[0]; return cnt[f]>1&&w.length>1 ? f+' '+w[w.length-1].charAt(0)+'.' : f; };
+    var hrs=s.otHours!=null ? s.otHours : g.reduce(function(n,p){ return n+Math.max(0,(p.projected||0)-40); },0);
+    t.push({ key:'otr:'+c, k:'OVERTIME', b:(g.length===1?'1 person':g.length+' people')+' over 40 hours',
+      s:hrs1(hrs)+' hrs of overtime '+(o.preview?'scheduled next week':'projected this week')+' · '+g.slice(0,4).map(function(p){ return nm(p)+' '+hrs1(p.projected); }).join(', ')+(g.length>4?' +'+(g.length-4)+' more':'')+at(c),
+      acts:'<button type="button" class="wic" data-go="overtime" aria-label="Open the overtime report" title="Open the overtime report">'+svg('chev')+'</button>' }); });
+  (S.stasks||[]).filter(function(x){ return x.k!=='OVERTIME' && (!S.center || S.center==='all' || x.center===S.center); }).forEach(function(x){
     var k=esc(x.key), acts = x.type==='toff'||x.type==='req' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
       : x.type==='nudge' ? '<button type="button" class="wic" data-stask="nudge" data-key="'+k+'" aria-label="Send them a reminder" title="Send them a reminder">'+SEND+'</button>'
       : x.k==='OVERTIME' ? '<button type="button" class="wic" data-go="overtime" aria-label="Open the overtime report" title="Open the overtime report">'+svg('chev')+'</button>'
