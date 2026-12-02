@@ -667,6 +667,7 @@ function waitTasks(needs){
   (S.stasks||[]).filter(function(x){ return !S.center || S.center==='all' || x.center===S.center; }).forEach(function(x){
     var k=esc(x.key), acts = x.type==='toff'||x.type==='req' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
       : x.type==='nudge' ? '<button type="button" class="wic" data-stask="nudge" data-key="'+k+'" aria-label="Send them a reminder" title="Send them a reminder">'+SEND+'</button>'
+      : x.k==='OVERTIME' ? '<button type="button" class="wic" data-go="overtime" aria-label="Open the overtime report" title="Open the overtime report">'+svg('chev')+'</button>'
       : '<button type="button" class="wic" data-stask="go" data-key="'+k+'" aria-label="Open the schedule" title="Open the schedule">'+svg('chev')+'</button>';
     t.push({ key:x.key, k:x.k, b:x.b, s:x.s+at(x.center), acts:acts }); });
   needs.forEach(function(x){ var kn=(KIND[x.kind]||{}).name||'';
