@@ -38,6 +38,8 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .wbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:#fff;color:#c4211a;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.wbtn.ghost{background:none;color:#fff}.wbtn:disabled{opacity:.6}
 .wait.live .k2:first-child{margin-top:0}.wait.live .k2{font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.85}.wait.live{display:flex!important;align-items:flex-end;gap:16px}.wait.live .wtext{flex:1;min-width:0;align-self:center}.wait.live .wside{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}.wait.live .wacts{display:flex;gap:8px;margin:0}.wic{width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#fff;color:#c4211a;display:grid;place-items:center;cursor:pointer;padding:0}.wic svg{width:22px;height:22px}.wic.ghost{background:transparent;color:#fff}.wic.ok{background:#1f9d45;border-color:#1f9d45;color:#fff}.wic:disabled{opacity:.6}.wait.live .wfoot{display:flex;justify-content:flex-end;margin:0}
 .wnav{display:flex;align-items:center;gap:6px;margin-left:auto}.wch{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer}.wch svg{width:18px;height:18px}.wch:disabled{opacity:.35;cursor:default}
+.wait.live .wic{width:36px;height:36px;border:0;background:rgba(255,255,255,.18);color:#fff}.wait.live .wic svg{width:18px;height:18px}.wait.live .wic.ok{background:#1f9d45;color:#fff}
+.wtap{display:block;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}.wtap:active{opacity:.75}
 .wdots{display:flex;gap:6px;padding:0 2px}.wdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.wdots i.on{background:#fff}.wcount{font-size:13px;font-weight:600;padding:0 4px}
 .wait.calm{background:var(--card);color:var(--ink);cursor:default}
 .wait .k{font-size:13px;color:#fff;font-weight:500}
@@ -674,26 +676,24 @@ function waitTasks(needs){
     var hrs=s.otHours!=null ? s.otHours : g.reduce(function(n,p){ return n+Math.max(0,(p.projected||0)-40); },0);
     t.push({ key:'otr:'+c, k:'OVERTIME', b:(g.length===1?'1 person':g.length+' people')+' over 40 hours',
       s:hrs1(hrs)+' hrs of overtime '+(o.preview?'scheduled next week':'projected this week')+' · '+g.slice(0,4).map(function(p){ return nm(p)+' '+hrs1(p.projected); }).join(', ')+(g.length>4?' +'+(g.length-4)+' more':'')+at(c),
-      acts:'<button type="button" class="wic" data-go="overtime" aria-label="Open the overtime report" title="Open the overtime report">'+svg('chev')+'</button>' }); });
+      tap:'data-go="overtime"' }); });
   (S.stasks||[]).filter(function(x){ return x.k!=='OVERTIME' && (!S.center || S.center==='all' || x.center===S.center); }).forEach(function(x){
     var k=esc(x.key), acts = x.type==='toff'||x.type==='req' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
       : x.type==='nudge' ? '<button type="button" class="wic" data-stask="nudge" data-key="'+k+'" aria-label="Send them a reminder" title="Send them a reminder">'+SEND+'</button>'
-      : x.k==='OVERTIME' ? '<button type="button" class="wic" data-go="overtime" aria-label="Open the overtime report" title="Open the overtime report">'+svg('chev')+'</button>'
-      : '<button type="button" class="wic" data-stask="go" data-key="'+k+'" aria-label="Open the schedule" title="Open the schedule">'+svg('chev')+'</button>';
-    t.push({ key:x.key, k:x.k, b:x.b, s:x.s+at(x.center), acts:acts }); });
+      : '';
+    t.push({ key:x.key, k:x.k, b:x.b, s:x.s+at(x.center), acts:acts, tap:acts?'':'data-stask="go" data-key="'+k+'"' }); });
   needs.forEach(function(x){ var kn=(KIND[x.kind]||{}).name||'';
-    var go=svg('chev');
-    var acts = x.pto ? '<button type="button" class="wic ghost" data-pto="deny" data-id="'+esc(x.pto)+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-pto="approve" data-id="'+esc(x.pto)+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
-      : x.link ? '<a class="wic" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-read="'+esc(x.id)+'" aria-label="'+esc(x.linkLabel||'Open')+'" title="'+esc(x.linkLabel||'Open')+'">'+go+'</a>'
-      : x.open ? '<button type="button" class="wic" data-go="'+esc(x.open)+'" data-read="'+esc(x.id)+'" aria-label="Open" title="Open">'+go+'</button>'
-      : KIND[x.kind] ? '<button type="button" class="wic" data-go="'+esc(x.kind)+'" aria-label="Open '+esc(kn)+'" title="Open '+esc(kn)+'">'+go+'</button>' : '';
+    var acts = x.pto ? '<button type="button" class="wic ghost" data-pto="deny" data-id="'+esc(x.pto)+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-pto="approve" data-id="'+esc(x.pto)+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>' : '';
+    var tap = x.pto ? '' : x.link ? { href:x.link, attrs:'data-read="'+esc(x.id)+'"' }
+      : x.open ? 'data-go="'+esc(x.open)+'" data-read="'+esc(x.id)+'"'
+      : KIND[x.kind] ? 'data-go="'+esc(x.kind)+'"' : '';
     var parts=String(x.title||'').split(' · '), name=parts.length>1?parts.slice(1).join(' · '):x.title;
     var bits=wShort(x.sub).split(' · ').filter(function(b){ return b && !/^(Sioux Falls|Brandon|SF|BV|Either center|confirm it)$/i.test(b); });
     var hrsB=''; if(x.kind==='pto') bits=bits.filter(function(b){ if(/^\d+(\.\d+)? hrs?$/.test(b)){ hrsB=b.replace(/hrs?$/, b==='1 hr'?'hour':'hours'); return false; } return true; });
     var verb=x.kind==='pto'?'Approve'+(hrsB?' '+hrsB:' PTO'):x.kind==='hiring'&&x.needs?'Confirm interview':W_ACT[x.kind]||'';
     if(x.steps && x.progress) bits.push(x.progress+' done');
     if(x.note) bits.push('“'+x.note+'”');
-    t.push({ key:x.id, k:(kn||'Needs you').toUpperCase(), b:name, s:[verb].concat(bits).filter(Boolean).join(' · ')+at(x.center), acts:acts }); });
+    t.push({ key:x.id, k:(kn||'Needs you').toUpperCase(), b:name, s:[verb].concat(bits).filter(Boolean).join(' · ')+at(x.center), acts:acts, tap:tap }); });
   return t; }
 function waitCard(needs){
   var t=waitTasks(needs);
@@ -703,7 +703,10 @@ function waitCard(needs){
     +(t.length<=7 ? '<span class="wdots" aria-label="'+(i+1)+' of '+t.length+'">'+t.map(function(_,j){ return '<i'+(j===i?' class="on"':'')+'></i>'; }).join('')+'</span>' : '<span class="wcount">'+(i+1)+' of '+t.length+'</span>')
     +'<button type="button" class="wch" data-wnav="1" aria-label="Next"'+(i<t.length-1?'':' disabled')+'>'+svg('chev','#fff')+'</button></div>' : '';
   return '<div class="wait live" id="wait-card" aria-live="polite">'
-    +'<div class="wtext"><div class="k2">'+esc(x.k)+'</div><div class="b">'+esc(x.b)+'</div>'+(x.s?'<div class="s">'+esc(x.s)+'</div>':'')+'</div>'
+    +(function(){ var inner='<div class="k2">'+esc(x.k)+'</div><div class="b">'+esc(x.b)+'</div>'+(x.s?'<div class="s">'+esc(x.s)+'</div>':'');
+      if(x.tap && x.tap.href) return '<a class="wtext wtap" href="'+esc(x.tap.href)+'" target="_blank" rel="noopener" '+x.tap.attrs+'>'+inner+'</a>';
+      if(x.tap) return '<button type="button" class="wtext wtap" '+x.tap+'>'+inner+'</button>';
+      return '<div class="wtext">'+inner+'</div>'; })()
     +((x.acts||dots)?'<div class="wside">'+(x.acts?'<div class="wacts">'+x.acts+'</div>':'')+(dots?'<div class="wfoot">'+dots+'</div>':'')+'</div>':'')+'</div>'; }
 function plural(n,a,b){ return n+' '+(n===1?a:b); }
 function home(){
