@@ -40,6 +40,7 @@ h1.hd{margin:4px 0 0}
 .ctrmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:41;width:220px;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:0}
 .ctrmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:0;border-bottom:.5px solid #e5e5ea;background:none;font-size:16px;font-weight:400;color:var(--ink);text-align:left;cursor:pointer}
 .ctrmenu button:last-child{border-bottom:0}.ctrmenu .ck{width:18px;color:var(--blue);font-weight:700}.ctrmenu i{width:10px;height:10px;border-radius:50%;margin-left:auto}
+.otd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}.chips .otd{margin-right:6px}
 .ctag{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px}
 .seg{display:flex;background:#e3e3e8;border-radius:10px;padding:2px;margin-top:16px}
 .seg button{flex:1;height:32px;border:0;border-radius:8px;background:transparent;font-size:13px;font-weight:500;color:#3a3a3f;cursor:pointer}
@@ -100,7 +101,7 @@ h1.hd{margin:4px 0 0}
 .ibn{font-size:16px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ibc{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none}
 .ibm{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;font-size:14px;min-height:32px;padding:4px}.ibm svg{width:16px;height:16px}
-.ibs .item>.ico{display:none}
+.ibs .item>.ico{display:none}.ibs.see .item>.ico{display:flex}
 .ibs .mid:has(>.acts.ic){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:center}
 .ibs .mid:has(>.acts.ic)>*{grid-column:1}
 .ibs .mid>.acts.ic{grid-column:2;grid-row:1 / span 3;margin:0;align-self:center}
@@ -566,6 +567,9 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function svg(name, color){ return '<svg viewBox="0 0 24 24" fill="none" stroke="'+(color||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[name]+'</svg>'; }
 function ico(kind, sm){ return '<span class="ico'+(sm?' sm':'')+'" style="background:var(--c-'+kind+')">'+svg(kind,'#fff')+'</span>'; }
+// On SEE, a row's icon is colored by its center (blue Sioux Falls, green Brandon) instead of spelling the center out.
+function onSEE(){ return S.data && S.data.role==='ALL' && S.center==='all'; }
+function rowIco(x){ if(onSEE() && CENTER_COLOR[x.center] && (x.center==='SF'||x.center==='BV')) return '<span class="ico sm" style="background:'+CENTER_COLOR[x.center]+'" title="'+CTR_NAME[x.center]+'" aria-label="'+CTR_NAME[x.center]+'">'+svg(x.kind,'#fff')+'</span>'; return ico(x.kind,true); }
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
 function save(v){ me=v; try{ if(v) localStorage.setItem(KEY,JSON.stringify(v)); else localStorage.removeItem(KEY); }catch(e){} }
 function post(o){
@@ -817,7 +821,7 @@ function home(){
 // ---------- overtime (nightly report from the Overtime Alert task) ----------
 function otPeople(c){ var o=S.data.overtime, s=o&&o.centers&&o.centers[c]; return s&&s.people||[]; }
 function otGoing(p){ return (p.projected||0)>40 || (p.worked||0)>40; }
-function otCenters(){ var o=S.data.overtime||{}, cs=Object.keys(o.centers||{}); if(S.data.role==='ALL' && S.center!=='all') cs=cs.filter(function(c){ return c===S.center; }); return ['SF','BV'].filter(function(c){ return cs.indexOf(c)>=0; }); }
+function otCenters(){ var o=S.data.overtime||{}, cs=Object.keys(o.centers||{}); if(S.data.role==='ALL' && S.center!=='all') cs=cs.filter(function(c){ return c===S.center; }); if(S.data.role!=='ALL') cs=cs.filter(function(c){ return c===S.data.role; }); return ['SF','BV'].filter(function(c){ return cs.indexOf(c)>=0; }); }
 function otTileLabel(){
   var o=S.data.overtime; if(!o || o.none) return 'Nightly report';
   var n=0; otCenters().forEach(function(c){ n+=otPeople(c).filter(otGoing).length; });
@@ -888,27 +892,32 @@ function overtimeView(){
   var age=Date.now()-Date.parse(o.runAt);
   if(age>4*864e5) h+='<div class="ot-warn">This is the last report, from '+esc(new Date(o.runAt).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))+'. A newer one hasn’t come in.</div>';
   if(o.problems) h+='<div class="ot-warn"><b>Heads-up:</b> '+esc(o.problems)+'</div>';
-  otCenters().forEach(function(c){
-    var s=o.centers[c]||{}, ppl=s.people||[], going=ppl.filter(otGoing);
-    var close=ppl.filter(function(p){ return !otGoing(p) && (p.projected||0)>=35; });
-    var ahead=ppl.filter(function(p){ return (p.aheadBy||0)>1; });
-    var under=ppl.filter(function(p){ return !otGoing(p) && (p.projected||0)<35; });
-    var sum=[s.otHours!=null&&going.length ? h2(s.otHours)+' OT hrs' : '', office&&s.otCost!=null&&going.length ? money(s.otCost) : ''].filter(Boolean).join(' · ');
-    h+='<div class="ot-head"><h2>'+(c==='SF'?'Sioux Falls':'Brandon')+'</h2><span>'+esc(sum)+'</span></div>';
-    if(s.ran===false){ h+='<div class="card"><div class="ot-line">This part of the report didn’t run tonight.</div></div>'; return; }
-    if(!going.length) h+='<div class="card"><div class="ot-clear"><span class="okb">'+svg('check','#fff')+'</span><span class="grow"><b>No overtime '+(o.preview?'scheduled':'projected')+'</b><div class="sm" style="font-size:13px;color:var(--sub)">Everyone stays at 40 hours or under.</div></span></div></div>';
-    else h+='<div class="card">'+going.map(function(p,i){
-      var dt=o.preview ? 'Scheduled '+h2(p.scheduled)+' hrs' : 'Worked '+h2(p.worked)+' · '+h2(p.scheduled)+' still scheduled';
-      if((p.worked||0)>40) dt+=' · already over'; else if(p.crosses) dt+=' · passes 40 '+esc(p.crosses);
-      var hasDays=Array.isArray(p.days) && p.days.length;
-      var right='<b>'+otSplit(p)+'</b>';
-      if(office) right+='<small>'+(p.cost!=null?esc(money(p.cost)):'rate not visible')+'</small>';
-      if(hasDays) return '<div class="ot-row has-days"><span class="ot-rank">'+(i+1)+'</span><span class="grow"><div class="nm">'+esc(p.name)+'</div></span><span class="ot-num">'+right+'</span>'+otDays(p)+(otHM(p.over)?'<span class="ot-ovm">'+otHM(p.over)+'</span>':'')+((p.worked||0)>40?'<div class="dt">Already over 40</div>':'')+'</div>';
-      return '<div class="ot-row"><span class="ot-rank">'+(i+1)+'</span><span class="grow"><div class="nm">'+esc(p.name)+'</div><div class="dt">'+dt+'</div></span><span class="ot-num">'+right+'</span></div>'; }).join('')+'</div>';
-    if(close.length) h+='<div class="grp">Close (35–40)</div><div class="card"><div class="ot-line">'+close.map(function(p){ return '<b>'+esc(p.name)+'</b> '+h2(p.projected); }).join(' · ')+'</div></div>';
-    if(ahead.length) h+='<div class="grp">Running ahead of schedule</div><div class="card"><div class="ot-line">'+ahead.map(function(p){ return '<b>'+esc(p.name)+'</b> +'+h2(p.aheadBy)+' hrs'; }).join(' · ')+'</div></div>';
-    if(under.length) h+='<div class="grp">Under 35</div><div class="card"><div class="ot-line">'+under.map(function(p){ return '<b>'+esc(p.name)+'</b> '+h2(p.projected); }).join(' · ')+'</div></div>';
-  });
+  // On SEE: one combined list for both centers, ranked by most expensive overtime; the rank badge's color says the center.
+  var cs=otCenters(), both=cs.length>1, dotc=function(p){ return both ? '<i class="otd" style="background:'+CENTER_COLOR[p._c]+'" title="'+CTR_NAME[p._c]+'"></i>' : ''; };
+  if(S.data.role==='ALL') h+='<div class="chips" role="group" aria-label="Location">'+[['all','All'],['SF','Sioux Falls'],['BV','Brandon']].map(function(c){ return '<button type="button" data-center="'+c[0]+'" aria-pressed="'+(S.center===c[0])+'">'+(c[0]!=='all'?'<i class="otd" style="background:'+CENTER_COLOR[c[0]]+'"></i>':'')+c[1]+'</button>'; }).join('')+'</div>';
+  var ppl=[], hrs=0, cost=0, anyHrs=false, anyCost=false, missed=[];
+  cs.forEach(function(c){ var s=o.centers[c]||{}; if(s.ran===false){ missed.push(c); return; }
+    (s.people||[]).forEach(function(p){ ppl.push(Object.assign({_c:c},p)); });
+    if(s.otHours!=null){ hrs+=s.otHours; anyHrs=true; } if(s.otCost!=null){ cost+=s.otCost; anyCost=true; } });
+  var going=ppl.filter(otGoing); if(both) going.sort(function(a,b){ return (b.cost||0)-(a.cost||0) || (b.over||0)-(a.over||0); });  // one center: keep the report's own order
+  var close=ppl.filter(function(p){ return !otGoing(p) && (p.projected||0)>=35; });
+  var ahead=ppl.filter(function(p){ return (p.aheadBy||0)>1; });
+  var under=ppl.filter(function(p){ return !otGoing(p) && (p.projected||0)<35; });
+  var sum=[anyHrs&&going.length ? h2(hrs)+' OT hrs' : '', office&&anyCost&&going.length ? money(cost) : ''].filter(Boolean).join(' · ');
+  h+='<div class="ot-head"><h2>'+(both?'Both centers':CTR_NAME[cs[0]]||'')+'</h2><span>'+esc(sum)+'</span></div>';
+  missed.forEach(function(c){ h+='<div class="card" style="margin-bottom:8px"><div class="ot-line">The '+CTR_NAME[c]+' part of the report didn’t run tonight.</div></div>'; });
+  if(!going.length) h+='<div class="card"><div class="ot-clear"><span class="okb">'+svg('check','#fff')+'</span><span class="grow"><b>No overtime '+(o.preview?'scheduled':'projected')+'</b><div class="sm" style="font-size:13px;color:var(--sub)">Everyone stays at 40 hours or under.</div></span></div></div>';
+  else h+='<div class="card">'+going.map(function(p,i){
+    var dt=o.preview ? 'Scheduled '+h2(p.scheduled)+' hrs' : 'Worked '+h2(p.worked)+' · '+h2(p.scheduled)+' still scheduled';
+    if((p.worked||0)>40) dt+=' · already over'; else if(p.crosses) dt+=' · passes 40 '+esc(p.crosses);
+    var hasDays=Array.isArray(p.days) && p.days.length, rk='<span class="ot-rank"'+(both?' style="background:'+CENTER_COLOR[p._c]+'" title="'+CTR_NAME[p._c]+'"':'')+'>'+(i+1)+'</span>';
+    var right='<b>'+otSplit(p)+'</b>';
+    if(office) right+='<small>'+(p.cost!=null?esc(money(p.cost)):'rate not visible')+'</small>';
+    if(hasDays) return '<div class="ot-row has-days">'+rk+'<span class="grow"><div class="nm">'+esc(p.name)+'</div></span><span class="ot-num">'+right+'</span>'+otDays(p)+(otHM(p.over)?'<span class="ot-ovm">'+otHM(p.over)+'</span>':'')+((p.worked||0)>40?'<div class="dt">Already over 40</div>':'')+'</div>';
+    return '<div class="ot-row">'+rk+'<span class="grow"><div class="nm">'+esc(p.name)+'</div><div class="dt">'+dt+'</div></span><span class="ot-num">'+right+'</span></div>'; }).join('')+'</div>';
+  if(close.length) h+='<div class="grp">Close (35–40)</div><div class="card"><div class="ot-line">'+close.map(function(p){ return dotc(p)+'<b>'+esc(p.name)+'</b> '+h2(p.projected); }).join(' · ')+'</div></div>';
+  if(ahead.length) h+='<div class="grp">Running ahead of schedule</div><div class="card"><div class="ot-line">'+ahead.map(function(p){ return dotc(p)+'<b>'+esc(p.name)+'</b> +'+h2(p.aheadBy)+' hrs'; }).join(' · ')+'</div></div>';
+  if(under.length) h+='<div class="grp">Under 35</div><div class="card"><div class="ot-line">'+under.map(function(p){ return dotc(p)+'<b>'+esc(p.name)+'</b> '+h2(p.projected); }).join(' · ')+'</div></div>';
   return h;
 }
 function shortDay(at){ return new Date(at).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
@@ -933,7 +942,7 @@ function itemHtml(x){
   // Hiring and Overtime rows: the whole row opens it (no button).
   var tapGo = x.open==='hiring'||x.open==='overtime' ? ' data-go="'+esc(x.open)+'" data-read="'+esc(x.id)+'" role="button" tabindex="0"' : '';
   if(x.problem) acts+='<span class="tag bad">Not saved to Dropbox. Check the email.</span>';
-  return '<div class="item'+(x.unread?' new':'')+(tapGo?' tapgo':'')+'" data-item="'+esc(x.id)+'"'+tapGo+'>'+ico(x.kind,true)+
+  return '<div class="item'+(x.unread?' new':'')+(tapGo?' tapgo':'')+'" data-item="'+esc(x.id)+'"'+tapGo+'>'+rowIco(x)+
     '<div class="mid"><div class="t"><span class="tt">'+(x.ib?'':ctrTag(x))+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
     (acts?'<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>':'')+'</div>'+(badgeOn(x)?'<span class="dot" aria-label="'+(x.unread?'New':'Needs you')+'"></span>':'')+(tapGo?'<span class="ichev">'+svg('chev')+'</span>':'')+'</div>';
@@ -944,13 +953,15 @@ function itemHtmlSteps(x){
   var acts='<button type="button" class="ibtn'+(open?' on':'')+'" data-ckopen="'+esc(x.id)+'" aria-expanded="'+open+'" aria-label="'+(open?'Hide checklist':'Checklist')+'" title="'+(open?'Hide checklist':'Checklist')+'">'+svg('cklist')+'</button>';
   if(x.link) acts+='<a class="ibtn" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-read="'+esc(x.id)+'" aria-label="'+esc(x.linkLabel||'Open')+'" title="'+esc(x.linkLabel||'Open')+'">'+svg('docup')+'</a>';
   if(x.problem) acts+='<span class="tag bad">Not saved to Dropbox. Check the email.</span>';
-  return '<div class="item'+(x.unread?' new':'')+'" data-item="'+esc(x.id)+'">'+ico(x.kind,true)+
+  return '<div class="item'+(x.unread?' new':'')+'" data-item="'+esc(x.id)+'">'+rowIco(x)+
     '<div class="mid"><div class="t"><span class="tt">'+(x.ib?'':ctrTag(x))+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
     '<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>'+(open?checklistHtml(x):'')+'</div>'+(badgeOn(x)?'<span class="dot" aria-label="'+(x.unread?'New':'Needs you')+'"></span>':'')+'</div>';
 }
 function listHtml(items, emptyText){
   if(!items.length) return '<div class="empty">'+esc(emptyText)+'</div>';
+  // The icon color (SEE) or the header (one center) already says which center, so drop it from the details.
+  items=items.map(function(x){ if(!x.center) return x; var sub=String(x.sub||'').split(' · ').filter(function(b){ return !CTR_RE.test(b.trim()); }).join(' · '); return sub===x.sub?x:Object.assign({},x,{sub:sub}); });
   var out='', g='', buf='';
   items.forEach(function(x){ var k=group(x.at); if(k!==g){ if(buf) out+='<div class="card">'+buf+'</div>'; buf=''; g=k; out+='<div class="grp">'+k+'</div>'; } buf+=itemHtml(x); });
   return out+'<div class="card">'+buf+'</div>';
@@ -993,7 +1004,7 @@ function ibTidy(x){
   var one = S.data.role!=='ALL' || S.center!=='all';
   var parts=String(x.title||'').split(' · '), title=parts.length>1 ? parts.slice(1).join(' · ') : x.title;
   var sub=wShort(x.sub).split(' · ').filter(function(b){ return !(one && CTR_RE.test(b.trim())); })
-    .map(function(b){ return b.trim()==='Sioux Falls'?'SF':b.trim()==='Brandon'?'BV':b; }).join(' · ');
+    .filter(function(b){ return !(onSEE() && CTR_RE.test(b.trim())); }).join(' · ');
   if(CTR_RE.test(String(title).trim())){ if(one){ title=sub; sub=''; } }  // e.g. Overtime: "Sioux Falls" → "4 people projected over 40 hours"
   return Object.assign({}, x, { title:title, sub:sub, ib:true });
 }
@@ -1003,13 +1014,13 @@ function ibSection(k, name, items, nNew){
   // The icon + name open that area (what "See all" used to do).
   var head=(k?ico(k,true):'')+'<span class="ibn">'+esc(name)+'</span>';
   head = k && can(k) ? '<button type="button" class="ibhb" data-tile="'+k+'" aria-label="Open '+esc(name)+'">'+head+'<span class="ibch">'+svg('chev')+'</span></button>' : head;
-  return '<section class="ibs" aria-label="'+esc(name)+'"><div class="ibh">'+head+'</div>'+
+  return '<section class="ibs'+(onSEE()?' see':'')+'" aria-label="'+esc(name)+'"><div class="ibh">'+head+'</div>'+
     '<div class="card">'+shown.map(function(x){ return itemHtml(ibTidy(x)); }).join('')+'</div>'+
     (items.length>3?'<button type="button" class="ibmore" data-sect="'+key+'" aria-expanded="'+open+'">'+(open?'Show less':'Show '+(items.length-3)+' more')+'</button>':'')+'</section>';
 }
 // On Board has no "SEE" tab: every new hire belongs to one center.
 // On SEE, rows from both centers get a small SF / BV tag.
-function ctrTag(x){ return S.data.role==='ALL' && S.center==='all' && (x.center==='SF'||x.center==='BV') ? '<span class="ctag" style="background:'+CENTER_COLOR[x.center]+'">'+x.center+'</span>' : ''; }
+function ctrTag(x){ return ''; return S.data.role==='ALL' && S.center==='all' && (x.center==='SF'||x.center==='BV') ? '<span class="ctag" style="background:'+CENTER_COLOR[x.center]+'">'+x.center+'</span>' : ''; }
 function listView(kind){
   var f = feed().filter(function(x){ return x.kind===kind; });
   var extra = kind==='pto' && ptoAdminOK() ? '<div class="quick"><button type="button" data-go="ptoadmin">'+svg('chev','#0a5bd3')+'<span>'+ptoAdminLabel()+'</span></button></div>'
@@ -1035,7 +1046,7 @@ function listView(kind){
 }
 function miniRow(x){
   var name=String(x.title||'').replace(/^On board · /,''), d=(String(x.sub||'').match(/Starts [^·]+/)||[''])[0].trim();
-  return '<button type="button" class="mini" data-mini="'+esc(x.id)+'" aria-expanded="false"><span class="okb" aria-label="Done">'+svg('check','#fff')+'</span><span class="mn">'+ctrTag(x)+esc(name)+'</span><span class="md">'+esc(d)+'</span>'+svg('chev')+'</button>';
+  return '<button type="button" class="mini" data-mini="'+esc(x.id)+'" aria-expanded="false"><span class="okb" aria-label="Done"'+(onSEE()&&(x.center==='SF'||x.center==='BV')?' style="background:'+CENTER_COLOR[x.center]+'"':'')+'>'+svg('check','#fff')+'</span><span class="mn">'+ctrTag(x)+esc(name)+'</span><span class="md">'+esc(d)+'</span>'+svg('chev')+'</button>';
 }
 function doneAt(x){ var m=0; Object.keys(x.checks||{}).forEach(function(k){ var a=Date.parse(x.checks[k].at); if(a>m) m=a; }); return m || Date.parse(x.at); }
 function archList(arch){ var q=String(S.arq||'').trim().toLowerCase(); var l=q?arch.filter(function(x){ return (x.title+' '+x.sub).toLowerCase().indexOf(q)>=0; }):arch; return listHtml(l, q?'No matches.':''); }
