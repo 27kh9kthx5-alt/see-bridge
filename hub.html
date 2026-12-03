@@ -29,7 +29,7 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .round{position:relative;width:44px;height:44px;border-radius:22px;border:0;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.hd{font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#1d1d1f;margin:0}
+.hd{white-space:nowrap;overflow:hidden;font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#1d1d1f;margin:0}
 h1.hd{margin:4px 0 0}
 .hd-g{color:#86868b}
 .brand{display:flex;align-items:center;gap:8px;margin-top:4px}.brand .ppl{width:34px;height:24px;flex:none}.brand h1.hd{margin:0}
@@ -648,6 +648,7 @@ function group(at){
 
 // ---------- views ----------
 function setView(v, arg){
+  S.pfMenu=false;
   if(v!=='sched' && S.view==='sched' && S.sc && S.sc.lockCenter) scLock('drop');
   S.view=v; if(v==='list') S.list=arg;
   var emb = v==='hiring'||v==='ptoadmin'||v==='onboardform';
@@ -679,11 +680,13 @@ function render(){
   else if(S.view==='password') v.innerHTML=passwordView();
   else if(S.view==='overtime') v.innerHTML=overtimeView();
   else if(S.view==='sched') v.innerHTML=schedView();
+  fitHeads();
 }
 // ---------- page header: "Bridge. SEE." / "Inbox. Brandon." — the gray part is the center menu ----------
 var CTR_NAME={all:'SEE',SF:'Sioux Falls',BV:'Brandon'};
 var PPL='<svg class="ppl" viewBox="0 0 60 41" aria-hidden="true"><rect x="1" y="25" width="9.5" height="16" rx="4.75" fill="#EF3A32"/><circle cx="5.75" cy="19.5" r="4.3" fill="#EF3A32"/><rect x="13" y="20" width="9.5" height="21" rx="4.75" fill="#F48B20"/><circle cx="17.75" cy="14.5" r="4.3" fill="#F48B20"/><rect x="25" y="15" width="9.5" height="26" rx="4.75" fill="#F5C116"/><circle cx="29.75" cy="9.5" r="4.3" fill="#F5C116"/><rect x="37" y="11" width="9.5" height="30" rx="4.75" fill="#40B549"/><circle cx="41.75" cy="5.5" r="4.3" fill="#40B549"/><rect x="49" y="8" width="9.5" height="33" rx="4.75" fill="#3F6FB9"/><circle cx="53.75" cy="4.3" r="4.3" fill="#3F6FB9"/></svg>';
 function ctrPick(){
+  if(S.data.role==='ALL'){ var c=(S.view==='home')?'all':pf(); return '<span class="hd-g">'+esc(CTR_NAME[c]||'SEE')+'.</span>'; }
   if(S.data.role!=='ALL') return '<span class="hd-g">'+esc(CTR_NAME[S.data.role]||S.data.label||'')+'.</span>';
   var menu = S.ctrMenu ? '<button type="button" class="ctrdim" data-ctrclose="1" aria-label="Close"></button><div class="ctrmenu" role="menu">'+['all','SF','BV'].map(function(c){ return '<button type="button" role="menuitemradio" aria-checked="'+(S.center===c)+'" data-center="'+c+'"><span class="ck">'+(S.center===c?'✓':'')+'</span>'+CTR_NAME[c]+'<i style="background:'+CENTER_COLOR[c]+'"></i></button>'; }).join('')+'</div>' : '';
   return '<button type="button" class="ctrb" data-ctrmenu="1" aria-haspopup="menu" aria-expanded="'+!!S.ctrMenu+'" aria-label="Center: '+CTR_NAME[S.center]+'. Change">'+esc(CTR_NAME[S.center])+'.'+svg('chevd')+'</button>'+menu;
@@ -693,6 +696,12 @@ function pageHead(title, brand){
   return brand ? '<div class="brand">'+PPL+'<h1 class="hd">'+t+'</h1></div>' : '<h1 class="hd">'+t+'</h1>';
 }
 function centerSeg(){ return ''; }
+// Page titles stay on one line: when a long one ("Termination of Employment. Brandon.") would wrap, shrink its type (down to 16px).
+function fitHeads(){ Array.prototype.forEach.call(document.querySelectorAll('#view h1.hd'), function(h){
+  h.style.fontSize=''; var n=parseFloat(getComputedStyle(h).fontSize)||22;
+  while(h.scrollWidth>h.clientWidth+1 && n>16){ n-=1; h.style.fontSize=n+'px'; } }); }
+window.addEventListener('resize', function(){ fitHeads(); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitHeads(); });
 function oldCenterSeg(){
   if(S.data.role!=='ALL') return '';
   return '<div class="seg" role="group" aria-label="Center">'+[['SF','Sioux Falls'],['all','SEE'],['BV','Brandon']].map(function(c){ return '<button type="button" data-center="'+c[0]+'" aria-pressed="'+(S.center===c[0])+'">'+c[1]+'</button>'; }).join('')+'</div>';
@@ -822,7 +831,7 @@ function home(){
 // ---------- overtime (nightly report from the Overtime Alert task) ----------
 function otPeople(c){ var o=S.data.overtime, s=o&&o.centers&&o.centers[c]; return s&&s.people||[]; }
 function otGoing(p){ return (p.projected||0)>40 || (p.worked||0)>40; }
-function otCenters(){ var o=S.data.overtime||{}, cs=Object.keys(o.centers||{}); if(S.data.role==='ALL' && S.center!=='all') cs=cs.filter(function(c){ return c===S.center; }); if(S.data.role!=='ALL') cs=cs.filter(function(c){ return c===S.data.role; }); return ['SF','BV'].filter(function(c){ return cs.indexOf(c)>=0; }); }
+function otCenters(){ var o=S.data.overtime||{}, cs=Object.keys(o.centers||{}), fc=S.view==='overtime'?pf('overtime'):'all'; if(S.data.role==='ALL' && fc!=='all') cs=cs.filter(function(c){ return c===fc; }); if(S.data.role!=='ALL') cs=cs.filter(function(c){ return c===S.data.role; }); return ['SF','BV'].filter(function(c){ return cs.indexOf(c)>=0; }); }
 function otTileLabel(){
   var o=S.data.overtime; if(!o || o.none) return 'Nightly report';
   var n=0; otCenters().forEach(function(c){ n+=otPeople(c).filter(otGoing).length; });
@@ -838,13 +847,18 @@ function otWeek(o){
 }
 function hrs1(n){ return n==null ? '' : String(parseFloat(Number(n).toFixed(2))); }
 // Overtime as hours:minutes: 8.65 → "+ 8:39", 0.29 → "+ 0:17". Empty when not over.
-// Location filter: a filter icon with a small menu (same choice as the gray center in the title).
-function otFilter(){
+// Location filter for one page (Inbox, an area, Overtime): a filter icon with a small menu. Only that page narrows.
+function pfKey(){ return S.view==='list' ? S.list : S.view; }
+function pf(k){ return (S.pf && S.pf[k||pfKey()]) || 'all'; }
+function pfApply(items, k){ var c=pf(k); return c==='all' ? items : items.filter(function(x){ return !x.center || x.center===c; }); }
+function filterBtn(){
   if(S.data.role!=='ALL') return '';
-  var on=S.center!=='all';
-  var menu = S.otMenu ? '<button type="button" class="ctrdim" data-ctrclose="1" aria-label="Close"></button><div class="ctrmenu" role="menu" style="left:auto;right:0">'+[['all','All locations'],['SF','Sioux Falls'],['BV','Brandon']].map(function(c){ return '<button type="button" role="menuitemradio" aria-checked="'+(S.center===c[0])+'" data-center="'+c[0]+'"><span class="ck">'+(S.center===c[0]?'✓':'')+'</span>'+c[1]+'<i style="background:'+CENTER_COLOR[c[0]]+'"></i></button>'; }).join('')+'</div>' : '';
-  return '<span class="hdt" style="flex:none"><button type="button" class="fbtn'+(on?' on':'')+'" data-otmenu="1" aria-haspopup="menu" aria-expanded="'+!!S.otMenu+'" aria-label="Filter by location'+(on?': '+CTR_NAME[S.center]:'')+'">'+svg(on?'filterf':'filter')+'</button>'+menu+'</span>';
+  var k=pfKey(), cur=pf(k), on=cur!=='all';
+  var menu = S.pfMenu ? '<button type="button" class="ctrdim" data-ctrclose="1" aria-label="Close"></button><div class="ctrmenu" role="menu" style="left:auto;right:0">'+[['all','All locations'],['SF','Sioux Falls'],['BV','Brandon']].map(function(c){ return '<button type="button" role="menuitemradio" aria-checked="'+(cur===c[0])+'" data-pf="'+c[0]+'"><span class="ck">'+(cur===c[0]?'✓':'')+'</span>'+c[1]+'<i style="background:'+CENTER_COLOR[c[0]]+'"></i></button>'; }).join('')+'</div>' : '';
+  return '<span class="hdt" style="flex:none"><button type="button" class="fbtn'+(on?' on':'')+'" data-pfmenu="1" aria-haspopup="menu" aria-expanded="'+!!S.pfMenu+'" aria-label="Filter by location'+(on?': '+CTR_NAME[cur]:'')+'">'+svg(on?'filterf':'filter')+'</button>'+menu+'</span>';
 }
+// Title row with the filter icon on the right.
+function headRow(title, extra){ return '<div class="top" style="align-items:flex-start"><div style="flex:1;min-width:0">'+pageHead(title)+(extra||'')+'</div>'+filterBtn()+'</div>'; }
 function otHM(over){ var m=Math.round((Number(over)||0)*60); if(m<=0) return ''; return '+ '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0'); }
 // Center managers: their center only, no dollars. Hours per day (bold = clocked, italic = still scheduled), then Projected and Over.
 function overtimeMgrView(o){
@@ -895,7 +909,7 @@ function otDays(p){
 }
 function overtimeView(){
   var o=S.data.overtime||{}, office=isOffice(); // managers see this same screen: their center only, no dollars
-  var h='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button><div class="top" style="align-items:flex-start"><div>'+pageHead('Overtime')+(o.runAt?'<div class="help" style="margin:2px 0 0">'+esc(otWeek(o))+'</div>':'')+'</div>'+otFilter()+'</div>';
+  var h='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button><div class="top" style="align-items:flex-start"><div style="flex:1;min-width:0">'+pageHead('Overtime')+(o.runAt?'<div class="help" style="margin:2px 0 0">'+esc(otWeek(o))+'</div>':'')+'</div>'+filterBtn()+'</div>';
   if(o.none || !o.runAt) return h+'<div class="empty">No report yet. The overtime report runs at 9 PM, Sunday through Thursday, and shows up here.</div>';
   var age=Date.now()-Date.parse(o.runAt);
   if(age>4*864e5) h+='<div class="ot-warn">This is the last report, from '+esc(new Date(o.runAt).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))+'. A newer one hasn’t come in.</div>';
@@ -975,9 +989,9 @@ function listHtml(items, emptyText){
 }
 function inbox(){
   if(S.filter!=='all' && S.filter!=='needs') S.filter='all';
-  var f=feed().filter(function(x){ return inFilter(x,S.filter); });
+  var f=pfApply(feed(),'inbox').filter(function(x){ return inFilter(x,S.filter); });
   var anyUnread=feed().some(function(x){ return x.unread; });
-  return pageHead('Inbox')+
+  return headRow('Inbox')+
     '<div class="chips" role="group" aria-label="Show">'+FILTERS.slice(0,2).map(function(c){ return '<button type="button" data-filter="'+c[0]+'" aria-pressed="'+(S.filter===c[0])+'">'+c[1]+'</button>'; }).join('')+
     (anyUnread?'<button type="button" class="link ibread" data-readall="1">Mark all read</button>':'')+'</div>'+
     (S.filter==='needs'||S.filter==='all'?signBanners(false):'')+
@@ -1029,10 +1043,10 @@ function ibSection(k, name, items, nNew){
 // On SEE, rows from both centers get a small SF / BV tag.
 function ctrTag(x){ return ''; return S.data.role==='ALL' && S.center==='all' && (x.center==='SF'||x.center==='BV') ? '<span class="ctag" style="background:'+CENTER_COLOR[x.center]+'">'+x.center+'</span>' : ''; }
 function listView(kind){
-  var f = feed().filter(function(x){ return x.kind===kind; });
+  var f = pfApply(feed(),kind).filter(function(x){ return x.kind===kind; });
   var extra = kind==='pto' && ptoAdminOK() ? '<div class="quick"><button type="button" data-go="ptoadmin">'+svg('chev','#0a5bd3')+'<span>'+ptoAdminLabel()+'</span></button></div>'
     : kind==='onboard' ? '<div class="quick"><button type="button" data-go="onboardform">'+svg('plus','#0a5bd3')+'<span>Fill out an On Board form</span></button></div>' : '';
-  var head='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button>'+pageHead(KIND[kind].full||KIND[kind].name)+extra;
+  var head='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button>'+headRow(KIND[kind].full||KIND[kind].name)+extra;
   if(!(S.data.checklists||{})[kind]) return head+listHtml(f, kind==='onboard'?'No On Board forms in the last year.':'Nothing from the last 45 days.');
   // Checklist areas: open ones up top; finished ones fold into Completed; after 30 days they move to the Archive.
   var open=[], done=[], arch=[], now=Date.now();
@@ -1320,8 +1334,9 @@ document.addEventListener('click',function(e){
   if(go){ if(go==='needs'){ S.filter='needs'; setView('inbox'); } else setView(go); return; }
   if(t.hasAttribute('data-tile')){ var k=t.getAttribute('data-tile'); if(k==='hiring') openHiring(''); else if(k==='overtime') setView('overtime'); else setView('list',k); return; }
   if(t.hasAttribute('data-ctrmenu')){ S.ctrMenu=!S.ctrMenu; render(); return; }
-  if(t.hasAttribute('data-otmenu')){ S.otMenu=!S.otMenu; S.ctrMenu=false; render(); return; }
-  if(t.hasAttribute('data-ctrclose')){ S.ctrMenu=false; S.otMenu=false; render(); return; }
+  if(t.hasAttribute('data-pfmenu')){ S.pfMenu=!S.pfMenu; render(); return; }
+  if(t.hasAttribute('data-pf')){ S.pf=S.pf||{}; S.pf[pfKey()]=t.getAttribute('data-pf'); S.pfMenu=false; render(); return; }
+  if(t.hasAttribute('data-ctrclose')){ S.ctrMenu=false; S.pfMenu=false; render(); return; }
   if(t.hasAttribute('data-center')){ S.center=t.getAttribute('data-center'); S.ctrMenu=false; S.otMenu=false; render(); return; }
   if(t.hasAttribute('data-filter')){ S.filter=t.getAttribute('data-filter'); render(); return; }
   if(t.hasAttribute('data-readall')){ post({action:'read',all:true}).then(function(r){ if(apply(r)) render(); }); (S.data.feed||[]).forEach(function(x){ x.unread=false; }); apply(S.data); render(); return; }
@@ -1383,7 +1398,7 @@ document.addEventListener('change',function(e){
   var k=t.id.slice(3), o={}; o[k]=t.checked; S.prefs[k]=t.checked;
   post({action:'prefs', prefs:o}).then(function(r){ if(r.ok) S.prefs=r.prefs; else { toast(r.error||'Couldn’t save that.'); t.checked=!t.checked; } });
 });
-document.addEventListener('input',function(e){ if(e.target.id!=='ar-q') return; S.arq=e.target.value; var f=feed().filter(function(x){ return x.kind===S.list; }), now=Date.now(); var arch=f.filter(function(x){ return !(x.steps && !x.done) && now-doneAt(x)>30*864e5; }); var box=$('ar-list'); if(box) box.innerHTML=archList(arch); });
+document.addEventListener('input',function(e){ if(e.target.id!=='ar-q') return; S.arq=e.target.value; var f=pfApply(feed(),S.list).filter(function(x){ return x.kind===S.list; }), now=Date.now(); var arch=f.filter(function(x){ return !(x.steps && !x.done) && now-doneAt(x)>30*864e5; }); var box=$('ar-list'); if(box) box.innerHTML=archList(arch); });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden && me && S.data) refresh(true); });
 setInterval(function(){ if(!document.hidden && me && S.data && S.view!=='settings') refresh(true); }, 60000);
 if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',function(e){ if(e.data && e.data.go==='inbox' && S.data){ refresh(true); setView('inbox'); } });
