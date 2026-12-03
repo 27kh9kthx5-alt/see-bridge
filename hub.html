@@ -79,6 +79,15 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .chips button{height:32px;padding:0 14px;border:0;border-radius:16px;background:var(--card);font-size:13px;font-weight:500;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.ibg{margin-top:22px!important;font-size:17px!important;color:var(--sub)}
+.ibs{margin-top:16px}
+.ibh{display:flex;align-items:center;gap:10px;padding:0 4px 8px}
+.ibh .ico.sm{width:28px;height:28px;border-radius:8px}.ibh .ico.sm svg{width:16px;height:16px}
+.ibn{font-size:16px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ibc{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none}
+.ibm{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;font-size:14px;min-height:32px;padding:4px}.ibm svg{width:16px;height:16px}
+.ibs .item>.ico{display:none}
+.ibmore{display:block;width:100%;margin-top:6px;border:0;background:none;color:var(--blue);font:inherit;font-size:14px;font-weight:500;padding:8px;cursor:pointer}
 .grp{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.02em;padding:18px 4px 8px}
 .card{background:var(--card);border-radius:16px;overflow:hidden}
 .item{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -894,7 +903,35 @@ function inbox(){
   return '<div class="top"><h1>Inbox</h1>'+(anyUnread?'<button type="button" class="link" data-readall="1">Mark all read</button>':'')+'</div>'+centerSeg()+
     '<div class="chips" role="group" aria-label="Show">'+FILTERS.map(function(c){ return '<button type="button" data-filter="'+c[0]+'" aria-pressed="'+(S.filter===c[0])+'">'+c[1]+'</button>'; }).join('')+'</div>'+
     (S.filter==='needs'||S.filter==='all'?signBanners(false):'')+
-    (f.length || !signList(true).length || S.filter!=='needs' ? listHtml(f, S.filter==='needs'?'Nothing is waiting on you.':'Nothing here from the last 45 days.') : '');
+    (f.length || !signList(true).length || S.filter!=='needs' ? inboxSections(f, S.filter==='needs'?'Nothing is waiting on you.':'Nothing here from the last 45 days.') : '');
+}
+// Inbox in sections, one per area (like the alert stacks on a phone): an area with something new floats to the top,
+// shows its newest 3, and "Show more" opens the rest. Team members first, then Families, like Home.
+function inboxSections(f, emptyText){
+  if(!f.length) return '<div class="empty">'+esc(emptyText)+'</div>';
+  var t=function(x){ return Date.parse(x.at)||0; }, out='', known=[];
+  var groups=[['team','Team members'],['families','Families']].filter(function(g){ return S.filter==='all'||S.filter==='needs'||S.filter===g[0]; });
+  groups.forEach(function(g){
+    var secs=GROUPS[g[0]].map(function(k){ known.push(k);
+      var items=f.filter(function(x){ return x.kind===k; }).sort(function(a,b){ return t(b)-t(a); });
+      return { k:k, items:items, n:items.filter(function(x){ return x.unread||x.needs; }).length, last:items.length?t(items[0]):0 }; })
+      .filter(function(x){ return x.items.length; })
+      .sort(function(a,b){ return (b.n?1:0)-(a.n?1:0) || b.last-a.last; });
+    if(!secs.length) return;
+    if(groups.length>1) out+='<h2 class="sec ibg">'+g[1]+'</h2>';
+    secs.forEach(function(x){ out+=ibSection(x.k, IB_NAME[x.k]||KIND[x.k].name, x.items, x.n); });
+  });
+  var rest=f.filter(function(x){ return known.indexOf(x.kind)<0; }).sort(function(a,b){ return t(b)-t(a); });
+  if(rest.length) out+=ibSection('', 'Other', rest, rest.filter(function(x){ return x.unread||x.needs; }).length);
+  return out || '<div class="empty">'+esc(emptyText)+'</div>';
+}
+var IB_NAME={ term:'Staff leaving', termcare:'Care ending', vacation:'Family vacations', careplan:'Care plans' };
+function ibSection(k, name, items, nNew){
+  var key='ib:'+(k||'other'), open=!!S.sect[key], shown=open?items:items.slice(0,3);
+  var all=k && can(k) ? '<button type="button" class="link ibm" data-tile="'+k+'">See all'+svg('chev')+'</button>' : '';
+  return '<section class="ibs" aria-label="'+esc(name)+'"><div class="ibh">'+(k?ico(k,true):'')+'<span class="ibn">'+esc(name)+'</span>'+(nNew?'<span class="ibc">'+nNew+' new</span>':'')+all+'</div>'+
+    '<div class="card">'+shown.map(itemHtml).join('')+'</div>'+
+    (items.length>3?'<button type="button" class="ibmore" data-sect="'+key+'" aria-expanded="'+open+'">'+(open?'Show less':'Show '+(items.length-3)+' more')+'</button>':'')+'</section>';
 }
 // On Board has no "SEE" tab: every new hire belongs to one center.
 function obCenter(){ return S.center!=='all' ? S.center : (S.obCenter||'SF'); }
