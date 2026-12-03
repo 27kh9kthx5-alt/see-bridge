@@ -1532,8 +1532,8 @@ function scDayKey(days){ return SC_ALL_DAYS.map(function(k){ return ((days||{})[
 function scChg(){ var out={ people:0, open:false }; ((S.sc.data&&S.sc.data.rows)||[]).forEach(function(r){ if(scDayKey(r.days)===scDayKey(r.published)) return; if(r.staffId==='open') out.open=true; else out.people++; }); return out; }
 // Offer this week's posted open shifts to the other center's staff (their manager approves first).
 function scOfferBtn(){ var d=S.sc.data||{}, o=d.offer, to=d.offerTo==='BV'?'Brandon':'Sioux Falls';
-  // Only when there are posted open shifts to offer (or an offer is already in motion).
-  var r=(d.rows||[]).find(function(x){ return x.staffId==='open'; }), has=r && SC_ALL_DAYS.some(function(k){ return ((r.published||{})[k]||[]).length; });
+  // Only when the week has open shifts, drafted or published (or an offer is already in motion).
+  var r=(d.rows||[]).find(function(x){ return x.staffId==='open'; }), has=r && SC_ALL_DAYS.some(function(k){ return ((r.days||{})[k]||[]).length || ((r.published||{})[k]||[]).length; });
   if(!has && !(o && (o.status==='Pending'||o.status==='Approved'))) return '';
   if(scRO()) return o&&o.status==='Approved'?'<small>Offered to '+to+'</small>':'<small>Anyone can pick up</small>';
   var lab=!o||o.status==='Denied'?'Offer to '+to:o.status==='Pending'?'Waiting on '+to:'Offered to '+to;
