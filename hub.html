@@ -87,6 +87,12 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .ibc{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none}
 .ibm{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;font-size:14px;min-height:32px;padding:4px}.ibm svg{width:16px;height:16px}
 .ibs .item>.ico{display:none}
+.ibs .mid:has(>.acts.ic){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:center}
+.ibs .mid:has(>.acts.ic)>*{grid-column:1}
+.ibs .mid>.acts.ic{grid-column:2;grid-row:1 / span 3;margin:0;align-self:center}
+.ibs .mid:has(>.acts.ic)>.cks{grid-column:1 / -1}
+.ibs .item:has(.acts.ic){align-items:center}
+.ibs .item:has(.acts.ic):has(.cks){align-items:flex-start}.ibs .item:has(.cks)>.dot{margin-top:16px}
 .ibhb{display:flex;align-items:center;gap:10px;min-width:0;border:0;background:none;padding:4px 4px 4px 0;margin:-4px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.ibhb:active{opacity:.6}.ibch{display:grid;place-items:center;color:var(--faint);margin-left:-4px}.ibch svg{width:18px;height:18px}
 .ibmore{display:block;width:100%;margin-top:6px;border:0;background:none;color:var(--blue);font:inherit;font-size:14px;font-weight:500;padding:8px;cursor:pointer}
 .grp{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.02em;padding:18px 4px 8px}
@@ -883,7 +889,7 @@ function itemHtml(x){
   return '<div class="item'+(x.unread?' new':'')+(tapGo?' tapgo':'')+'" data-item="'+esc(x.id)+'"'+tapGo+'>'+ico(x.kind,true)+
     '<div class="mid"><div class="t"><span class="tt">'+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
-    (acts?'<div class="acts">'+acts+'</div>':'')+'</div>'+(x.unread?'<span class="dot" aria-label="New"></span>':'')+(tapGo?'<span class="ichev">'+svg('chev')+'</span>':'')+'</div>';
+    (acts?'<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>':'')+'</div>'+(x.unread?'<span class="dot" aria-label="New"></span>':'')+(tapGo?'<span class="ichev">'+svg('chev')+'</span>':'')+'</div>';
 }
 function itemHtmlSteps(x){
   var open=isOpen(x);
@@ -894,7 +900,7 @@ function itemHtmlSteps(x){
   return '<div class="item'+(x.unread?' new':'')+'" data-item="'+esc(x.id)+'">'+ico(x.kind,true)+
     '<div class="mid"><div class="t"><span class="tt">'+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
-    '<div class="acts">'+acts+'</div>'+(open?checklistHtml(x):'')+'</div>'+(x.unread?'<span class="dot" aria-label="New"></span>':'')+'</div>';
+    '<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>'+(open?checklistHtml(x):'')+'</div>'+(x.unread?'<span class="dot" aria-label="New"></span>':'')+'</div>';
 }
 function listHtml(items, emptyText){
   if(!items.length) return '<div class="empty">'+esc(emptyText)+'</div>';
@@ -903,16 +909,19 @@ function listHtml(items, emptyText){
   return out+'<div class="card">'+buf+'</div>';
 }
 function inbox(){
+  if(S.filter!=='all' && S.filter!=='needs') S.filter='all';
   var f=feed().filter(function(x){ return inFilter(x,S.filter); });
   var anyUnread=feed().some(function(x){ return x.unread; });
   return '<div class="top"><h1>Inbox</h1>'+(anyUnread?'<button type="button" class="link" data-readall="1">Mark all read</button>':'')+'</div>'+centerSeg()+
-    '<div class="chips" role="group" aria-label="Show">'+FILTERS.map(function(c){ return '<button type="button" data-filter="'+c[0]+'" aria-pressed="'+(S.filter===c[0])+'">'+c[1]+'</button>'; }).join('')+'</div>'+
+    '<div class="chips" role="group" aria-label="Show">'+FILTERS.slice(0,2).map(function(c){ return '<button type="button" data-filter="'+c[0]+'" aria-pressed="'+(S.filter===c[0])+'">'+c[1]+'</button>'; }).join('')+'</div>'+
     (S.filter==='needs'||S.filter==='all'?signBanners(false):'')+
     (f.length || !signList(true).length || S.filter!=='needs' ? inboxSections(f, S.filter==='needs'?'Nothing is waiting on you.':'Nothing here from the last 45 days.') : '');
 }
 // Inbox in sections, one per area (like the alert stacks on a phone): an area with something new floats to the top,
 // shows its newest 3, and "Show more" opens the rest. Team members first, then Families, like Home.
 function inboxSections(f, emptyText){
+  if(!f.length) return '<div class="empty">'+esc(emptyText)+'</div>';
+  f=f.filter(function(x){ return !(x.steps && x.done); });
   if(!f.length) return '<div class="empty">'+esc(emptyText)+'</div>';
   var t=function(x){ return Date.parse(x.at)||0; }, out='', known=[];
   var groups=[['team','Team members'],['families','Families']].filter(function(g){ return S.filter==='all'||S.filter==='needs'||S.filter===g[0]; });
@@ -930,6 +939,15 @@ function inboxSections(f, emptyText){
   if(rest.length) out+=ibSection('', 'Other', rest, rest.filter(function(x){ return x.unread||x.needs; }).length);
   return out || '<div class="empty">'+esc(emptyText)+'</div>';
 }
+// Inbox rows: drop the area name in front ("Staff leaving · "), and the center name when only one center is showing.
+var CTR_RE=/^(Sioux Falls|Brandon|SF|BV)$/i;
+function ibTidy(x){
+  var one = S.data.role!=='ALL' || S.center!=='all';
+  var parts=String(x.title||'').split(' · '), title=parts.length>1 ? parts.slice(1).join(' · ') : x.title;
+  var sub=String(x.sub||'').split(' · ').filter(function(b){ return !(one && CTR_RE.test(b.trim())); }).join(' · ');
+  if(CTR_RE.test(String(title).trim())){ if(one){ title=sub; sub=''; } }  // e.g. Overtime: "Sioux Falls" → "4 people projected over 40 hours"
+  return Object.assign({}, x, { title:title, sub:sub });
+}
 var IB_NAME={ term:'Staff leaving', termcare:'Care ending', vacation:'Family vacations', careplan:'Care plans' };
 function ibSection(k, name, items, nNew){
   var key='ib:'+(k||'other'), open=!!S.sect[key], shown=open?items:items.slice(0,3);
@@ -937,7 +955,7 @@ function ibSection(k, name, items, nNew){
   var head=(k?ico(k,true):'')+'<span class="ibn">'+esc(name)+'</span>';
   head = k && can(k) ? '<button type="button" class="ibhb" data-tile="'+k+'" aria-label="Open '+esc(name)+'">'+head+'<span class="ibch">'+svg('chev')+'</span></button>' : head;
   return '<section class="ibs" aria-label="'+esc(name)+'"><div class="ibh">'+head+'</div>'+
-    '<div class="card">'+shown.map(itemHtml).join('')+'</div>'+
+    '<div class="card">'+shown.map(function(x){ return itemHtml(ibTidy(x)); }).join('')+'</div>'+
     (items.length>3?'<button type="button" class="ibmore" data-sect="'+key+'" aria-expanded="'+open+'">'+(open?'Show less':'Show '+(items.length-3)+' more')+'</button>':'')+'</section>';
 }
 // On Board has no "SEE" tab: every new hire belongs to one center.
