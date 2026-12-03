@@ -936,7 +936,7 @@ function ibSection(k, name, items, nNew){
   // The icon + name open that area (what "See all" used to do).
   var head=(k?ico(k,true):'')+'<span class="ibn">'+esc(name)+'</span>';
   head = k && can(k) ? '<button type="button" class="ibhb" data-tile="'+k+'" aria-label="Open '+esc(name)+'">'+head+'<span class="ibch">'+svg('chev')+'</span></button>' : head;
-  return '<section class="ibs" aria-label="'+esc(name)+'"><div class="ibh">'+head+(nNew?'<span class="ibc">'+nNew+' new</span>':'')+'</div>'+
+  return '<section class="ibs" aria-label="'+esc(name)+'"><div class="ibh">'+head+'</div>'+
     '<div class="card">'+shown.map(itemHtml).join('')+'</div>'+
     (items.length>3?'<button type="button" class="ibmore" data-sect="'+key+'" aria-expanded="'+open+'">'+(open?'Show less':'Show '+(items.length-3)+' more')+'</button>':'')+'</section>';
 }
