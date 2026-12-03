@@ -776,17 +776,20 @@ function waitTasks(needs){
     return { key:'sign:'+x.center+'|'+x.start, kind:'print', c:x.center, k:'SCHEDULE', b:x.title+' sign', s:'Print it for the door · closed '+wd,
       acts:'<button type="button" class="wic" data-sign="'+x.center+'|'+x.start+'" aria-label="Print the sign" title="Print the sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>' }; });
   var SEND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
-  // Overtime: one card per center from the nightly Overtime report (hours clocked + still scheduled), same numbers as the report.
+  // Overtime: ONE row for everything you can see (both centers for the office), straight from the nightly report.
+  // Tapping it opens the report on All locations; filter there.
   var o=S.data && S.data.overtime;
-  if(o && !o.none && o.runAt && Date.now()-Date.parse(o.runAt)<4*864e5) otCenters().forEach(function(c){
-    var s=o.centers[c]||{}; if(s.ran===false) return;
-    var g=(s.people||[]).filter(otGoing).sort(function(a,b){ return (b.projected||0)-(a.projected||0); }); if(!g.length) return;
-    var fn=function(n){ return String(n||'').trim().split(/\s+/)[0]; }, cnt={}; (s.people||[]).forEach(function(p){ var f=fn(p.name); cnt[f]=(cnt[f]||0)+1; });
-    var nm=function(p){ var w=String(p.name||'').trim().split(/\s+/), f=w[0]; return cnt[f]>1&&w.length>1 ? f+' '+w[w.length-1].charAt(0)+'.' : f; };
-    var hrs=s.otHours!=null ? s.otHours : g.reduce(function(n,p){ return n+Math.max(0,(p.projected||0)-40); },0);
-    t.push({ key:'otr:'+c, kind:'overtime', c:c, k:'OVERTIME', b:String(g[0].name||'').trim()+(g.length>1?' + '+(g.length-1):''),
-      s:'Overtime · '+hrs1(hrs)+' hrs over 40 '+(o.preview?'next week':'this week'),
-      tap:'data-go="overtime"' }); });
+  if(o && !o.none && o.runAt && Date.now()-Date.parse(o.runAt)<4*864e5){
+    var g=[], hrs=0, cs=[];
+    otCenters().forEach(function(c){ var s=o.centers[c]||{}; if(s.ran===false) return;
+      var gc=(s.people||[]).filter(otGoing); if(!gc.length) return; cs.push(c);
+      gc.forEach(function(p){ g.push(Object.assign({_c:c},p)); });
+      hrs+= s.otHours!=null ? s.otHours : gc.reduce(function(n,p){ return n+Math.max(0,(p.projected||0)-40); },0); });
+    if(g.length){
+      g.sort(function(a,b){ return (b.cost||0)-(a.cost||0) || (b.over||0)-(a.over||0) || (b.projected||0)-(a.projected||0); });
+      t.push({ key:'otr', kind:'overtime', c:cs.length===1?cs[0]:'', k:'OVERTIME', b:String(g[0].name||'').trim()+(g.length>1?' + '+(g.length-1):''),
+        s:'Overtime · '+hrs1(hrs)+' OT hrs '+(o.preview?'next week':'this week'),
+        tap:'data-go="overtime" data-otall="1"' }); } }
   (S.stasks||[]).filter(function(x){ return x.k!=='OVERTIME' && (!S.center || S.center==='all' || x.center===S.center); }).forEach(function(x){
     var k=esc(x.key), acts = x.type==='toff'||x.type==='req'||x.type==='offer' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
       : x.type==='nudge' ? '<button type="button" class="wic" data-stask="nudge" data-key="'+k+'" aria-label="Send them a reminder" title="Send them a reminder">'+SEND+'</button>'
@@ -1447,6 +1450,7 @@ document.addEventListener('click',function(e){
   var go=t.getAttribute('data-go');
   if(go==='hiring-jobs'){ openHiring('jobs'); return; }
   if(go==='hiring'){ openHiring(''); return; }
+  if(t.hasAttribute('data-otall')){ S.pf=S.pf||{}; S.pf.overtime='all'; }
   if(go){ if(go==='needs'){ S.filter='needs'; setView('inbox'); } else setView(go); return; }
   if(t.hasAttribute('data-tile')){ var k=t.getAttribute('data-tile'); if(k==='hiring') openHiring(''); else if(k==='overtime') setView('overtime'); else setView('list',k); return; }
   if(t.hasAttribute('data-ctrmenu')){ S.ctrMenu=!S.ctrMenu; render(); return; }
