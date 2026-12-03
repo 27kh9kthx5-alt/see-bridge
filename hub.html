@@ -794,6 +794,10 @@ function waitTasks(needs){
     var k=esc(x.key), acts = x.type==='toff'||x.type==='req'||x.type==='offer' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
       : x.type==='nudge' ? '<button type="button" class="wic" data-stask="nudge" data-key="'+k+'" aria-label="Send them a reminder" title="Send them a reminder">'+SEND+'</button>'
       : '';
+    // "Publish the schedule" for the same week at both centers: one row (tapping opens the first center still to publish).
+    if(!acts && /^Publish/i.test(x.s||'')){ var same=t.find(function(y){ return y.pub && y.pub===x.week+'|'+x.s; });
+      if(same){ same.c=''; same.s=String(x.s).replace(/^Publish the schedule/i,'Publish both schedules'); return; }
+      t.push({ key:x.key, pub:x.week+'|'+x.s, kind:'sched', c:x.center, k:x.k, b:x.b, s:x.s, tap:'data-stask="go" data-key="'+k+'"' }); return; }
     t.push({ key:x.key, kind:'sched', c:x.center, k:x.k, b:x.b, s:x.s, acts:acts, tap:acts?'':'data-stask="go" data-key="'+k+'"' }); });
   needs.forEach(function(x){ var kn=(KIND[x.kind]||{}).name||'';
     var acts = x.pto ? '<button type="button" class="wic ghost" data-pto="deny" data-id="'+esc(x.pto)+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-pto="approve" data-id="'+esc(x.pto)+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>' : '';
