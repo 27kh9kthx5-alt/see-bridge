@@ -13,6 +13,7 @@
 <link rel="manifest" href="hub-manifest.json?v=2">
 <link rel="apple-touch-icon" href="images/hub-icon-180.png?v=2">
 <link rel="icon" type="image/png" href="images/hub-icon-192.png?v=2">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
 <style>
 :root{--c-main:#7B3FE4;--bg:#f2f2f7;--card:#fff;--ink:#1c1c1e;--sub:#5f5f66;--faint:#8e8e93;--line:#ececf0;--blue:#0a5bd3;--red:#d93025;--green:#15803d;
   --c-pto:var(--c-main);--c-hiring:var(--c-main);--c-enroll:var(--c-main);--c-careplan:var(--c-main);--c-vacation:var(--c-main);--c-overtime:var(--c-main);--c-term:#55555c;--c-termcare:#55555c;--c-onboard:var(--c-main)}
@@ -28,6 +29,18 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .round{position:relative;width:44px;height:44px;border-radius:22px;border:0;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hd{font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#1d1d1f;margin:0}
+h1.hd{margin:4px 0 0}
+.hd-g{color:#86868b}
+.brand{display:flex;align-items:center;gap:8px;margin-top:4px}.brand .ppl{width:34px;height:24px;flex:none}.brand h1.hd{margin:0}
+.hdt{position:relative}
+.ctrb{display:inline-flex;align-items:center;gap:3px;border:0;background:none;padding:0;margin:0;font:inherit;color:#86868b;letter-spacing:inherit;cursor:pointer;white-space:nowrap}
+.ctrb svg{width:16px;height:16px;stroke-width:3;margin-top:2px}.ctrb:active{opacity:.6}
+.ctrdim{position:fixed;inset:0;z-index:40;border:0;background:rgba(0,0,0,.06);padding:0}
+.ctrmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:41;width:220px;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:0}
+.ctrmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:0;border-bottom:.5px solid #e5e5ea;background:none;font-size:16px;font-weight:400;color:var(--ink);text-align:left;cursor:pointer}
+.ctrmenu button:last-child{border-bottom:0}.ctrmenu .ck{width:18px;color:var(--blue);font-weight:700}.ctrmenu i{width:10px;height:10px;border-radius:50%;margin-left:auto}
+.ctag{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px}
 .seg{display:flex;background:#e3e3e8;border-radius:10px;padding:2px;margin-top:16px}
 .seg button{flex:1;height:32px;border:0;border-radius:8px;background:transparent;font-size:13px;font-weight:500;color:#3a3a3f;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -536,7 +549,7 @@ var ICON = {
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   cklist:'<circle cx="5.5" cy="7" r="3" fill="currentColor"/><path d="m4.2 7 1 1 2-2" stroke="#fff" stroke-width="1.6"/><path d="M11.5 7h9"/><circle cx="5.5" cy="17" r="3"/><path d="M11.5 17h9"/>',
   docup:'<path d="M14 2.5H7.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M14 2.5V7h4.5"/><path d="M12 18v-7"/><path d="m9 14 3-3 3 3"/>',
-  check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', chev:'<path d="m9 18 6-6-6-6"/>', back:'<path d="m15 18-6-6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>', refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'
+  chevd:'<path d="m6 9 6 6 6-6"/>', check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', chev:'<path d="m9 18 6-6-6-6"/>', back:'<path d="m15 18-6-6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>', refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'
 };
 var KIND = {
   pto:{name:'PTO'}, hiring:{name:'Hiring'}, onboard:{name:'On Board'}, enroll:{name:'Enrollment'}, careplan:{name:'Care Plans'}, vacation:{name:'Family Vacations'}, overtime:{name:'Overtime'}, term:{name:'Terminations',full:'Termination of Employment'}, termcare:{name:'Terminations',full:'Termination of Care'}
@@ -647,7 +660,7 @@ function setView(v, arg){
 }
 // Icon color follows the center you're looking at: both centers purple, Sioux Falls blue, Brandon green.
 var CENTER_COLOR={all:'#7B3FE4',SF:'#0B6BEB',BV:'#40B549'};
-function paintCenter(){ var c=!S.data?'all':(S.data.role==='ALL'?(S.view==='list'&&S.list==='onboard'?obCenter():S.center):S.data.role); document.documentElement.style.setProperty('--c-main', CENTER_COLOR[c]||CENTER_COLOR.all); }
+function paintCenter(){ var c=!S.data?'all':(S.data.role==='ALL'?S.center:S.data.role); document.documentElement.style.setProperty('--c-main', CENTER_COLOR[c]||CENTER_COLOR.all); }
 function render(){
   var v=$('view'); paintCenter();
   if(!S.data){ v.innerHTML='<div class="empty"><span class="spin"></span> Loading…</div>'; return; }
@@ -662,7 +675,20 @@ function render(){
   else if(S.view==='overtime') v.innerHTML=overtimeView();
   else if(S.view==='sched') v.innerHTML=schedView();
 }
-function centerSeg(){
+// ---------- page header: "Bridge. SEE." / "Inbox. Brandon." — the gray part is the center menu ----------
+var CTR_NAME={all:'SEE',SF:'Sioux Falls',BV:'Brandon'};
+var PPL='<svg class="ppl" viewBox="0 0 60 41" aria-hidden="true"><rect x="1" y="25" width="9.5" height="16" rx="4.75" fill="#EF3A32"/><circle cx="5.75" cy="19.5" r="4.3" fill="#EF3A32"/><rect x="13" y="20" width="9.5" height="21" rx="4.75" fill="#F48B20"/><circle cx="17.75" cy="14.5" r="4.3" fill="#F48B20"/><rect x="25" y="15" width="9.5" height="26" rx="4.75" fill="#F5C116"/><circle cx="29.75" cy="9.5" r="4.3" fill="#F5C116"/><rect x="37" y="11" width="9.5" height="30" rx="4.75" fill="#40B549"/><circle cx="41.75" cy="5.5" r="4.3" fill="#40B549"/><rect x="49" y="8" width="9.5" height="33" rx="4.75" fill="#3F6FB9"/><circle cx="53.75" cy="4.3" r="4.3" fill="#3F6FB9"/></svg>';
+function ctrPick(){
+  if(S.data.role!=='ALL') return '<span class="hd-g">'+esc(CTR_NAME[S.data.role]||S.data.label||'')+'.</span>';
+  var menu = S.ctrMenu ? '<button type="button" class="ctrdim" data-ctrclose="1" aria-label="Close"></button><div class="ctrmenu" role="menu">'+['all','SF','BV'].map(function(c){ return '<button type="button" role="menuitemradio" aria-checked="'+(S.center===c)+'" data-center="'+c+'"><span class="ck">'+(S.center===c?'✓':'')+'</span>'+CTR_NAME[c]+'<i style="background:'+CENTER_COLOR[c]+'"></i></button>'; }).join('')+'</div>' : '';
+  return '<button type="button" class="ctrb" data-ctrmenu="1" aria-haspopup="menu" aria-expanded="'+!!S.ctrMenu+'" aria-label="Center: '+CTR_NAME[S.center]+'. Change">'+esc(CTR_NAME[S.center])+'.'+svg('chevd')+'</button>'+menu;
+}
+function pageHead(title, brand){
+  var t='<span class="hdt">'+esc(title)+'. '+ctrPick()+'</span>';
+  return brand ? '<div class="brand">'+PPL+'<h1 class="hd">'+t+'</h1></div>' : '<h1 class="hd">'+t+'</h1>';
+}
+function centerSeg(){ return ''; }
+function oldCenterSeg(){
   if(S.data.role!=='ALL') return '';
   return '<div class="seg" role="group" aria-label="Center">'+[['SF','Sioux Falls'],['all','SEE'],['BV','Brandon']].map(function(c){ return '<button type="button" data-center="'+c[0]+'" aria-pressed="'+(S.center===c[0])+'">'+c[1]+'</button>'; }).join('')+'</div>';
 }
@@ -762,8 +788,8 @@ function home(){
   [['onboard','new hire to enter','new hires to enter'],['term','staff termination','staff terminations'],['enroll','enrollment to set up','enrollments to set up'],['termcare','care termination','care terminations'],['careplan','care plan','care plans'],['vacation','vacation to process','vacations to process']].forEach(function(k){ var n=openN(k[0]); if(n) parts.push(plural(n,k[1],k[2])); });
   var d=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
   var n=f.filter(badgeOn).length;
-  var h='<div class="top"><div><div class="eyebrow">'+esc(d)+'</div><h1>'+esc(S.data.role==='ALL'?'SEE Bridge':'Bridge · '+S.data.label)+'</h1></div>'+
-    '<button type="button" class="round" data-go="inbox" aria-label="Inbox, '+n+' new">'+svg('bell')+(n?'<span class="badge">'+(n>99?'99+':n)+'</span>':'')+'</button></div>'+centerSeg()+signBanners(true);
+  var h='<div class="top" style="align-items:center"><div class="eyebrow">'+esc(d)+'</div>'+
+    '<button type="button" class="round" data-go="inbox" aria-label="Inbox, '+n+' new">'+svg('bell')+(n?'<span class="badge">'+(n>99?'99+':n)+'</span>':'')+'</button></div>'+pageHead('Bridge',true)+signBanners(true);
   h+=waitCard(needs);
   var team=[
     ['pto', ptoN, ptoN? plural(ptoN,'request','requests')+(isOffice()?' to approve':' waiting') : 'Nothing waiting'],
@@ -810,7 +836,7 @@ function hrs1(n){ return n==null ? '' : String(parseFloat(Number(n).toFixed(2)))
 function otHM(over){ var m=Math.round((Number(over)||0)*60); if(m<=0) return ''; return '+ '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0'); }
 // Center managers: their center only, no dollars. Hours per day (bold = clocked, italic = still scheduled), then Projected and Over.
 function overtimeMgrView(o){
-  var h='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button><div class="top"><div><h1>Overtime</h1>'+(o.runAt?'<div class="help" style="margin:2px 0 0">'+esc(otWeek(o))+'</div>':'')+'</div></div>';
+  var h='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button><div class="top"><div>'+pageHead('Overtime')+(o.runAt?'<div class="help" style="margin:2px 0 0">'+esc(otWeek(o))+'</div>':'')+'</div></div>';
   if(o.none || !o.runAt) return h+'<div class="empty">No report yet. The overtime report runs at 9 PM, Sunday through Thursday, and shows up here.</div>';
   if(Date.now()-Date.parse(o.runAt)>4*864e5) h+='<div class="ot-warn">This is the last report, from '+esc(new Date(o.runAt).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))+'. A newer one hasn’t come in.</div>';
   if(o.problems) h+='<div class="ot-warn"><b>Heads-up:</b> '+esc(o.problems)+'</div>';
@@ -857,7 +883,7 @@ function otDays(p){
 }
 function overtimeView(){
   var o=S.data.overtime||{}, office=isOffice(); // managers see this same screen: their center only, no dollars
-  var h='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button><div class="top"><div><h1>Overtime</h1>'+(o.runAt?'<div class="help" style="margin:2px 0 0">'+esc(otWeek(o))+'</div>':'')+'</div></div>'+centerSeg();
+  var h='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button><div class="top"><div>'+pageHead('Overtime')+(o.runAt?'<div class="help" style="margin:2px 0 0">'+esc(otWeek(o))+'</div>':'')+'</div></div>'+centerSeg();
   if(o.none || !o.runAt) return h+'<div class="empty">No report yet. The overtime report runs at 9 PM, Sunday through Thursday, and shows up here.</div>';
   var age=Date.now()-Date.parse(o.runAt);
   if(age>4*864e5) h+='<div class="ot-warn">This is the last report, from '+esc(new Date(o.runAt).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))+'. A newer one hasn’t come in.</div>';
@@ -908,7 +934,7 @@ function itemHtml(x){
   var tapGo = x.open==='hiring'||x.open==='overtime' ? ' data-go="'+esc(x.open)+'" data-read="'+esc(x.id)+'" role="button" tabindex="0"' : '';
   if(x.problem) acts+='<span class="tag bad">Not saved to Dropbox. Check the email.</span>';
   return '<div class="item'+(x.unread?' new':'')+(tapGo?' tapgo':'')+'" data-item="'+esc(x.id)+'"'+tapGo+'>'+ico(x.kind,true)+
-    '<div class="mid"><div class="t"><span class="tt">'+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
+    '<div class="mid"><div class="t"><span class="tt">'+(x.ib?'':ctrTag(x))+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
     (acts?'<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>':'')+'</div>'+(badgeOn(x)?'<span class="dot" aria-label="'+(x.unread?'New':'Needs you')+'"></span>':'')+(tapGo?'<span class="ichev">'+svg('chev')+'</span>':'')+'</div>';
 }
@@ -919,7 +945,7 @@ function itemHtmlSteps(x){
   if(x.link) acts+='<a class="ibtn" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-read="'+esc(x.id)+'" aria-label="'+esc(x.linkLabel||'Open')+'" title="'+esc(x.linkLabel||'Open')+'">'+svg('docup')+'</a>';
   if(x.problem) acts+='<span class="tag bad">Not saved to Dropbox. Check the email.</span>';
   return '<div class="item'+(x.unread?' new':'')+'" data-item="'+esc(x.id)+'">'+ico(x.kind,true)+
-    '<div class="mid"><div class="t"><span class="tt">'+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
+    '<div class="mid"><div class="t"><span class="tt">'+(x.ib?'':ctrTag(x))+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
     '<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>'+(open?checklistHtml(x):'')+'</div>'+(badgeOn(x)?'<span class="dot" aria-label="'+(x.unread?'New':'Needs you')+'"></span>':'')+'</div>';
 }
@@ -933,7 +959,7 @@ function inbox(){
   if(S.filter!=='all' && S.filter!=='needs') S.filter='all';
   var f=feed().filter(function(x){ return inFilter(x,S.filter); });
   var anyUnread=feed().some(function(x){ return x.unread; });
-  return '<div class="top"><h1>Inbox</h1></div>'+centerSeg()+
+  return pageHead('Inbox')+
     '<div class="chips" role="group" aria-label="Show">'+FILTERS.slice(0,2).map(function(c){ return '<button type="button" data-filter="'+c[0]+'" aria-pressed="'+(S.filter===c[0])+'">'+c[1]+'</button>'; }).join('')+
     (anyUnread?'<button type="button" class="link ibread" data-readall="1">Mark all read</button>':'')+'</div>'+
     (S.filter==='needs'||S.filter==='all'?signBanners(false):'')+
@@ -969,7 +995,7 @@ function ibTidy(x){
   var sub=wShort(x.sub).split(' · ').filter(function(b){ return !(one && CTR_RE.test(b.trim())); })
     .map(function(b){ return b.trim()==='Sioux Falls'?'SF':b.trim()==='Brandon'?'BV':b; }).join(' · ');
   if(CTR_RE.test(String(title).trim())){ if(one){ title=sub; sub=''; } }  // e.g. Overtime: "Sioux Falls" → "4 people projected over 40 hours"
-  return Object.assign({}, x, { title:title, sub:sub });
+  return Object.assign({}, x, { title:title, sub:sub, ib:true });
 }
 var IB_NAME={ term:'Staff leaving', termcare:'Care ending', vacation:'Family vacations', careplan:'Care plans' };
 function ibSection(k, name, items, nNew){
@@ -982,14 +1008,13 @@ function ibSection(k, name, items, nNew){
     (items.length>3?'<button type="button" class="ibmore" data-sect="'+key+'" aria-expanded="'+open+'">'+(open?'Show less':'Show '+(items.length-3)+' more')+'</button>':'')+'</section>';
 }
 // On Board has no "SEE" tab: every new hire belongs to one center.
-function obCenter(){ return S.center!=='all' ? S.center : (S.obCenter||'SF'); }
+// On SEE, rows from both centers get a small SF / BV tag.
+function ctrTag(x){ return S.data.role==='ALL' && S.center==='all' && (x.center==='SF'||x.center==='BV') ? '<span class="ctag" style="background:'+CENTER_COLOR[x.center]+'">'+x.center+'</span>' : ''; }
 function listView(kind){
-  var twoTab = kind==='onboard' && S.data.role==='ALL';
-  var f = twoTab ? (S.data.feed||[]).filter(function(x){ return x.kind===kind && (!x.center || x.center===obCenter()); }) : feed().filter(function(x){ return x.kind===kind; });
+  var f = feed().filter(function(x){ return x.kind===kind; });
   var extra = kind==='pto' && ptoAdminOK() ? '<div class="quick"><button type="button" data-go="ptoadmin">'+svg('chev','#0a5bd3')+'<span>'+ptoAdminLabel()+'</span></button></div>'
     : kind==='onboard' ? '<div class="quick"><button type="button" data-go="onboardform">'+svg('plus','#0a5bd3')+'<span>Fill out an On Board form</span></button></div>' : '';
-  var seg = twoTab ? '<div class="seg" role="group" aria-label="Center">'+[['SF','Sioux Falls'],['BV','Brandon']].map(function(c){ return '<button type="button" data-center="'+c[0]+'" data-ob="1" aria-pressed="'+(obCenter()===c[0])+'">'+c[1]+'</button>'; }).join('')+'</div>' : centerSeg();
-  var head='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button><div class="top"><h1>'+(KIND[kind].full||KIND[kind].name)+'</h1></div>'+seg+extra;
+  var head='<button type="button" class="back" data-go="home">'+svg('back')+'Home</button>'+pageHead(KIND[kind].full||KIND[kind].name)+extra;
   if(!(S.data.checklists||{})[kind]) return head+listHtml(f, kind==='onboard'?'No On Board forms in the last year.':'Nothing from the last 45 days.');
   // Checklist areas: open ones up top; finished ones fold into Completed; after 30 days they move to the Archive.
   var open=[], done=[], arch=[], now=Date.now();
@@ -1010,14 +1035,14 @@ function listView(kind){
 }
 function miniRow(x){
   var name=String(x.title||'').replace(/^On board · /,''), d=(String(x.sub||'').match(/Starts [^·]+/)||[''])[0].trim();
-  return '<button type="button" class="mini" data-mini="'+esc(x.id)+'" aria-expanded="false"><span class="okb" aria-label="Done">'+svg('check','#fff')+'</span><span class="mn">'+esc(name)+'</span><span class="md">'+esc(d)+'</span>'+svg('chev')+'</button>';
+  return '<button type="button" class="mini" data-mini="'+esc(x.id)+'" aria-expanded="false"><span class="okb" aria-label="Done">'+svg('check','#fff')+'</span><span class="mn">'+ctrTag(x)+esc(name)+'</span><span class="md">'+esc(d)+'</span>'+svg('chev')+'</button>';
 }
 function doneAt(x){ var m=0; Object.keys(x.checks||{}).forEach(function(k){ var a=Date.parse(x.checks[k].at); if(a>m) m=a; }); return m || Date.parse(x.at); }
 function archList(arch){ var q=String(S.arq||'').trim().toLowerCase(); var l=q?arch.filter(function(x){ return (x.title+' '+x.sub).toLowerCase().indexOf(q)>=0; }):arch; return listHtml(l, q?'No matches.':''); }
 function sw(id, on, label){ return '<span class="sw"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+' aria-label="'+esc(label)+'"><span></span></span>'; }
 function settings(){
   var p=S.prefs||{}, d=S.data;
-  var h='<h1>Settings</h1>';
+  var h='<h1 class="hd">Settings.</h1>';
   h+='<div class="grp">Signed in</div><div class="card"><div class="set"><span class="round" style="background:var(--ink);color:#fff;font-weight:700">'+esc((d.name||'?').charAt(0).toUpperCase())+'</span><div class="grow"><div style="font-weight:600">'+esc(d.name)+'</div><div class="sm">'+esc([d.username, d.roleName, d.role==='ALL'?'Both centers':d.label].filter(Boolean).join(' · '))+'</div></div><button type="button" class="link" data-logout="1" style="color:#b3261e">Log out</button></div>'+
     (d.account?'<button type="button" class="set urow" data-go="password"><span class="grow">Change password</span>'+svg('chev')+'</button>':'<div class="set"><div class="grow sm">Signed in with the shared passcode. Ask Brent for your own username.</div></div>')+'</div>';
   if(d.owner) h+='<div class="grp">People</div><div class="card"><button type="button" class="set urow" data-go="users"><span class="grow">Users<div class="sm">Add people, roles, areas and password resets</div></span>'+svg('chev')+'</button></div>';
@@ -1119,7 +1144,7 @@ var CNAME={SF:'Sioux Falls',BV:'Brandon'};
 function can(k){ return !S.data || !S.data.areas || S.data.areas[k]!==false; }
 function isOffice(){ return S.data && (S.data.office!==undefined ? S.data.office : S.data.role==='ALL'); }
 function passwordView(){
-  return '<button type="button" class="back" data-go="settings">'+svg('back')+'Settings</button><div class="top"><h1>Change password</h1></div>'+
+  return '<button type="button" class="back" data-go="settings">'+svg('back')+'Settings</button><div class="top"><h1 class="hd">Change password.</h1></div>'+
     '<form id="pw-form" class="card uform"><input type="text" autocomplete="username" value="'+esc(S.data.username||'')+'" readonly style="display:none">'+
     '<label>Current password<input id="pw-0" type="password" autocomplete="current-password" required maxlength="200"></label>'+
     '<label>New password<input id="pw-1" type="password" autocomplete="new-password" required minlength="8" maxlength="200"></label>'+
@@ -1130,9 +1155,9 @@ function passwordView(){
 function loadUsers(extra){ return post({action:'users'}).then(function(r){ if(r.locked){ apply(r); return; } if(!r.ok){ toast(r.error||'Couldn’t load users.'); return; } S.users=r; render(); }); }
 function usersView(){
   var back='<button type="button" class="back" data-go="settings">'+svg('back')+'Settings</button>';
-  if(!S.users){ loadUsers(); return back+'<div class="top"><h1>Users</h1></div><div class="empty"><span class="spin"></span> Loading…</div>'; }
+  if(!S.users){ loadUsers(); return back+'<div class="top"><h1 class="hd">Users.</h1></div><div class="empty"><span class="spin"></span> Loading…</div>'; }
   var U=S.users;
-  var h=back+'<div class="top"><h1>Users</h1><button type="button" class="pill go" data-uedit="new">'+svg('plus')+' Add user</button></div>';
+  var h=back+'<div class="top"><h1 class="hd">Users.</h1><button type="button" class="pill go" data-uedit="new">'+svg('plus')+' Add user</button></div>';
   if(!S.data.account) h+='<div class="note">Start by adding <b>yourself</b> as the Owner. You’ll get an email to choose your password. Then sign in with your username and add everyone else.</div>';
   h+= U.users.length ? '<div class="card">'+U.users.map(function(u){
     var st = !u.active ? '<span class="tag bad">Off</span>' : !u.hasPassword ? '<span class="tag need">'+(u.invited?'Invite sent':'No password yet')+'</span>' : '';
@@ -1145,7 +1170,7 @@ function usersView(){
 function grabU(){ var u=S.uedit; if(!u) return; ['name','username','email'].forEach(function(k){ var el=$('u-'+k); if(el) u[k]=el.value; }); var sid=$('u-staffid'); if(sid){ u.staffId=sid.value; if(sid.value==='new' && !u.center) u.center='SF'; var pp=((S.users&&S.users.people)||[]).find(function(x){ return x.id===sid.value; }); if(pp){ u.center=pp.center; if(!u.name) u.name=pp.name; if(!u.username) u.username=String(pp.name).toLowerCase().replace(/[^a-z ]/g,'').trim().replace(/\s+/g,'.'); } } }
 function userEdit(){
   var u=S.uedit, isNew=!u.id, mgr=u.role==='manager';
-  var h='<button type="button" class="back" data-go="users">'+svg('back')+'Users</button><div class="top"><h1>'+(isNew?'Add user':esc(u.name))+'</h1></div>';
+  var h='<button type="button" class="back" data-go="users">'+svg('back')+'Users</button><div class="top"><h1 class="hd">'+(isNew?'Add user':esc(u.name))+'.</h1></div>';
   h+='<div class="card uform"><label>Name<input id="u-name" autocomplete="off" maxlength="60" value="'+esc(u.name)+'" placeholder="First and last name"></label>'+
     '<label>Username<input id="u-username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30" value="'+esc(u.username)+'" placeholder="e.g. chelsea"></label>'+
     '<label>Email<input id="u-email" type="email" autocomplete="off" maxlength="120" value="'+esc(u.email)+'" placeholder="For invites and password resets"></label></div>';
@@ -1276,8 +1301,9 @@ document.addEventListener('click',function(e){
   if(go==='hiring'){ openHiring(''); return; }
   if(go){ if(go==='needs'){ S.filter='needs'; setView('inbox'); } else setView(go); return; }
   if(t.hasAttribute('data-tile')){ var k=t.getAttribute('data-tile'); if(k==='hiring') openHiring(''); else if(k==='overtime') setView('overtime'); else setView('list',k); return; }
-  if(t.hasAttribute('data-ob')){ S.obCenter=t.getAttribute('data-center'); if(S.center!=='all') S.center=S.obCenter; render(); return; }
-  if(t.hasAttribute('data-center')){ S.center=t.getAttribute('data-center'); render(); return; }
+  if(t.hasAttribute('data-ctrmenu')){ S.ctrMenu=!S.ctrMenu; render(); return; }
+  if(t.hasAttribute('data-ctrclose')){ S.ctrMenu=false; render(); return; }
+  if(t.hasAttribute('data-center')){ S.center=t.getAttribute('data-center'); S.ctrMenu=false; render(); return; }
   if(t.hasAttribute('data-filter')){ S.filter=t.getAttribute('data-filter'); render(); return; }
   if(t.hasAttribute('data-readall')){ post({action:'read',all:true}).then(function(r){ if(apply(r)) render(); }); (S.data.feed||[]).forEach(function(x){ x.unread=false; }); apply(S.data); render(); return; }
   if(t.hasAttribute('data-ckopen')){ var oid=t.getAttribute('data-ckopen'), ox=(S.data.feed||[]).find(function(y){ return y.id===oid; }); if(ox){ S.open[oid]=!isOpen(ox); if(ox.unread) markRead([oid]); render(); } return; }
@@ -1338,7 +1364,7 @@ document.addEventListener('change',function(e){
   var k=t.id.slice(3), o={}; o[k]=t.checked; S.prefs[k]=t.checked;
   post({action:'prefs', prefs:o}).then(function(r){ if(r.ok) S.prefs=r.prefs; else { toast(r.error||'Couldn’t save that.'); t.checked=!t.checked; } });
 });
-document.addEventListener('input',function(e){ if(e.target.id!=='ar-q') return; S.arq=e.target.value; var f=(S.list==='onboard'&&S.data.role==='ALL')?(S.data.feed||[]).filter(function(x){ return x.kind==='onboard' && (!x.center || x.center===obCenter()); }):feed().filter(function(x){ return x.kind===S.list; }), now=Date.now(); var arch=f.filter(function(x){ return !(x.steps && !x.done) && now-doneAt(x)>30*864e5; }); var box=$('ar-list'); if(box) box.innerHTML=archList(arch); });
+document.addEventListener('input',function(e){ if(e.target.id!=='ar-q') return; S.arq=e.target.value; var f=feed().filter(function(x){ return x.kind===S.list; }), now=Date.now(); var arch=f.filter(function(x){ return !(x.steps && !x.done) && now-doneAt(x)>30*864e5; }); var box=$('ar-list'); if(box) box.innerHTML=archList(arch); });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden && me && S.data) refresh(true); });
 setInterval(function(){ if(!document.hidden && me && S.data && S.view!=='settings') refresh(true); }, 60000);
 if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',function(e){ if(e.data && e.data.go==='inbox' && S.data){ refresh(true); setView('inbox'); } });
