@@ -102,6 +102,7 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .item .nt{font-size:13px;color:var(--sub);font-style:italic;overflow-wrap:anywhere}
 .item .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .pill{height:32px;padding:0 14px;border-radius:16px;border:0;background:#ececf0;color:var(--ink);font-size:13px;font-weight:600;display:inline-flex;align-items:center;cursor:pointer}
+.ibtn{width:40px;height:40px;border-radius:11px;border:0;background:#ececf0;color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;padding:0;text-decoration:none}.ibtn svg{width:22px;height:22px}.ibtn.on{background:var(--blue);color:#fff}.ibtn.on svg path[stroke='#fff']{stroke:var(--blue)}
 .pill.go{background:var(--blue);color:#fff}
 .pill.no{background:#fde8e7;color:#b3261e}
 .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;margin-right:6px;background:#ececf0;color:#3a3a3f}
@@ -525,6 +526,8 @@ var ICON = {
   overtime:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   termcare:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  cklist:'<circle cx="5.5" cy="7" r="3" fill="currentColor"/><path d="m4.2 7 1 1 2-2" stroke="#fff" stroke-width="1.6"/><path d="M11.5 7h9"/><circle cx="5.5" cy="17" r="3"/><path d="M11.5 17h9"/>',
+  docup:'<path d="M14 2.5H7.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M14 2.5V7h4.5"/><path d="M12 18v-7"/><path d="m9 14 3-3 3 3"/>',
   check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', chev:'<path d="m9 18 6-6-6-6"/>', back:'<path d="m15 18-6-6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>', refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'
 };
 var KIND = {
@@ -872,7 +875,7 @@ function itemHtml(x){
   var acts='';
   if(x.pto) acts+='<button type="button" class="pill go" data-pto="approve" data-id="'+esc(x.pto)+'">Approve</button><button type="button" class="pill no" data-pto="deny" data-id="'+esc(x.pto)+'">Deny</button>';
   if(x.kind==='pto' && x.needs && !x.pto) acts+='<span class="sb">Waiting for the office to approve.</span>';
-  if(x.link) acts+='<a class="pill" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-read="'+esc(x.id)+'">'+esc(x.linkLabel||'Open')+'</a>';
+  if(x.link) acts+='<a class="ibtn" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-read="'+esc(x.id)+'" aria-label="'+esc(x.linkLabel||'Open')+'" title="'+esc(x.linkLabel||'Open')+'">'+svg('docup')+'</a>';
   // Hiring and Overtime rows: the whole row opens it (no button).
   var tapGo = x.open==='hiring'||x.open==='overtime' ? ' data-go="'+esc(x.open)+'" data-read="'+esc(x.id)+'" role="button" tabindex="0"' : '';
   if(x.problem) acts+='<span class="tag bad">Not saved to Dropbox. Check the email.</span>';
@@ -884,8 +887,8 @@ function itemHtml(x){
 function itemHtmlSteps(x){
   var open=isOpen(x);
   var status = x.done ? '<span class="tag ok">Done</span>' : '<span class="tag need">'+esc(x.progress)+'</span>';
-  var acts='<button type="button" class="pill'+(x.done?'':' go')+'" data-ckopen="'+esc(x.id)+'" aria-expanded="'+open+'">'+(open?'Hide checklist':'Checklist')+'</button>';
-  if(x.link) acts+='<a class="pill" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-read="'+esc(x.id)+'">'+esc(x.linkLabel||'Open')+'</a>';
+  var acts='<button type="button" class="ibtn'+(open?' on':'')+'" data-ckopen="'+esc(x.id)+'" aria-expanded="'+open+'" aria-label="'+(open?'Hide checklist':'Checklist')+'" title="'+(open?'Hide checklist':'Checklist')+'">'+svg('cklist')+'</button>';
+  if(x.link) acts+='<a class="ibtn" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-read="'+esc(x.id)+'" aria-label="'+esc(x.linkLabel||'Open')+'" title="'+esc(x.linkLabel||'Open')+'">'+svg('docup')+'</a>';
   if(x.problem) acts+='<span class="tag bad">Not saved to Dropbox. Check the email.</span>';
   return '<div class="item'+(x.unread?' new':'')+'" data-item="'+esc(x.id)+'">'+ico(x.kind,true)+
     '<div class="mid"><div class="t"><span class="tt">'+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
