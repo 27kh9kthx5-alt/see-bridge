@@ -573,15 +573,35 @@ function apply(r){
   (r.feed||[]).forEach(function(x){ if(x.kind==='term' && x.id.indexOf('toc:')===0) x.kind='termcare'; });
   S.data=r; S.prefs=r.prefs;
   var ib=document.querySelector('nav [data-tab=inbox]'); if(ib) ib.classList.toggle('hidden', !!r.staff);
-  var n=(r.feed||[]).filter(function(x){ return x.unread||x.needs; }).length;
-  var b=$('nav-badge'); b.textContent=n>99?'99+':n; b.classList.toggle('hidden',!n);
-  try{ if(navigator.setAppBadge){ if(n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } }catch(e){}
+  navBadge();
   return true;
 }
 function refresh(quiet){
   if(!me || S.busy) return Promise.resolve();
   S.busy=true;
   return post({action:'feed'}).then(function(r){ S.busy=false; if(apply(r) && (!quiet || ['home','inbox','list'].indexOf(S.view)>=0) && !(quiet && document.activeElement && document.activeElement.id==='ar-q')) render(); });
+}
+// Red badge. Things that need action keep it until YOUR part is done:
+//  - PTO you can approve: until approved or denied.  - Interview to confirm: until confirmed.
+//  - Checklists: until every step you're allowed to check is checked (managers: not ADP / Tuition Express).
+// Everything else (new applicants, overtime, PTO heads-ups for managers…) keeps it until you open it.
+function myStepsLeft(x){
+  if(!x.steps || x.done) return false;
+  var defs=(S.data && S.data.checklists || {})[x.steps]; if(!defs || !defs.length) return true;
+  var c=x.checks||{}, office=isOffice();
+  return defs.some(function(d){ if(d.office && !office) return false;
+    return d.subs ? d.subs.some(function(b){ return !c[d.k+'.'+b.k]; }) : !c[d.k]; });
+}
+function badgeOn(x){
+  if(x.steps) return myStepsLeft(x);
+  if(x.kind==='pto' && x.needs && x.pto) return true;
+  if(x.kind==='hiring' && x.needs) return true;
+  return !!x.unread;
+}
+function navBadge(){
+  var n=((S.data&&S.data.feed)||[]).filter(badgeOn).length, b=$('nav-badge'); if(!b) return;
+  b.textContent=n>99?'99+':n; b.classList.toggle('hidden',!n);
+  try{ if(navigator.setAppBadge){ if(n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } }catch(e){}
 }
 function markRead(ids){
   ids=ids.filter(function(id){ var x=(S.data.feed||[]).find(function(y){ return y.id===id; }); if(x&&x.unread){ x.unread=false; return true; } return false; });
@@ -732,7 +752,7 @@ function waitCard(needs){
 function plural(n,a,b){ return n+' '+(n===1?a:b); }
 function home(){
   var f=feed(), needs=f.filter(function(x){ return x.needs; });
-  var unread=function(k){ return f.filter(function(x){ return x.kind===k && (x.unread||x.needs); }).length; };
+  var unread=function(k){ return f.filter(function(x){ return x.kind===k && badgeOn(x); }).length; };
   var ptoN=needs.filter(function(x){ return x.kind==='pto'; }).length;
   var ivN=needs.filter(function(x){ return x.kind==='hiring'; }).length;
   var newApps=f.filter(function(x){ return x.kind==='hiring' && x.unread && x.id.indexOf('app:')===0; }).length;
@@ -740,7 +760,7 @@ function home(){
   var parts=[]; if(ptoN) parts.push(plural(ptoN,'PTO request','PTO requests')); if(ivN) parts.push(plural(ivN,'interview to confirm','interviews to confirm'));
   [['onboard','new hire to enter','new hires to enter'],['term','staff termination','staff terminations'],['enroll','enrollment to set up','enrollments to set up'],['termcare','care termination','care terminations'],['careplan','care plan','care plans'],['vacation','vacation to process','vacations to process']].forEach(function(k){ var n=openN(k[0]); if(n) parts.push(plural(n,k[1],k[2])); });
   var d=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
-  var n=f.filter(function(x){ return x.unread||x.needs; }).length;
+  var n=f.filter(badgeOn).length;
   var h='<div class="top"><div><div class="eyebrow">'+esc(d)+'</div><h1>'+esc(S.data.role==='ALL'?'SEE Bridge':'Bridge · '+S.data.label)+'</h1></div>'+
     '<button type="button" class="round" data-go="inbox" aria-label="Inbox, '+n+' new">'+svg('bell')+(n?'<span class="badge">'+(n>99?'99+':n)+'</span>':'')+'</button></div>'+centerSeg()+signBanners(true);
   h+=waitCard(needs);
@@ -889,7 +909,7 @@ function itemHtml(x){
   return '<div class="item'+(x.unread?' new':'')+(tapGo?' tapgo':'')+'" data-item="'+esc(x.id)+'"'+tapGo+'>'+ico(x.kind,true)+
     '<div class="mid"><div class="t"><span class="tt">'+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
-    (acts?'<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>':'')+'</div>'+(x.unread?'<span class="dot" aria-label="New"></span>':'')+(tapGo?'<span class="ichev">'+svg('chev')+'</span>':'')+'</div>';
+    (acts?'<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>':'')+'</div>'+(badgeOn(x)?'<span class="dot" aria-label="'+(x.unread?'New':'Needs you')+'"></span>':'')+(tapGo?'<span class="ichev">'+svg('chev')+'</span>':'')+'</div>';
 }
 function itemHtmlSteps(x){
   var open=isOpen(x);
@@ -900,7 +920,7 @@ function itemHtmlSteps(x){
   return '<div class="item'+(x.unread?' new':'')+'" data-item="'+esc(x.id)+'">'+ico(x.kind,true)+
     '<div class="mid"><div class="t"><span class="tt">'+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
-    '<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>'+(open?checklistHtml(x):'')+'</div>'+(x.unread?'<span class="dot" aria-label="New"></span>':'')+'</div>';
+    '<div class="acts'+(/class="(pill|tag|sb)/.test(acts)?'':' ic')+'">'+acts+'</div>'+(open?checklistHtml(x):'')+'</div>'+(badgeOn(x)?'<span class="dot" aria-label="'+(x.unread?'New':'Needs you')+'"></span>':'')+'</div>';
 }
 function listHtml(items, emptyText){
   if(!items.length) return '<div class="empty">'+esc(emptyText)+'</div>';
@@ -928,7 +948,7 @@ function inboxSections(f, emptyText){
   groups.forEach(function(g){
     var secs=GROUPS[g[0]].map(function(k){ known.push(k);
       var items=f.filter(function(x){ return x.kind===k; }).sort(function(a,b){ return t(b)-t(a); });
-      return { k:k, items:items, n:items.filter(function(x){ return x.unread||x.needs; }).length, last:items.length?t(items[0]):0 }; })
+      return { k:k, items:items, n:items.filter(badgeOn).length, last:items.length?t(items[0]):0 }; })
       .filter(function(x){ return x.items.length; })
       .sort(function(a,b){ return (b.n?1:0)-(a.n?1:0) || b.last-a.last; });
     if(!secs.length) return;
@@ -1253,7 +1273,7 @@ document.addEventListener('click',function(e){
   if(go==='hiring-jobs'){ openHiring('jobs'); return; }
   if(go==='hiring'){ openHiring(''); return; }
   if(go){ if(go==='needs'){ S.filter='needs'; setView('inbox'); } else setView(go); return; }
-  if(t.hasAttribute('data-tile')){ var k=t.getAttribute('data-tile'); if(k==='hiring') openHiring(''); else if(k==='overtime') setView('overtime'); else setView('list',k); markRead(feed().filter(function(x){ return x.kind===k && x.unread && !x.needs && (!x.link || k==='onboard') && x.kind!=='pto'; }).map(function(x){ return x.id; })); return; }
+  if(t.hasAttribute('data-tile')){ var k=t.getAttribute('data-tile'); if(k==='hiring') openHiring(''); else if(k==='overtime') setView('overtime'); else setView('list',k); return; }
   if(t.hasAttribute('data-ob')){ S.obCenter=t.getAttribute('data-center'); if(S.center!=='all') S.center=S.obCenter; render(); return; }
   if(t.hasAttribute('data-center')){ S.center=t.getAttribute('data-center'); render(); return; }
   if(t.hasAttribute('data-filter')){ S.filter=t.getAttribute('data-filter'); render(); return; }
@@ -1263,7 +1283,7 @@ document.addEventListener('click',function(e){
     var cid=t.getAttribute('data-id'), box=t.getAttribute('data-check'), cx=(S.data.feed||[]).find(function(y){ return y.id===cid; });
     if(!cx) return; var on=t.getAttribute('aria-pressed')!=='true';
     cx.checks=cx.checks||{}; if(on) cx.checks[box]={ by:S.data.name, at:new Date().toISOString() }; else delete cx.checks[box];
-    S.open[cid]=true; render();
+    S.open[cid]=true; if(cx.unread) markRead([cid]); navBadge(); render();
     post({action:'check', id:cid, box:box, on:on}).then(function(r){ if(apply(r)){ render(); var nx=(S.data.feed||[]).find(function(y){ return y.id===cid; }); if(nx && nx.done && on) toast('All done: '+nx.title); } else refresh(true); });
     return;
   }
@@ -1299,7 +1319,7 @@ document.addEventListener('click',function(e){
   }
   if(t.hasAttribute('data-ulink')){ t.disabled=true; post({action:'userlink', id:S.uedit.id}).then(function(r){ t.disabled=false; if(r.ok){ S.users=r; toast(r.message); } else $('u-err').textContent=r.error||'That didn’t work.'; }); return; }
   if(t.hasAttribute('data-uremove')){ if(!confirm('Remove '+S.uedit.name+'? They won’t be able to sign in. You can add them again later.')) return; post({action:'userremove', id:S.uedit.id}).then(function(r){ if(r.ok){ S.users=r; toast(r.message); setView('users'); } else $('u-err').textContent=r.error||'That didn’t work.'; }); return; }
-  if(t.classList.contains('item')){ var iid=t.getAttribute('data-item'); var x=(S.data.feed||[]).find(function(y){ return y.id===iid; }); if(x && x.unread && (!x.needs || x.steps)){ markRead([iid]); t.classList.remove('new'); var dot=t.querySelector('.dot'); if(dot) dot.remove(); } }
+  // Tapping empty space in a row no longer clears its badge; opening or using the item does.
 });
 // Swipe the Waiting on you card left or right to step through tasks.
 (function(){ var x0=null, y0=0;
