@@ -2545,7 +2545,7 @@ function scToSheet(){
   var A=S.sc.toa, d=S.sc.data;
   var h='<div class="sc-ch"><div><b>Requests</b><div class="sm">'+(S.sc.center==='SF'?'Sioux Falls':'Brandon')+' · time off, pick-ups and swaps</div></div><button type="button" class="link" data-sc="toclose">Done</button></div>';
   if(!A) return '<div class="sc-sheet" role="dialog" aria-modal="true" aria-label="Time off"><div class="sc-card">'+h+'<div class="empty"><span class="spin"></span> Loading…</div></div></div>';
-  if(d&&d.canSetup) h+='<div class="sc-li" style="cursor:default"><span class="grow"><b>Daily limit</b><span class="sm">'+(A.maxOff?'Up to '+plural(A.maxOff,'person','people')+' off on a day. Staff can’t request a full day.':'No limit. Every request comes to you.')+'</span></span><span class="sc-step"><button type="button" data-sc="tomax" data-v="'+Math.max(0,A.maxOff-1)+'" aria-label="Fewer"'+(A.maxOff?'':' disabled')+'>−</button><span><b>'+(A.maxOff||'—')+'</b><small>'+(A.maxOff?'max':'no limit')+'</small></span><button type="button" data-sc="tomax" data-v="'+(A.maxOff+1)+'" aria-label="More">+</button></span></div>';
+  // Daily limit lives in the scheduler's Settings only (removed from Requests).
   var pend=A.requests.filter(function(t){ return t.status==='Pending'; }), appr=A.requests.filter(function(t){ return t.status==='Approved'; });
   var row=function(t){ var pto=t.kind==='pto';
     var sub=[TO_TYPE[t.kind]+(t.hours?' · '+t.hours+' hrs':''), t.kind!=='pto'&&t.reason?t.reason:'', t.status==='Pending'&&t.notice!=null?(t.notice<=0?'today':t.notice+' day'+(t.notice===1?'':'s')+' notice'):'', t.alsoOff&&t.alsoOff.length?'also off: '+t.alsoOff.join(', '):'', t.note?'“'+t.note+'”':''].filter(Boolean).join(' · ');
