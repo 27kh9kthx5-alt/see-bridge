@@ -15,8 +15,8 @@
 <link rel="icon" type="image/png" href="images/hub-icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
 <style>
-:root{--c-main:#7B3FE4;--bg:#f2f2f7;--card:#fff;--ink:#1c1c1e;--sub:#5f5f66;--faint:#8e8e93;--line:#ececf0;--blue:#0a5bd3;--red:#d93025;--green:#15803d;
-  --c-pto:var(--c-main);--c-hiring:var(--c-main);--c-enroll:var(--c-main);--c-careplan:var(--c-main);--c-vacation:var(--c-main);--c-overtime:var(--c-main);--c-term:#55555c;--c-termcare:#55555c;--c-onboard:var(--c-main)}
+:root{--c-main:#E5E5EA;--c-on:#3a3a3f;--bg:#f2f2f7;--card:#fff;--ink:#1c1c1e;--sub:#5f5f66;--faint:#8e8e93;--line:#ececf0;--blue:#0a5bd3;--red:#d93025;--green:#15803d;
+  --c-pto:var(--c-main);--c-hiring:var(--c-main);--c-enroll:var(--c-main);--c-careplan:var(--c-main);--c-vacation:var(--c-main);--c-overtime:var(--c-main);--c-term:var(--c-main);--c-termcare:var(--c-main);--c-onboard:var(--c-main)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
@@ -42,6 +42,32 @@ h1.hd{margin:4px 0 0}
 .ctrmenu button:last-child{border-bottom:0}.ctrmenu .ck{width:18px;color:var(--blue);font-weight:700}.ctrmenu i{width:10px;height:10px;border-radius:50%;margin-left:auto}
 .otd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}.chips .otd{margin-right:6px}
 .fbtn{width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;margin-top:-4px}.fbtn svg{width:26px;height:26px}.fbtn.on{color:var(--blue)}.fbtn:active{opacity:.6}
+.hm-btns{display:flex;gap:8px;align-items:center}
+.hm-wh{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 8px}.hm-wh .link{min-height:32px;padding:4px}
+.hm-cnt{display:inline-block;background:#ff3b30;color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:1px 8px;margin-left:8px;vertical-align:3px;font-family:-apple-system,system-ui,sans-serif}
+.hm-card{background:var(--card);border-radius:16px;overflow:hidden}
+.hm-w{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
+.hm-w:last-child{border-bottom:0}.hm-w:active{background:#f4f4f7}.hm-w .grow{flex:1;min-width:0;display:flex;flex-direction:column}
+.hm-w b{font-size:15px;font-weight:600}.hm-w small{font-size:13px;color:var(--sub)}.hm-w>svg{width:16px;height:16px;color:var(--faint);flex:none}
+.hm-acts{display:flex;gap:8px;flex:none}.hm-acts .wic{width:36px;height:36px;border:0;background:#ececf0;color:var(--ink)}.hm-acts .wic svg{width:18px;height:18px}.hm-acts .wic.ok{background:#1f9d45;color:#fff}.hm-acts .wic.ghost{background:#ececf0;color:var(--ink);border:0}
+.kico{width:30px!important;height:30px!important;border-radius:8px!important;flex:none}.kico svg{width:17px;height:17px}
+.hm-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hm-t{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border:0;border-radius:14px;padding:12px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+.hm-t:active{opacity:.7}.hm-t .grow{min-width:0;display:flex;flex-direction:column;padding-right:18px}
+.hm-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-t small{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-n{position:absolute;top:8px;right:8px;min-width:20px;height:20px;border-radius:10px;background:#ff3b30;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.ctrmenu button>svg{width:18px;height:18px;color:var(--blue);flex:none}
+.sr-bar{display:flex;align-items:center;gap:10px}
+.sr-f{flex:1;display:flex;align-items:center;gap:8px;background:#e3e3e8;border-radius:12px;height:40px;padding:0 12px}
+.sr-f svg{width:18px;height:18px;color:#8e8e93;flex:none}.sr-f input{flex:1;min-width:0;border:0;background:none;font-size:17px;outline:none;color:var(--ink);padding:0;height:100%}
+.sr-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.02em;margin:22px 4px 8px}.sr-h .link{text-transform:none;font-size:14px;min-height:28px;padding:0 4px}
+.sr-r,.sr-rec{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.sr-r:last-child,.sr-rec:last-child{border-bottom:0}.sr-r:active,.sr-rec:active{background:#f4f4f7}
+.sr-r .g{flex:1;min-width:0;display:flex;flex-direction:column}.sr-r b{font-size:15px;font-weight:600}.sr-r small{font-size:13px;color:var(--sub)}
+.sr-r mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}.sr-r>svg{width:16px;height:16px;color:var(--faint);flex:none}
+.sr-rec{font-size:16px}.sr-rec svg{width:16px;height:16px;color:#8e8e93;flex:none}
+.sr-t{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#e3f4e8;color:#14692f;margin-right:6px}.sr-t.need{background:#fff1d6;color:#8a4b00}.sr-t.arch{background:#ececf0;color:#5f5f66}
+.item.sr-hit{background:#fff8d6;transition:background .6s}
 .ctag{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px}
 .seg{display:flex;background:#e3e3e8;border-radius:10px;padding:2px;margin-top:16px}
 .seg button{flex:1;height:32px;border:0;border-radius:8px;background:transparent;font-size:13px;font-weight:500;color:#3a3a3f;cursor:pointer}
@@ -172,7 +198,7 @@ nav .badge{top:-2px;right:14px}
 .ask .grow b{display:block;font-size:15px;color:var(--ink)}
 .seg button[data-center][aria-pressed=true]{color:#fff;font-weight:600}
 .seg button[data-center=SF][aria-pressed=true]{background:#0B6BEB}
-.seg button[data-center=all][aria-pressed=true]{background:#7B3FE4}
+.seg button[data-center=all][aria-pressed=true]{background:#D1D1D6;color:var(--ink)}
 .seg button[data-center=BV][aria-pressed=true]{background:#40B549}
 .sect{display:flex;align-items:center;gap:10px;width:100%;margin-top:18px;padding:14px 16px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
 .mini{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
@@ -215,7 +241,7 @@ nav .badge{top:-2px;right:14px}
 .ot-num small{display:block;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .ot-num b .ot-red{color:#b3261e}
 .ot-over{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;background:#fde8e7;color:#b3261e;margin-left:6px;vertical-align:1px}
-.ot-rank{width:24px;height:24px;border-radius:12px;background:var(--c-main);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ot-rank{width:24px;height:24px;border-radius:12px;background:var(--c-main);color:var(--c-on);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ot-clear{display:flex;align-items:center;gap:12px;padding:16px 14px}
 .ot-clear .okb{width:28px;height:28px;border-radius:14px;background:#34c759;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ot-clear .okb svg{width:16px;height:16px}
@@ -551,7 +577,7 @@ var ICON = {
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   cklist:'<circle cx="5.5" cy="7" r="3" fill="currentColor"/><path d="m4.2 7 1 1 2-2" stroke="#fff" stroke-width="1.6"/><path d="M11.5 7h9"/><circle cx="5.5" cy="17" r="3"/><path d="M11.5 17h9"/>',
   docup:'<path d="M14 2.5H7.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M14 2.5V7h4.5"/><path d="M12 18v-7"/><path d="m9 14 3-3 3 3"/>',
-  filter:'<circle cx="12" cy="12" r="10"/><path d="M7 8.5h10M8.8 12h6.4M10.6 15.5h2.8"/>', filterf:'<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 8.5h10M8.8 12h6.4M10.6 15.5h2.8" stroke="#fff"/>', chevd:'<path d="m6 9 6 6 6-6"/>', check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', chev:'<path d="m9 18 6-6-6-6"/>', back:'<path d="m15 18-6-6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>', refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'
+  filter:'<circle cx="12" cy="12" r="10"/><path d="M7 8.5h10M8.8 12h6.4M10.6 15.5h2.8"/>', filterf:'<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 8.5h10M8.8 12h6.4M10.6 15.5h2.8" stroke="#fff"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', chevd:'<path d="m6 9 6 6 6-6"/>', check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', chev:'<path d="m9 18 6-6-6-6"/>', back:'<path d="m15 18-6-6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>', refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'
 };
 var KIND = {
   pto:{name:'PTO'}, hiring:{name:'Hiring'}, onboard:{name:'On Board'}, enroll:{name:'Enrollment'}, careplan:{name:'Care Plans'}, vacation:{name:'Family Vacations'}, overtime:{name:'Overtime'}, term:{name:'Terminations',full:'Termination of Employment'}, termcare:{name:'Terminations',full:'Termination of Care'}
@@ -567,7 +593,7 @@ var me = load();
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function svg(name, color){ return '<svg viewBox="0 0 24 24" fill="none" stroke="'+(color||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[name]+'</svg>'; }
-function ico(kind, sm){ return '<span class="ico'+(sm?' sm':'')+'" style="background:var(--c-'+kind+')">'+svg(kind,'#fff')+'</span>'; }
+function ico(kind, sm){ return '<span class="ico'+(sm?' sm':'')+'" style="background:var(--c-'+kind+');color:var(--c-on)">'+svg(kind)+'</span>'; }
 // On SEE, a row's icon is colored by its center (blue Sioux Falls, green Brandon) instead of spelling the center out.
 function onSEE(){ return S.data && S.data.role==='ALL' && S.center==='all'; }
 function rowIco(x){ if(onSEE() && CENTER_COLOR[x.center] && (x.center==='SF'||x.center==='BV')) return '<span class="ico sm" style="background:'+CENTER_COLOR[x.center]+'" title="'+CTR_NAME[x.center]+'" aria-label="'+CTR_NAME[x.center]+'">'+svg(x.kind,'#fff')+'</span>'; return ico(x.kind,true); }
@@ -648,7 +674,7 @@ function group(at){
 
 // ---------- views ----------
 function setView(v, arg){
-  S.pfMenu=false;
+  S.pfMenu=false; S.plusMenu=false; if(v==='search' && S.view!=='search'){ S.prevView=S.view; S.prevList=S.list; S.sq=''; S.sjump=''; S.srv=null; }
   if(v!=='sched' && S.view==='sched' && S.sc && S.sc.lockCenter) scLock('drop');
   S.view=v; if(v==='list') S.list=arg;
   var emb = v==='hiring'||v==='ptoadmin'||v==='onboardform';
@@ -665,12 +691,13 @@ function setView(v, arg){
   window.scrollTo(0,0);
 }
 // Icon color follows the center you're looking at: both centers purple, Sioux Falls blue, Brandon green.
-var CENTER_COLOR={all:'#7B3FE4',SF:'#0B6BEB',BV:'#40B549'};
-function paintCenter(){ var c=!S.data?'all':(S.data.role==='ALL'?S.center:S.data.role); document.documentElement.style.setProperty('--c-main', CENTER_COLOR[c]||CENTER_COLOR.all); }
+var CENTER_COLOR={all:'#D1D1D6',SF:'#0B6BEB',BV:'#40B549'};  // SEE is a light gray; Sioux Falls blue; Brandon green
+function paintCenter(){ var c=!S.data?'all':(S.data.role==='ALL'?S.center:S.data.role), see=!(c==='SF'||c==='BV'), r=document.documentElement.style;
+  r.setProperty('--c-main', see?'#E5E5EA':CENTER_COLOR[c]); r.setProperty('--c-on', see?'#3a3a3f':'#fff'); }
 function render(){
   var v=$('view'); paintCenter();
   if(!S.data){ v.innerHTML='<div class="empty"><span class="spin"></span> Loading…</div>'; return; }
-  if(S.data.staff && ['inbox','list','users','useredit','overtime','sched'].indexOf(S.view)>=0) S.view='home';
+  if(S.data.staff && ['inbox','list','users','useredit','overtime','sched','search'].indexOf(S.view)>=0) S.view='home';
   if(S.view==='home') v.innerHTML=S.data.staff?myView():home();
   else if(S.view==='inbox') v.innerHTML=inbox();
   else if(S.view==='list') v.innerHTML=listView(S.list);
@@ -680,6 +707,7 @@ function render(){
   else if(S.view==='password') v.innerHTML=passwordView();
   else if(S.view==='overtime') v.innerHTML=overtimeView();
   else if(S.view==='sched') v.innerHTML=schedView();
+  else if(S.view==='search'){ v.innerHTML=searchView(); var q=$('sq'); if(q && document.activeElement!==q && !S.sqBlur){ q.focus(); try{ q.setSelectionRange(q.value.length,q.value.length); }catch(e){} } }
   fitHeads();
 }
 // ---------- page header: "Bridge. SEE." / "Inbox. Brandon." — the gray part is the center menu ----------
@@ -742,10 +770,10 @@ function wShort(str){ var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Se
     .replace(/:00 ?([AP]M)/gi,' $1').replace(/(\d)([AP]M)\b/g,'$1 $2').replace(/ → back /g,' → back '); }
 function waitTasks(needs){
   var ctr=function(c){ return c==='SF'?'Sioux Falls':'Brandon'; }, both=S.data && S.data.role==='ALL';
-  var allV=both && (!S.center || S.center==='all'), at=function(c){ return allV ? ' · '+ctr(c) : ''; };
+  var at=function(){ return ''; };  // the row icon's color says the center
   var md=function(iso){ return (+iso.slice(5,7))+'/'+(+iso.slice(8,10)); };
   var t=signList(true).map(function(x){ var wd=x.dates.length>1?md(x.dates[0])+'–'+md(x.dates[x.dates.length-1]):md(x.start);
-    return { key:'sign:'+x.center+'|'+x.start, k:'SCHEDULE', b:x.title, s:'Print the door sign · closed '+wd+at(x.center),
+    return { key:'sign:'+x.center+'|'+x.start, kind:'print', c:x.center, k:'SCHEDULE', b:x.title+' sign', s:'Print it for the door · closed '+wd,
       acts:'<button type="button" class="wic" data-sign="'+x.center+'|'+x.start+'" aria-label="Print the sign" title="Print the sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>' }; });
   var SEND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
   // Overtime: one card per center from the nightly Overtime report (hours clocked + still scheduled), same numbers as the report.
@@ -756,14 +784,14 @@ function waitTasks(needs){
     var fn=function(n){ return String(n||'').trim().split(/\s+/)[0]; }, cnt={}; (s.people||[]).forEach(function(p){ var f=fn(p.name); cnt[f]=(cnt[f]||0)+1; });
     var nm=function(p){ var w=String(p.name||'').trim().split(/\s+/), f=w[0]; return cnt[f]>1&&w.length>1 ? f+' '+w[w.length-1].charAt(0)+'.' : f; };
     var hrs=s.otHours!=null ? s.otHours : g.reduce(function(n,p){ return n+Math.max(0,(p.projected||0)-40); },0);
-    t.push({ key:'otr:'+c, k:'OVERTIME', b:(g.length===1?'1 person':g.length+' people')+' over 40 hours',
-      s:hrs1(hrs)+' hrs of overtime '+(o.preview?'scheduled next week':'projected this week')+' · '+g.slice(0,4).map(function(p){ return nm(p)+' '+hrs1(p.projected); }).join(', ')+(g.length>4?' +'+(g.length-4)+' more':'')+at(c),
+    t.push({ key:'otr:'+c, kind:'overtime', c:c, k:'OVERTIME', b:String(g[0].name||'').trim()+(g.length>1?' + '+(g.length-1):''),
+      s:'Overtime · '+hrs1(hrs)+' hrs over 40 '+(o.preview?'next week':'this week'),
       tap:'data-go="overtime"' }); });
   (S.stasks||[]).filter(function(x){ return x.k!=='OVERTIME' && (!S.center || S.center==='all' || x.center===S.center); }).forEach(function(x){
     var k=esc(x.key), acts = x.type==='toff'||x.type==='req'||x.type==='offer' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
       : x.type==='nudge' ? '<button type="button" class="wic" data-stask="nudge" data-key="'+k+'" aria-label="Send them a reminder" title="Send them a reminder">'+SEND+'</button>'
       : '';
-    t.push({ key:x.key, k:x.k, b:x.b, s:x.s+at(x.center), acts:acts, tap:acts?'':'data-stask="go" data-key="'+k+'"' }); });
+    t.push({ key:x.key, kind:'sched', c:x.center, k:x.k, b:x.b, s:x.s, acts:acts, tap:acts?'':'data-stask="go" data-key="'+k+'"' }); });
   needs.forEach(function(x){ var kn=(KIND[x.kind]||{}).name||'';
     var acts = x.pto ? '<button type="button" class="wic ghost" data-pto="deny" data-id="'+esc(x.pto)+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-pto="approve" data-id="'+esc(x.pto)+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>' : '';
     var tap = x.pto ? '' : x.link ? { href:x.link, attrs:'data-read="'+esc(x.id)+'"' }
@@ -773,9 +801,12 @@ function waitTasks(needs){
     var bits=wShort(x.sub).split(' · ').filter(function(b){ return b && !/^(Sioux Falls|Brandon|SF|BV|Either center|confirm it)$/i.test(b); });
     var hrsB=''; if(x.kind==='pto') bits=bits.filter(function(b){ if(/^\d+(\.\d+)? hrs?$/.test(b)){ hrsB=b.replace(/hrs?$/, b==='1 hr'?'hour':'hours'); return false; } return true; });
     var verb=x.kind==='pto'?'Approve'+(hrsB?' '+hrsB:' PTO'):x.kind==='hiring'&&x.needs?'Confirm interview':W_ACT[x.kind]||'';
-    if(x.steps && x.progress) bits.push(x.progress+' done');
+    // Keep it to one line: the action, the key date, progress.
+    if(x.kind==='enroll' && bits.length){ name=bits.shift(); }
+    if(x.steps) bits=bits.filter(function(b){ return /\d/.test(b); }).slice(0,1).map(function(b){ return b.replace(/^(Last day|Starts) /,function(m,w){ return w==='Starts'?'starts ':'last day '; }); });
+    if(x.steps && x.progress) bits.push(x.progress);
     if(x.note) bits.push('“'+x.note+'”');
-    t.push({ key:x.id, k:(kn||'Needs you').toUpperCase(), b:name, s:[verb].concat(bits).filter(Boolean).join(' · ')+at(x.center), acts:acts, tap:tap }); });
+    t.push({ key:x.id, kind:x.kind, c:x.center, k:(kn||'Needs you').toUpperCase(), b:name, s:[verb].concat(bits).filter(Boolean).join(' · '), acts:acts, tap:tap }); });
   return t; }
 function waitCard(needs){
   var t=waitTasks(needs);
@@ -791,41 +822,126 @@ function waitCard(needs){
       return '<div class="wtext">'+inner+'</div>'; })()
     +((x.acts||dots)?'<div class="wside">'+(x.acts?'<div class="wacts">'+x.acts+'</div>':'')+(dots?'<div class="wfoot">'+dots+'</div>':'')+'</div>':'')+'</div>'; }
 function plural(n,a,b){ return n+' '+(n===1?a:b); }
+// Icon for a row: the center's color (blue Sioux Falls, green Brandon) when it belongs to one, else the area's color.
+var XICON={ print:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>' };
+function kIco(kind, c){ var bg=(c==='SF'||c==='BV')?CENTER_COLOR[c]:'var(--c-'+(ICON[kind]?kind:'main')+')', fg=(c==='SF'||c==='BV')?'#fff':'var(--c-on)';
+  var g=ICON[kind]||XICON[kind]||ICON.pto; return '<span class="ico sm kico" style="background:'+bg+';color:'+fg+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+g+'</svg></span>'; }
+var HM_NAME={ term:'Staff leaving', termcare:'Care ending', vacation:'Vacations', careplan:'Care plans' };
+// ---------- search: everything you can see in Bridge, plus older and archived items from the server ----------
+var SR_RECENT='seeBridgeRecent';
+function srRecent(){ try{ return JSON.parse(localStorage.getItem(SR_RECENT)||'[]'); }catch(e){ return []; } }
+function srRemember(q){ q=String(q||'').trim(); if(q.length<2) return; var r=srRecent().filter(function(x){ return x.toLowerCase()!==q.toLowerCase(); }); r.unshift(q); try{ localStorage.setItem(SR_RECENT, JSON.stringify(r.slice(0,6))); }catch(e){} }
+function srText(x){ return (x.title+' '+(x.sub||'')+' '+(x.note||'')+' '+((KIND[x.kind]||{}).full||'')+' '+((KIND[x.kind]||{}).name||'')+' '+(HM_NAME[x.kind]||'')).toLowerCase(); }
+function srMark(str,q){ str=String(str||''); if(!q) return esc(str); var i=str.toLowerCase().indexOf(q.toLowerCase()); if(i<0) return esc(str); return esc(str.slice(0,i))+'<mark>'+esc(str.slice(i,i+q.length))+'</mark>'+esc(str.slice(i+q.length)); }
+var SR_JUMP=[['needs','Needs me'],['open','Open checklists'],['start','Starting soon'],['last','Last day soon']];
+function srSoon(x, word){ var m=new RegExp(word+' (?:[A-Z][a-z]{2}, )?([A-Z][a-z]{2}) (\\d{1,2})').exec(x.sub||''); if(!m) return false;
+  var now=new Date(), d=new Date(m[1]+' '+m[2]+' '+now.getFullYear()); if(d<now-60*864e5) d.setFullYear(d.getFullYear()+1);
+  var days=(d-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5; return days>=0 && days<=14; }
+function srResults(){
+  var q=String(S.sq||'').trim(), j=S.sjump, words=q.toLowerCase().split(/\s+/).filter(Boolean), all=(S.data.feed||[]).slice();
+  var seen={}; all.forEach(function(x){ seen[x.id]=1; });
+  var srv=(S.srv&&S.srv.q===q.toLowerCase()&&S.srv.items)||[]; srv.forEach(function(x){ if(!seen[x.id]){ seen[x.id]=1; all.push(Object.assign({srv:true},x)); } });
+  var mine=S.data.role==='ALL'?null:S.data.role;
+  var list=all.filter(function(x){ if(mine && x.center && x.center!==mine) return false;
+    if(j==='needs') return badgeOn(x)||x.needs; if(j==='open') return x.steps && !x.done;
+    if(j==='start') return /^(onboard|enroll)$/.test(x.kind) && srSoon(x,'Starts'); if(j==='last') return /^(term|termcare)$/.test(x.kind) && srSoon(x,'Last day');
+    if(!words.length) return false; var t=srText(x); return words.every(function(w){ return t.indexOf(w)>=0; }); });
+  return list.sort(function(a,b){ return (Date.parse(b.at)||0)-(Date.parse(a.at)||0); });
+}
+function srRow(x,q){
+  var parts=String(x.title||'').split(' · '), name=parts.length>1?parts.slice(1).join(' · '):x.title;
+  var sub=wShort(x.sub).split(' · ').filter(function(b){ return !CTR_RE.test(b.trim()); }).join(' · ');
+  var tag = x.archived ? '<span class="sr-t arch">Archived</span>' : x.steps ? (x.done?'<span class="sr-t">Done</span>':'<span class="sr-t need">'+esc(x.progress||'Open')+'</span>') : x.status ? '<span class="sr-t'+(x.status==='Approved'?'':' need')+'">'+esc(x.status)+'</span>' : '';
+  var area=HM_NAME[x.kind]||(KIND[x.kind]||{}).name||'';
+  return '<button type="button" class="sr-r" data-sres="'+esc(x.id)+'">'+kIco(x.kind,x.center)+'<span class="g"><b>'+srMark(name,q)+'</b><small>'+tag+esc(area)+(sub?' · '+srMark(sub,q):'')+'</small></span>'+svg('chev')+'</button>';
+}
+function srListHtml(){
+  var q=String(S.sq||'').trim(), j=S.sjump;
+  if(!q && !j){ var r=srRecent();
+    return (r.length?'<div class="sr-h">Recent<button type="button" class="link" data-srclear="1">Clear</button></div><div class="hm-card">'+r.map(function(x){ return '<button type="button" class="sr-rec" data-srq="'+esc(x)+'">'+svg('search')+'<span>'+esc(x)+'</span></button>'; }).join('')+'</div>':'')+
+      '<div class="sr-h">Jump to</div><div class="chips" style="margin-top:0">'+SR_JUMP.map(function(c){ return '<button type="button" data-sjump="'+c[0]+'">'+c[1]+'</button>'; }).join('')+'</div>'; }
+  var res=srResults(), out=j?'<div class="chips" style="margin-top:14px"><button type="button" aria-pressed="true" data-sjump="">'+esc((SR_JUMP.find(function(c){ return c[0]===j; })||[])[1]||'')+' ×</button></div>':'';
+  [['team','Team members'],['families','Families']].forEach(function(g){ var rows=res.filter(function(x){ return GROUPS[g[0]].indexOf(x.kind)>=0; });
+    if(rows.length) out+='<div class="sr-h">'+g[1]+' · '+rows.length+'</div><div class="hm-card">'+rows.slice(0,40).map(function(x){ return srRow(x,j?'':q); }).join('')+'</div>'; });
+  var other=res.filter(function(x){ return GROUPS.team.indexOf(x.kind)<0 && GROUPS.families.indexOf(x.kind)<0; });
+  if(other.length) out+='<div class="sr-h">Other · '+other.length+'</div><div class="hm-card">'+other.slice(0,20).map(function(x){ return srRow(x,j?'':q); }).join('')+'</div>';
+  if(!res.length) out+='<div class="empty">'+(S.srvBusy?'<span class="spin"></span> Looking in older records…':'Nothing matches “'+esc(q||'')+'”.')+'</div>';
+  else if(S.srvBusy) out+='<p class="help" style="text-align:center"><span class="spin"></span> Looking in older records…</p>';
+  else if(q && S.srvMissing) out+='<p class="help" style="text-align:center">Showing the last 45 days. Older records will show up here once the server update is in.</p>';
+  return out;
+}
+function searchView(){
+  return '<div class="sr-bar"><label class="sr-f">'+svg('search')+'<input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="People, families, forms" value="'+esc(S.sq||'')+'" aria-label="Search"></label><button type="button" class="link" data-srcancel="1">Cancel</button></div><div id="sr-list">'+srListHtml()+'</div>';
+}
+function srPaint(){ var b=$('sr-list'); if(b) b.innerHTML=srListHtml(); }
+var srT=0;
+function srAsk(){ var q=String(S.sq||'').trim().toLowerCase(); clearTimeout(srT); if(q.length<2){ S.srvBusy=false; return; }
+  srT=setTimeout(function(){ S.srvBusy=true; srPaint();
+    post({action:'search', q:q}).then(function(r){ if(String(S.sq||'').trim().toLowerCase()!==q) return; S.srvBusy=false;
+      if(r && r.ok && Array.isArray(r.results)){ S.srvMissing=false; (r.results||[]).forEach(function(x){ if(x.kind==='term' && String(x.id).indexOf('toc:')===0) x.kind='termcare'; }); S.srv={ q:q, items:r.results }; }
+      else S.srvMissing=true;
+      srPaint(); }); }, 300); }
+function srOpen(id){
+  var x=(S.data.feed||[]).find(function(y){ return y.id===id; }) || ((S.srv&&S.srv.items)||[]).find(function(y){ return y.id===id; }); if(!x) return;
+  srRemember(S.sq);
+  if(x.kind==='hiring'){ openHiring(''); return; }
+  if(x.kind==='overtime'){ setView('overtime'); return; }
+  var inFeed=(S.data.feed||[]).some(function(y){ return y.id===id; });
+  if(!inFeed && x.link){ window.open(x.link,'_blank','noopener'); return; }
+  S.pf=S.pf||{}; S.pf[x.kind]='all';
+  if(inFeed){ S.open[id]=true; setView('list',x.kind); setTimeout(function(){ var el=document.querySelector('[data-item="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]'); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('sr-hit'); setTimeout(function(){ el.classList.remove('sr-hit'); },1600); } },60); return; }
+  // Older item: open its area with the archive search filled in.
+  S.arq=String(x.title||'').split(' · ').slice(-1)[0]; S.sect[x.kind+':arch']=true; S.sect[x.kind+':done']=true; setView('list',x.kind);
+}
+function plusMenuItems(){ var a=[];
+  if(issuer()&&can('pto')) a.push(['data-go="ptoadmin"','Issue PTO']);
+  if(can('hiring')) a.push(['data-go="hiring-jobs"','Post a job']);
+  if(can('onboard')) a.push(['data-go="onboardform"','On Board form']);
+  return a; }
 function home(){
-  var f=feed(), needs=f.filter(function(x){ return x.needs; });
-  var unread=function(k){ return f.filter(function(x){ return x.kind===k && badgeOn(x); }).length; };
-  var ptoN=needs.filter(function(x){ return x.kind==='pto'; }).length;
+  var f=feed(), needs=f.filter(function(x){ return x.steps ? myStepsLeft(x) : (x.needs && (x.kind!=='pto' || x.pto)); });
+  var cnt=function(k){ return f.filter(function(x){ return x.kind===k && badgeOn(x); }).length; };
+  var ptoN=f.filter(function(x){ return x.kind==='pto' && x.needs; }).length;
   var ivN=needs.filter(function(x){ return x.kind==='hiring'; }).length;
   var newApps=f.filter(function(x){ return x.kind==='hiring' && x.unread && x.id.indexOf('app:')===0; }).length;
   var openN=function(k){ return f.filter(function(x){ return x.kind===k && x.steps && !x.done; }).length; };
-  var parts=[]; if(ptoN) parts.push(plural(ptoN,'PTO request','PTO requests')); if(ivN) parts.push(plural(ivN,'interview to confirm','interviews to confirm'));
-  [['onboard','new hire to enter','new hires to enter'],['term','staff termination','staff terminations'],['enroll','enrollment to set up','enrollments to set up'],['termcare','care termination','care terminations'],['careplan','care plan','care plans'],['vacation','vacation to process','vacations to process']].forEach(function(k){ var n=openN(k[0]); if(n) parts.push(plural(n,k[1],k[2])); });
   var d=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
-  var n=f.filter(badgeOn).length;
-  var h='<div class="top" style="align-items:center"><div class="eyebrow">'+esc(d)+'</div>'+
-    '<button type="button" class="round" data-go="inbox" aria-label="Inbox, '+n+' new">'+svg('bell')+(n?'<span class="badge">'+(n>99?'99+':n)+'</span>':'')+'</button></div>'+pageHead('Bridge',true)+signBanners(true);
-  h+=waitCard(needs);
-  var team=[
-    ['pto', ptoN, ptoN? plural(ptoN,'request','requests')+(isOffice()?' to approve':' waiting') : 'Nothing waiting'],
-    ['hiring', unread('hiring'), [newApps?newApps+' new':'', ivN?ivN+' to confirm':''].filter(Boolean).join(' · ')||'All caught up'],
-    ['onboard', unread('onboard'), openN('onboard')? openN('onboard')+' to enter' : unread('onboard')? plural(unread('onboard'),'new form','new forms') : 'New hires'],
-    ['term', unread('term'), openN('term')? openN('term')+' open' : unread('term')? unread('term')+' new' : 'Termination of employment']
-  ];
-  if(S.data.overtime) team.push(['overtime', unread('overtime'), otTileLabel()]);
-  var fam=[
-    ['enroll', unread('enroll'), openN('enroll')? openN('enroll')+' to set up' : unread('enroll')? plural(unread('enroll'),'new packet','new packets') : 'All caught up'],
-    ['careplan', unread('careplan'), openN('careplan')? openN('careplan')+' open' : unread('careplan')? plural(unread('careplan'),'new plan','new plans') : 'All caught up'],
-    ['vacation', unread('vacation'), openN('vacation')? openN('vacation')+' to process' : unread('vacation')? plural(unread('vacation'),'new request','new requests') : 'All caught up'],
-    ['termcare', unread('termcare'), openN('termcare')? openN('termcare')+' open' : unread('termcare')? unread('termcare')+' new' : 'Termination of care']
-  ];
-  var grid=function(tiles){ return '<div class="grid">'+tiles.map(function(t){ return '<button type="button" class="tile" data-tile="'+t[0]+'"><span class="row">'+ico(t[0])+(t[1]?'<span class="cnt">'+t[1]+'</span>':'')+'</span><span><div class="n">'+KIND[t[0]].name+'</div><div class="l">'+esc(t[2])+'</div></span></button>'; }).join('')+'</div>'; };
-  team=team.filter(function(t){ return can(t[0]) && (t[0]!=='overtime' || S.data.overtime); }); fam=fam.filter(function(t){ return can(t[0]) && !(t[0]==='vacation' && S.center==='BV'); });
+  var n=f.filter(badgeOn).length, pm=plusMenuItems();
+  var h='<div class="top" style="align-items:center"><div class="eyebrow">'+esc(d)+'</div><span class="hm-btns">'+
+    '<button type="button" class="round" data-go="search" aria-label="Search">'+svg('search')+'</button>'+
+    (pm.length?'<span class="hdt"><button type="button" class="round" data-plus="1" aria-haspopup="menu" aria-expanded="'+!!S.plusMenu+'" aria-label="New">'+svg('plus')+'</button>'+
+      (S.plusMenu?'<button type="button" class="ctrdim" data-ctrclose="1" aria-label="Close"></button><div class="ctrmenu" role="menu" style="left:auto;right:0">'+pm.map(function(m){ return '<button type="button" role="menuitem" '+m[0]+'>'+svg('plus')+'<span>'+m[1]+'</span></button>'; }).join('')+'</div>':'')+'</span>':'')+
+    '<button type="button" class="round" data-go="inbox" aria-label="Inbox, '+n+' new">'+svg('bell')+(n?'<span class="badge">'+(n>99?'99+':n)+'</span>':'')+'</button></span></div>'+pageHead('Bridge',true)+signBanners(true);
   if(PUSH.ask) h+='<div class="ask"><span class="ico" style="background:var(--blue)">'+svg('bell','#fff')+'</span><div class="grow"><b>Alerts for this phone</b>One tap to turn on.</div><button type="button" class="pill go" data-push="on">Turn on</button><button type="button" class="link" data-push="later" aria-label="Not now">Not now</button></div>';
-  var quick=(issuer()&&can('pto')?'<button type="button" data-go="ptoadmin">'+svg('plus','#0a5bd3')+'<span>Issue PTO</span></button>':'')+(can('hiring')?'<button type="button" data-go="hiring-jobs">'+svg('plus','#0a5bd3')+'<span>Post a job</span></button>':'');
-  if(team.length) h+='<h2 class="sec">Team members</h2>'+grid(team);
-  if(quick) h+='<div class="quick">'+quick+'</div>';
-  if(fam.length) h+='<h2 class="sec">Families</h2>'+grid(fam);
-  if(S.data.owner) h+='<h2 class="sec">Preview</h2><div class="quick"><button type="button" data-go="sched">'+svg('pto','#0a5bd3')+'<span>Schedule<div class="help" style="margin:0;font-size:13px">Only you can see this while it’s being built</div></span></button></div>';
+  // Waiting on you: a short list (first 5), each with its action right there.
+  var w=waitTasks(needs);
+  h+='<div class="hm-wh"><h2 class="sec" style="margin:0">Waiting on you'+(w.length?'<span class="hm-cnt">'+w.length+'</span>':'')+'</h2>'+(w.length?'<button type="button" class="link" data-go="needs">See all</button>':'')+'</div>';
+  if(!w.length) h+='<div class="hm-card"><div class="hm-w"><span class="okb">'+svg('check','#fff')+'</span><span class="grow"><b>You’re all caught up</b></span></div></div>';
+  else h+='<div class="hm-card">'+w.slice(0,5).map(function(x){
+    var inner=kIco(x.kind,x.c)+'<span class="grow"><b>'+esc(x.b)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span>';
+    if(x.acts) return '<div class="hm-w">'+inner+'<span class="hm-acts">'+x.acts+'</span></div>';
+    if(x.tap && x.tap.href) return '<a class="hm-w" href="'+esc(x.tap.href)+'" target="_blank" rel="noopener" '+x.tap.attrs+'>'+inner+svg('chev')+'</a>';
+    return '<button type="button" class="hm-w" '+(x.tap||'')+'>'+inner+svg('chev')+'</button>'; }).join('')+'</div>';
+  var team=[
+    ['pto', cnt('pto'), ptoN? ptoN+(isOffice()?' to approve':' waiting') : 'Nothing waiting'],
+    ['hiring', cnt('hiring'), [newApps?newApps+' new':'', ivN?ivN+' to confirm':''].filter(Boolean).join(' · ')||'Caught up'],
+    ['onboard', cnt('onboard'), openN('onboard')? openN('onboard')+' to enter' : 'Caught up'],
+    ['term', cnt('term'), openN('term')? openN('term')+' open' : 'Caught up']
+  ];
+  if(S.data.overtime) team.push(['overtime', 0, otTileLabel()]);
+  var fam=[
+    ['enroll', cnt('enroll'), openN('enroll')? openN('enroll')+' to set up' : 'Caught up'],
+    ['careplan', cnt('careplan'), openN('careplan')? openN('careplan')+' open' : 'Caught up'],
+    ['vacation', cnt('vacation'), openN('vacation')? openN('vacation')+' to process' : 'Caught up'],
+    ['termcare', cnt('termcare'), openN('termcare')? openN('termcare')+' open' : 'Caught up']
+  ];
+  team=team.filter(function(t){ return can(t[0]) && (t[0]!=='overtime' || S.data.overtime); });
+  fam=fam.filter(function(t){ return can(t[0]) && !(t[0]==='vacation' && (S.center==='BV' || S.data.role==='BV')); });
+  var tile=function(t){ return '<button type="button" class="hm-t" data-tile="'+t[0]+'">'+kIco(t[0])+'<span class="grow"><b>'+esc(HM_NAME[t[0]]||KIND[t[0]].name)+'</b><small>'+esc(t[2])+'</small></span>'+(t[1]?'<span class="hm-n">'+t[1]+'</span>':'')+'</button>'; };
+  var tiles=team.map(tile);
+  if(S.data.owner) tiles.push('<button type="button" class="hm-t" data-go="sched">'+kIco('sched')+'<span class="grow"><b>Schedule</b><small>Preview</small></span></button>');
+  if(tiles.length) h+='<h2 class="sec">Team members</h2><div class="hm-g">'+tiles.join('')+'</div>';
+  if(fam.length) h+='<h2 class="sec">Families</h2><div class="hm-g">'+fam.map(tile).join('')+'</div>';
   return h;
 }
 // ---------- overtime (nightly report from the Overtime Alert task) ----------
@@ -1334,9 +1450,15 @@ document.addEventListener('click',function(e){
   if(go){ if(go==='needs'){ S.filter='needs'; setView('inbox'); } else setView(go); return; }
   if(t.hasAttribute('data-tile')){ var k=t.getAttribute('data-tile'); if(k==='hiring') openHiring(''); else if(k==='overtime') setView('overtime'); else setView('list',k); return; }
   if(t.hasAttribute('data-ctrmenu')){ S.ctrMenu=!S.ctrMenu; render(); return; }
+  if(t.hasAttribute('data-srcancel')){ S.sq=''; S.sjump=''; var pv=S.prevView&&S.prevView!=='search'?S.prevView:'home'; if(pv==='hiring'||pv==='ptoadmin'||pv==='onboardform') pv='home'; setView(pv, S.prevList); return; }
+  if(t.hasAttribute('data-srq')){ S.sq=t.getAttribute('data-srq'); S.sjump=''; render(); srAsk(); return; }
+  if(t.hasAttribute('data-sjump')){ S.sjump=t.getAttribute('data-sjump'); S.sqBlur=!!S.sjump; render(); S.sqBlur=false; return; }
+  if(t.hasAttribute('data-srclear')){ try{ localStorage.removeItem(SR_RECENT); }catch(e){} render(); return; }
+  if(t.hasAttribute('data-sres')){ srOpen(t.getAttribute('data-sres')); return; }
+  if(t.hasAttribute('data-plus')){ S.plusMenu=!S.plusMenu; render(); return; }
   if(t.hasAttribute('data-pfmenu')){ S.pfMenu=!S.pfMenu; render(); return; }
   if(t.hasAttribute('data-pf')){ S.pf=S.pf||{}; S.pf[pfKey()]=t.getAttribute('data-pf'); S.pfMenu=false; render(); return; }
-  if(t.hasAttribute('data-ctrclose')){ S.ctrMenu=false; S.pfMenu=false; render(); return; }
+  if(t.hasAttribute('data-ctrclose')){ S.ctrMenu=false; S.pfMenu=false; S.plusMenu=false; render(); return; }
   if(t.hasAttribute('data-center')){ S.center=t.getAttribute('data-center'); S.ctrMenu=false; S.otMenu=false; render(); return; }
   if(t.hasAttribute('data-filter')){ S.filter=t.getAttribute('data-filter'); render(); return; }
   if(t.hasAttribute('data-readall')){ post({action:'read',all:true}).then(function(r){ if(apply(r)) render(); }); (S.data.feed||[]).forEach(function(x){ x.unread=false; }); apply(S.data); render(); return; }
@@ -1398,6 +1520,8 @@ document.addEventListener('change',function(e){
   var k=t.id.slice(3), o={}; o[k]=t.checked; S.prefs[k]=t.checked;
   post({action:'prefs', prefs:o}).then(function(r){ if(r.ok) S.prefs=r.prefs; else { toast(r.error||'Couldn’t save that.'); t.checked=!t.checked; } });
 });
+document.addEventListener('input',function(e){ if(e.target.id==='sq'){ S.sq=e.target.value; S.sjump=''; srPaint(); srAsk(); } });
+document.addEventListener('keydown',function(e){ if(e.target.id==='sq' && e.key==='Enter'){ srRemember(S.sq); e.target.blur(); } });
 document.addEventListener('input',function(e){ if(e.target.id!=='ar-q') return; S.arq=e.target.value; var f=pfApply(feed(),S.list).filter(function(x){ return x.kind===S.list; }), now=Date.now(); var arch=f.filter(function(x){ return !(x.steps && !x.done) && now-doneAt(x)>30*864e5; }); var box=$('ar-list'); if(box) box.innerHTML=archList(arch); });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden && me && S.data) refresh(true); });
 setInterval(function(){ if(!document.hidden && me && S.data && S.view!=='settings') refresh(true); }, 60000);
