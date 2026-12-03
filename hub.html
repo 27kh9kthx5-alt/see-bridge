@@ -92,6 +92,7 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .card{background:var(--card);border-radius:16px;overflow:hidden}
 .item{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
 .item:last-child{border-bottom:0}
+.item.tapgo{align-items:center}.item.tapgo:active{background:#f4f4f7}.ichev{flex:none;color:var(--faint);display:grid;place-items:center}.ichev svg{width:18px;height:18px}.item.tapgo .dot{align-self:center}
 .item .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .item .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .item .tt{font-size:15px;font-weight:500;overflow-wrap:anywhere}
@@ -872,13 +873,13 @@ function itemHtml(x){
   if(x.pto) acts+='<button type="button" class="pill go" data-pto="approve" data-id="'+esc(x.pto)+'">Approve</button><button type="button" class="pill no" data-pto="deny" data-id="'+esc(x.pto)+'">Deny</button>';
   if(x.kind==='pto' && x.needs && !x.pto) acts+='<span class="sb">Waiting for the office to approve.</span>';
   if(x.link) acts+='<a class="pill" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-read="'+esc(x.id)+'">'+esc(x.linkLabel||'Open')+'</a>';
-  if(x.open==='overtime') acts+='<button type="button" class="pill" data-go="overtime" data-read="'+esc(x.id)+'">Open the report</button>';
-  if(x.open==='hiring') acts+='<button type="button" class="pill" data-go="hiring" data-read="'+esc(x.id)+'">Open in Hiring</button>';
+  // Hiring and Overtime rows: the whole row opens it (no button).
+  var tapGo = x.open==='hiring'||x.open==='overtime' ? ' data-go="'+esc(x.open)+'" data-read="'+esc(x.id)+'" role="button" tabindex="0"' : '';
   if(x.problem) acts+='<span class="tag bad">Not saved to Dropbox. Check the email.</span>';
-  return '<div class="item'+(x.unread?' new':'')+'" data-item="'+esc(x.id)+'">'+ico(x.kind,true)+
+  return '<div class="item'+(x.unread?' new':'')+(tapGo?' tapgo':'')+'" data-item="'+esc(x.id)+'"'+tapGo+'>'+ico(x.kind,true)+
     '<div class="mid"><div class="t"><span class="tt">'+esc(x.title)+'</span><span class="tm">'+esc(when(x.at))+'</span></div>'+
     '<span class="sb">'+status+esc(x.sub)+'</span>'+(x.note?'<span class="nt">“'+esc(x.note)+'”</span>':'')+
-    (acts?'<div class="acts">'+acts+'</div>':'')+'</div>'+(x.unread?'<span class="dot" aria-label="New"></span>':'')+'</div>';
+    (acts?'<div class="acts">'+acts+'</div>':'')+'</div>'+(x.unread?'<span class="dot" aria-label="New"></span>':'')+(tapGo?'<span class="ichev">'+svg('chev')+'</span>':'')+'</div>';
 }
 function itemHtmlSteps(x){
   var open=isOpen(x);
