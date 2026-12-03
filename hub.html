@@ -68,6 +68,20 @@ h1.hd{margin:4px 0 0}
 .sr-rec{font-size:16px}.sr-rec svg{width:16px;height:16px;color:#8e8e93;flex:none}
 .sr-t{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#e3f4e8;color:#14692f;margin-right:6px}.sr-t.need{background:#fff1d6;color:#8a4b00}.sr-t.arch{background:#ececf0;color:#5f5f66}
 .item.sr-hit{background:#fff8d6;transition:background .6s}
+.hm-w .okb{width:30px;height:30px;border-radius:8px;background:#1f9d45;display:grid;place-items:center;flex:none}.hm-w .okb svg{width:17px;height:17px}
+.or-done{display:grid;place-items:center;width:48px;height:48px;border-radius:24px;background:#1f9d45}.or-done svg{width:26px;height:26px}
+.or-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.or-top .link{padding:4px 0;min-height:32px}.or-bar{flex:1;height:6px;border-radius:3px;background:#e3e3e8;overflow:hidden}.or-bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.or-card{background:var(--card);border-radius:18px;padding:20px}.or-hero{padding:26px 22px}.or-hero p{font-size:16px;line-height:1.45;margin:10px 0 0}
+.or-h{font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.01em;margin:6px 0 10px}
+.or-p{font-size:19px;line-height:1.45;margin:0 0 18px;color:#2c2c2e}.or-card .pill svg{width:16px;height:16px;margin-right:6px}
+.or-next{display:block;width:100%;margin-top:14px;height:52px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.or-vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:6px 0 14px}.or-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.or-vid.ph{background:linear-gradient(135deg,#2c2c2e,#48484a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:6px}.or-vid.ph small{opacity:.8;font-size:13px;line-height:1.4}
+.or-play{width:52px;height:52px;border-radius:26px;background:rgba(255,255,255,.2);display:grid;place-items:center;margin-bottom:6px}.or-play svg{width:26px;height:26px}
+.or-opts{display:flex;flex-direction:column;gap:10px}.or-opt{text-align:left;padding:14px 16px;border-radius:12px;border:2px solid #e3e3e8;background:#fff;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}.or-opt.ok{border-color:#1f9d45;background:#e9f7ee}.or-opt.bad{border-color:#d93025;background:#fdecea}.or-opt:disabled{cursor:default}
+.or-why{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.4}.or-why.ok{background:#e9f7ee;color:#14532d}.or-why.bad{background:#fdecea;color:#8a1c14}
+.or-room{position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;margin:4px 0 10px;border:1px solid var(--line)}.or-svg{position:absolute;inset:0;width:100%;height:100%}
+.or-hz{position:absolute;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed transparent;background:transparent;cursor:pointer}.or-hz.on{border-color:#d93025;background:rgba(217,48,37,.12)}
 .ctag{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px}
 .seg{display:flex;background:#e3e3e8;border-radius:10px;padding:2px;margin-top:16px}
 .seg button{flex:1;height:32px;border:0;border-radius:8px;background:transparent;font-size:13px;font-weight:500;color:#3a3a3f;cursor:pointer}
@@ -577,7 +591,7 @@ var ICON = {
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   cklist:'<circle cx="5.5" cy="7" r="3" fill="currentColor"/><path d="m4.2 7 1 1 2-2" stroke="#fff" stroke-width="1.6"/><path d="M11.5 7h9"/><circle cx="5.5" cy="17" r="3"/><path d="M11.5 17h9"/>',
   docup:'<path d="M14 2.5H7.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M14 2.5V7h4.5"/><path d="M12 18v-7"/><path d="m9 14 3-3 3 3"/>',
-  filter:'<circle cx="12" cy="12" r="10"/><path d="M7 8.5h10M8.8 12h6.4M10.6 15.5h2.8"/>', filterf:'<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 8.5h10M8.8 12h6.4M10.6 15.5h2.8" stroke="#fff"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', chevd:'<path d="m6 9 6 6 6-6"/>', check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', chev:'<path d="m9 18 6-6-6-6"/>', back:'<path d="m15 18-6-6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>', refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'
+  filter:'<circle cx="12" cy="12" r="10"/><path d="M7 8.5h10M8.8 12h6.4M10.6 15.5h2.8"/>', filterf:'<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 8.5h10M8.8 12h6.4M10.6 15.5h2.8" stroke="#fff"/>', speak:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', chevd:'<path d="m6 9 6 6 6-6"/>', check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', chev:'<path d="m9 18 6-6-6-6"/>', back:'<path d="m15 18-6-6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>', refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'
 };
 var KIND = {
   pto:{name:'PTO'}, hiring:{name:'Hiring'}, onboard:{name:'On Board'}, enroll:{name:'Enrollment'}, careplan:{name:'Care Plans'}, vacation:{name:'Family Vacations'}, overtime:{name:'Overtime'}, term:{name:'Terminations',full:'Termination of Employment'}, termcare:{name:'Terminations',full:'Termination of Care'}
@@ -697,7 +711,7 @@ function paintCenter(){ var c=!S.data?'all':(S.data.role==='ALL'?S.center:S.data
 function render(){
   var v=$('view'); paintCenter();
   if(!S.data){ v.innerHTML='<div class="empty"><span class="spin"></span> Loading…</div>'; return; }
-  if(S.data.staff && ['inbox','list','users','useredit','overtime','sched','search'].indexOf(S.view)>=0) S.view='home';
+  if(S.data.staff && ['inbox','list','users','useredit','overtime','sched','search','orient'].indexOf(S.view)>=0) S.view='home';
   if(S.view==='home') v.innerHTML=S.data.staff?myView():home();
   else if(S.view==='inbox') v.innerHTML=inbox();
   else if(S.view==='list') v.innerHTML=listView(S.list);
@@ -707,6 +721,7 @@ function render(){
   else if(S.view==='password') v.innerHTML=passwordView();
   else if(S.view==='overtime') v.innerHTML=overtimeView();
   else if(S.view==='sched') v.innerHTML=schedView();
+  else if(S.view==='orient') v.innerHTML=orientView();
   else if(S.view==='search'){ v.innerHTML=searchView(); var q=$('sq'); if(q && document.activeElement!==q && !S.sqBlur){ q.focus(); try{ q.setSelectionRange(q.value.length,q.value.length); }catch(e){} } }
   fitHeads();
 }
@@ -900,6 +915,68 @@ function srOpen(id){
   // Older item: open its area with the archive search filled in.
   S.arq=String(x.title||'').split(' · ').slice(-1)[0]; S.sect[x.kind+':arch']=true; S.sect[x.kind+':done']=true; setView('list',x.kind);
 }
+
+// ---------- New-hire orientation (PREVIEW, owner only): one lesson, front end only, nothing saved yet ----------
+// Each lesson: slides (read aloud with the iPad's voice) → Grok clips → check questions → spot the hazard → done.
+// Clips: put the unlisted YouTube link in `yt` and the clip plays in place of the placeholder.
+var OR_LESSON={ n:3, title:'Keeping kids safe', mins:7,
+  slides:[
+    ['Sight and sound','Every child, every minute. Never leave a child unattended.'],
+    ['Ratios','Birth to 3: 1 teacher to 5 children. Ages 3–5: 1 to 10. Ages 6–12: 1 to 15. Ratios must be met at all times.'],
+    ['Know your count','Count children at every transition, and do roll call: in from the playground, to the bathroom, after a walk.'],
+    ['Stepping out','Tell your coworker why you’re leaving the room. Longer than a quick bathroom or water break? Get a leader to step in so the room stays in ratio.'],
+    ['Nap time','An adult 18 or older stays in every room where children are sleeping.'],
+    ['Under 18','Staff 16 and up may not be alone with children until they turn 18.'],
+    ['Phones','On silent and put away while you’re clocked in. Use them on breaks or at nap. On walks or trips, one teacher may carry a phone for emergencies only.'],
+    ['Field trips','Car seats and seat belts every time. No sharing belts, and never in a seat with an airbag.']],
+  clips:[ {id:'3a', title:'Just a minute', note:'A teacher asks her coworker to watch her group before stepping out.', yt:''},
+          {id:'3b', title:'Coming in from outside', note:'A teacher counts every child at the door, then checks the playground.', yt:''} ],
+  quiz:[
+    {clip:{id:'3c', title:'The phone', note:'A teacher looks at her phone while a child climbs a chair.', yt:''},
+     q:'What went wrong in that clip?', a:['She looked at her phone instead of watching the children.','The child should have been sitting at the table.','She should have been standing, not sitting.','Nothing; she was on a break.'],
+     why:'Phones stay put away while you’re clocked in. Her eyes needed to be on the children.'},
+    {q:'You have 6 toddlers by yourself. Is the room in ratio?', a:['No. Toddlers are 1 teacher to 5 children.','Yes. The limit is 1 to 10.','Yes, if they’re all sitting down.','Only during nap.'], why:'Birth to 3 is 1 to 5. Six toddlers needs a second teacher.'},
+    {q:'You need the bathroom and your coworker is alone with a full room. What do you do?', a:['Ask a leader to step in first.','Go quickly. It’s only two minutes.','Take one child with you.','Wait until the end of your shift.'], why:'Leaving would put the room out of ratio. A leader steps in so it stays in ratio.'},
+    {q:'You’re 17 and the lead teacher steps out for a minute. Can you stay alone with the class?', a:['No, not until I’m 18.','Yes, for a minute.','Yes, if the door is open.','Yes, if the children are napping.'], why:'Staff under 18 may never be alone with children.'},
+    {q:'Coming in from the playground, you count 9 and should have 10. What first?', a:['Keep everyone together, alert a coworker or leader right away, and check the playground.','Finish bringing the class inside, then count again later.','Assume a parent picked the child up.','Wait to see if the child comes to the door.'], why:'Placeholder answer until SEE’s missing-child procedure is set: act right away and get help.'},
+    {q:'During nap, who must stay in the room?', a:['An adult 18 or older.','Anyone on staff.','No one, if the monitor is on.','The lead teacher only, at the start of nap.'], why:'Sleeping children always have an adult 18 or older in the room.'}],
+  pick:4,
+  hazards:[ {x:19,y:44,l:'Adult scissors on a low shelf'}, {x:44,y:84,l:'A purse on the floor'}, {x:86,y:62,l:'An uncovered outlet'}, {x:66,y:56,l:'Hot coffee on a child’s table'} ] };
+function orInit(){ if(S.or) return; var L=OR_LESSON, qs=L.quiz.slice(0,1).concat(L.quiz.slice(1).sort(function(){ return Math.random()-.5; }).slice(0,L.pick-1));
+  S.or={ step:0, qs:qs.map(function(q){ var ord=q.a.map(function(_,i){ return i; }).sort(function(){ return Math.random()-.5; }); return Object.assign({ord:ord},q); }), qi:0, pick:null, first:{}, found:{} }; }
+function orSteps(){ var L=OR_LESSON; return ['intro'].concat(L.slides.map(function(_,i){ return 'slide'+i; })).concat(L.clips.map(function(_,i){ return 'clip'+i; })).concat(['quiz','hazard','done']); }
+function orClip(c){ return c.yt ? '<div class="or-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(c.yt)+'?rel=0&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="'+esc(c.title)+'"></iframe></div>'
+  : '<div class="or-vid ph"><span class="or-play">'+svg('chev','#fff')+'</span><b>Clip '+esc(c.id)+' · '+esc(c.title)+'</b><small>'+esc(c.note)+'<br>The Grok clip plays here once it’s added.</small></div>'; }
+function orView(){ orInit(); var L=OR_LESSON, st=orSteps(), k=st[S.or.step], pct=Math.round(100*S.or.step/(st.length-1)), h;
+  var top='<div class="or-top"><button type="button" class="link" data-or="exit">Exit</button><span class="or-bar"><i style="width:'+pct+'%"></i></span><span class="sm">Lesson '+L.n+'</span></div>';
+  var next=function(lab){ return '<button type="button" class="or-next" data-or="next">'+(lab||'Next')+'</button>'; };
+  if(k==='intro') h='<div class="or-card or-hero"><div class="eyebrow">Lesson '+L.n+' · about '+L.mins+' minutes</div><h1 class="hd">'+esc(L.title)+'.</h1><p>You’ll go through '+L.slides.length+' short slides, watch two clips, answer a few questions and find the hazards in a classroom photo.</p><p class="sm">Tap <b>Listen</b> on any slide to hear it read aloud.</p></div>'+next('Start');
+  else if(/^slide/.test(k)){ var i=+k.slice(5), sl=L.slides[i];
+    h='<div class="or-card"><div class="eyebrow">'+(i+1)+' of '+L.slides.length+'</div><h2 class="or-h">'+esc(sl[0])+'</h2><p class="or-p">'+esc(sl[1])+'</p><button type="button" class="pill" data-or="say" data-i="'+i+'">'+svg('speak')+' Listen</button></div>'+next(); }
+  else if(/^clip/.test(k)){ var c=L.clips[+k.slice(4)]; h='<div class="or-card"><div class="eyebrow">Watch</div><h2 class="or-h">'+esc(c.title)+'</h2>'+orClip(c)+'</div>'+next(); }
+  else if(k==='quiz'){ var q=S.or.qs[S.or.qi], p=S.or.pick, ok=p===0;
+    h='<div class="or-card"><div class="eyebrow">Question '+(S.or.qi+1)+' of '+S.or.qs.length+'</div>'+(q.clip?orClip(q.clip):'')+'<h2 class="or-h" style="font-size:19px">'+esc(q.q)+'</h2><div class="or-opts">'+q.ord.map(function(j){
+      var cls = p==null ? '' : j===0 && ok ? ' ok' : j===p && !ok ? ' bad' : ''; return '<button type="button" class="or-opt'+cls+'" data-or="ans" data-j="'+j+'"'+(ok?' disabled':'')+'>'+esc(q.a[j])+'</button>'; }).join('')+'</div>'+
+      (p==null?'':'<div class="or-why '+(ok?'ok':'bad')+'"><b>'+(ok?'That’s right.':'Not quite.')+'</b> '+(ok?esc(q.why):'Try again.')+'</div>')+'</div>'+(ok?next(S.or.qi<S.or.qs.length-1?'Next question':'Continue'):''); }
+  else if(k==='hazard'){ var n=Object.keys(S.or.found).length, all=n===L.hazards.length;
+    h='<div class="or-card"><div class="eyebrow">Spot the hazard</div><h2 class="or-h">Tap the 4 things that aren’t safe.</h2><div class="or-room">'+orRoom()+L.hazards.map(function(z,i){ return '<button type="button" class="or-hz'+(S.or.found[i]?' on':'')+'" style="left:'+z.x+'%;top:'+z.y+'%" data-or="hz" data-i="'+i+'" aria-label="Hazard '+(i+1)+'"></button>'; }).join('')+'</div>'+
+      '<p class="sm">'+n+' of '+L.hazards.length+' found'+(n?': '+L.hazards.filter(function(_,i){ return S.or.found[i]; }).map(function(z){ return esc(z.l); }).join(' · '):'')+'</p><p class="sm" style="color:var(--faint)">Preview drawing. Your Grok photo goes here.</p></div>'+(all?next('Finish'):''); }
+  else { var right=S.or.qs.filter(function(q,i){ return S.or.first[i]; }).length, pass=right>=S.or.qs.length-1;  // miss at most one
+    h='<div class="or-card or-hero"><span class="or-done">'+svg('check','#fff')+'</span><h1 class="hd" style="margin-top:12px">Lesson '+L.n+' done.</h1><p>'+right+' of '+S.or.qs.length+' right on the first try'+(pass?'. Nice work.':'. You can miss one at most; review the slides and try again.')+'</p><p class="sm">In the real version this saves to your record, and Lesson 4 unlocks.</p></div><button type="button" class="or-next" data-or="'+(pass?'exit':'retry')+'">'+(pass?'Back to Home':'Try again')+'</button>'; }
+  return top+h; }
+// A simple drawing of a classroom with 4 hazards, until the Grok photo arrives.
+function orRoom(){ return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="or-svg" aria-hidden="true"><rect width="100" height="70" fill="#fdf6e9"/><rect y="70" width="100" height="30" fill="#e8d7bd"/><rect x="6" y="38" width="26" height="32" rx="1" fill="#c99a63"/><rect x="6" y="50" width="26" height="1.5" fill="#a87b48"/><rect x="40" y="10" width="20" height="16" fill="#bfe3f5" stroke="#fff" stroke-width="1"/><rect x="55" y="58" width="24" height="3" fill="#7fb7d9"/><rect x="57" y="61" width="2" height="12" fill="#7fb7d9"/><rect x="75" y="61" width="2" height="12" fill="#7fb7d9"/><rect x="83" y="58" width="6" height="8" rx="1" fill="#fff" stroke="#bbb" stroke-width=".5"/><circle cx="85" cy="61" r=".7" fill="#333"/><circle cx="87" cy="61" r=".7" fill="#333"/><path d="M15 43 l6 4 M15 47 l6 -4" stroke="#555" stroke-width="1.2"/><circle cx="14" cy="43" r="1.3" fill="none" stroke="#d33" stroke-width=".8"/><circle cx="14" cy="47" r="1.3" fill="none" stroke="#d33" stroke-width=".8"/><rect x="38" y="80" width="12" height="8" rx="2" fill="#b0476b"/><path d="M40 80 q4 -5 8 0" fill="none" stroke="#7a2e48" stroke-width="1"/><rect x="64" y="52" width="5" height="6" rx="1" fill="#fff" stroke="#999" stroke-width=".5"/><path d="M65 50 q1 -2 0 -3 M67 50 q1 -2 0 -3" stroke="#bbb" stroke-width=".5" fill="none"/><rect x="12" y="76" width="18" height="8" rx="2" fill="#f4c217" opacity=".6"/></svg>'; }
+function orClick(t){ var a=t.getAttribute('data-or'), L=OR_LESSON;
+  if(a==='exit'){ try{ speechSynthesis.cancel(); }catch(e){} S.or=null; setView('home'); return; }
+  if(a==='retry'){ S.or=null; render(); return; }
+  if(a==='say'){ try{ speechSynthesis.cancel(); var sl=L.slides[+t.getAttribute('data-i')], u=new SpeechSynthesisUtterance(sl[0]+'. '+sl[1]); u.rate=.95; speechSynthesis.speak(u); }catch(e){ toast('This device can’t read aloud.'); } return; }
+  if(a==='next'){ try{ speechSynthesis.cancel(); }catch(e){} var st=orSteps();
+    if(st[S.or.step]==='quiz' && S.or.qi<S.or.qs.length-1){ S.or.qi++; S.or.pick=null; render(); window.scrollTo(0,0); return; }
+    S.or.step=Math.min(S.or.step+1, st.length-1); S.or.pick=null; render(); window.scrollTo(0,0); return; }
+  if(a==='ans'){ var j=+t.getAttribute('data-j'); if(S.or.first[S.or.qi]===undefined) S.or.first[S.or.qi]=(j===0); S.or.pick=j; render(); return; }
+  if(a==='hz'){ S.or.found[+t.getAttribute('data-i')]=true; render(); return; }
+}
+function orientView(){ return orView(); }
 function plusMenuItems(){ var a=[];
   if(issuer()&&can('pto')) a.push(['data-go="ptoadmin"','Issue PTO']);
   if(can('hiring')) a.push(['data-go="hiring-jobs"','Post a job']);
@@ -946,6 +1023,7 @@ function home(){
   fam=fam.filter(function(t){ return can(t[0]) && !(t[0]==='vacation' && (S.center==='BV' || S.data.role==='BV')); });
   var tile=function(t){ return '<button type="button" class="hm-t" data-tile="'+t[0]+'">'+kIco(t[0])+'<span class="grow"><b>'+esc(HM_NAME[t[0]]||KIND[t[0]].name)+'</b><small>'+esc(t[2])+'</small></span>'+(t[1]?'<span class="hm-n">'+t[1]+'</span>':'')+'</button>'; };
   var tiles=team.map(tile);
+  if(S.data.owner) tiles.push('<button type="button" class="hm-t" data-go="orient">'+kIco('onboard')+'<span class="grow"><b>Orientation</b><small>Preview</small></span></button>');
   if(S.data.owner) tiles.push('<button type="button" class="hm-t" data-go="sched">'+kIco('sched')+'<span class="grow"><b>Schedule</b><small>Preview</small></span></button>');
   if(tiles.length) h+='<h2 class="sec">Team members</h2><div class="hm-g">'+tiles.join('')+'</div>';
   if(fam.length) h+='<h2 class="sec">Families</h2><div class="hm-g">'+fam.map(tile).join('')+'</div>';
@@ -1458,6 +1536,7 @@ document.addEventListener('click',function(e){
   if(go){ if(go==='needs'){ S.filter='needs'; setView('inbox'); } else setView(go); return; }
   if(t.hasAttribute('data-tile')){ var k=t.getAttribute('data-tile'); if(k==='hiring') openHiring(''); else if(k==='overtime') setView('overtime'); else setView('list',k); return; }
   if(t.hasAttribute('data-ctrmenu')){ S.ctrMenu=!S.ctrMenu; render(); return; }
+  if(t.hasAttribute('data-or')){ orClick(t); return; }
   if(t.hasAttribute('data-srcancel')){ S.sq=''; S.sjump=''; var pv=S.prevView&&S.prevView!=='search'?S.prevView:'home'; if(pv==='hiring'||pv==='ptoadmin'||pv==='onboardform') pv='home'; setView(pv, S.prevList); return; }
   if(t.hasAttribute('data-srq')){ S.sq=t.getAttribute('data-srq'); S.sjump=''; render(); srAsk(); return; }
   if(t.hasAttribute('data-sjump')){ S.sjump=t.getAttribute('data-sjump'); S.sqBlur=!!S.sjump; render(); S.sqBlur=false; return; }
