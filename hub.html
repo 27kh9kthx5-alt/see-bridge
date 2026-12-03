@@ -87,6 +87,7 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .ibc{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none}
 .ibm{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;font-size:14px;min-height:32px;padding:4px}.ibm svg{width:16px;height:16px}
 .ibs .item>.ico{display:none}
+.ibhb{display:flex;align-items:center;gap:10px;min-width:0;border:0;background:none;padding:4px 4px 4px 0;margin:-4px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.ibhb:active{opacity:.6}.ibch{display:grid;place-items:center;color:var(--faint);margin-left:-4px}.ibch svg{width:18px;height:18px}
 .ibmore{display:block;width:100%;margin-top:6px;border:0;background:none;color:var(--blue);font:inherit;font-size:14px;font-weight:500;padding:8px;cursor:pointer}
 .grp{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.02em;padding:18px 4px 8px}
 .card{background:var(--card);border-radius:16px;overflow:hidden}
@@ -932,8 +933,10 @@ function inboxSections(f, emptyText){
 var IB_NAME={ term:'Staff leaving', termcare:'Care ending', vacation:'Family vacations', careplan:'Care plans' };
 function ibSection(k, name, items, nNew){
   var key='ib:'+(k||'other'), open=!!S.sect[key], shown=open?items:items.slice(0,3);
-  var all=k && can(k) ? '<button type="button" class="link ibm" data-tile="'+k+'">See all'+svg('chev')+'</button>' : '';
-  return '<section class="ibs" aria-label="'+esc(name)+'"><div class="ibh">'+(k?ico(k,true):'')+'<span class="ibn">'+esc(name)+'</span>'+(nNew?'<span class="ibc">'+nNew+' new</span>':'')+all+'</div>'+
+  // The icon + name open that area (what "See all" used to do).
+  var head=(k?ico(k,true):'')+'<span class="ibn">'+esc(name)+'</span>';
+  head = k && can(k) ? '<button type="button" class="ibhb" data-tile="'+k+'" aria-label="Open '+esc(name)+'">'+head+'<span class="ibch">'+svg('chev')+'</span></button>' : head;
+  return '<section class="ibs" aria-label="'+esc(name)+'"><div class="ibh">'+head+(nNew?'<span class="ibc">'+nNew+' new</span>':'')+'</div>'+
     '<div class="card">'+shown.map(itemHtml).join('')+'</div>'+
     (items.length>3?'<button type="button" class="ibmore" data-sect="'+key+'" aria-expanded="'+open+'">'+(open?'Show less':'Show '+(items.length-3)+' more')+'</button>':'')+'</section>';
 }
