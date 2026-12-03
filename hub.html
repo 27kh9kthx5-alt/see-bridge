@@ -92,14 +92,14 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .ibs .mid>.acts.ic{grid-column:2;grid-row:1 / span 3;margin:0;align-self:center}
 .ibs .mid:has(>.acts.ic)>.cks{grid-column:1 / -1}
 .ibs .item:has(.acts.ic){align-items:center}
-.ibs .item:has(.acts.ic):has(.cks){align-items:flex-start}.ibs .item:has(.cks)>.dot{margin-top:16px}
+.ibs .item:has(.acts.ic):has(.cks){align-items:flex-start}
 .ibhb{display:flex;align-items:center;gap:10px;min-width:0;border:0;background:none;padding:4px 4px 4px 0;margin:-4px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.ibhb:active{opacity:.6}.ibch{display:grid;place-items:center;color:var(--faint);margin-left:-4px}.ibch svg{width:18px;height:18px}
 .ibmore{display:block;width:100%;margin-top:6px;border:0;background:none;color:var(--blue);font:inherit;font-size:14px;font-weight:500;padding:8px;cursor:pointer}
 .grp{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.02em;padding:18px 4px 8px}
 .card{background:var(--card);border-radius:16px;overflow:hidden}
 .item{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
 .item:last-child{border-bottom:0}
-.item.tapgo{align-items:center}.item.tapgo:active{background:#f4f4f7}.ichev{flex:none;color:var(--faint);display:grid;place-items:center}.ichev svg{width:18px;height:18px}.item.tapgo .dot{align-self:center}
+.item.tapgo{align-items:center}.item.tapgo:active{background:#f4f4f7}.ichev{flex:none;color:var(--faint);display:grid;place-items:center}.ichev svg{width:18px;height:18px}
 .item .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .item .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .item .tt{font-size:15px;font-weight:500;overflow-wrap:anywhere}
@@ -116,7 +116,7 @@ h1{margin:2px 0 0;font-size:32px;font-weight:700;letter-spacing:-.02em}
 .tag.ok{background:#e3f4e8;color:#14692f}
 .tag.bad{background:#fde8e7;color:#b3261e}
 .tag.need{background:#fff1d6;color:#8a4b00}
-.dot{width:9px;height:9px;border-radius:5px;background:var(--blue);flex-shrink:0;margin-top:6px}
+.item{position:relative}.dot{position:absolute;top:7px;right:7px;width:11px;height:11px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px var(--card);margin:0}
 .empty{background:var(--card);border-radius:16px;padding:28px 18px;text-align:center;color:var(--sub);font-size:15px;margin-top:14px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
 .link{border:0;background:none;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer;padding:8px 4px;min-height:40px}
@@ -944,7 +944,8 @@ var CTR_RE=/^(Sioux Falls|Brandon|SF|BV)$/i;
 function ibTidy(x){
   var one = S.data.role!=='ALL' || S.center!=='all';
   var parts=String(x.title||'').split(' · '), title=parts.length>1 ? parts.slice(1).join(' · ') : x.title;
-  var sub=String(x.sub||'').split(' · ').filter(function(b){ return !(one && CTR_RE.test(b.trim())); }).join(' · ');
+  var sub=wShort(x.sub).split(' · ').filter(function(b){ return !(one && CTR_RE.test(b.trim())); })
+    .map(function(b){ return b.trim()==='Sioux Falls'?'SF':b.trim()==='Brandon'?'BV':b; }).join(' · ');
   if(CTR_RE.test(String(title).trim())){ if(one){ title=sub; sub=''; } }  // e.g. Overtime: "Sioux Falls" → "4 people projected over 40 hours"
   return Object.assign({}, x, { title:title, sub:sub });
 }
