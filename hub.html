@@ -75,7 +75,7 @@ h1.hd{margin:4px 0 0}
 .or-h{font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.01em;margin:6px 0 10px}
 .or-p{font-size:19px;line-height:1.45;margin:0 0 18px;color:#2c2c2e}.or-card .pill svg{width:16px;height:16px;margin-right:6px}
 .or-next{display:block;width:100%;margin-top:14px;height:52px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
-.or-vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:6px 0 14px}.or-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.or-vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:6px 0 14px}.or-vid iframe,.or-vid video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
 .or-vid.ph{background:linear-gradient(135deg,#2c2c2e,#48484a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:6px}.or-vid.ph small{opacity:.8;font-size:13px;line-height:1.4}
 .or-play{width:52px;height:52px;border-radius:26px;background:rgba(255,255,255,.2);display:grid;place-items:center;margin-bottom:6px}.or-play svg{width:26px;height:26px}
 .or-opts{display:flex;flex-direction:column;gap:10px}.or-opt{text-align:left;padding:14px 16px;border-radius:12px;border:2px solid #e3e3e8;background:#fff;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}.or-opt.ok{border-color:#1f9d45;background:#e9f7ee}.or-opt.bad{border-color:#d93025;background:#fdecea}.or-opt:disabled{cursor:default}
@@ -929,10 +929,10 @@ var OR_LESSON={ n:3, title:'Keeping kids safe', mins:7,
     ['Under 18','Staff 16 and up may not be alone with children until they turn 18.'],
     ['Phones','On silent and put away while you’re clocked in. Use them on breaks or at nap. On walks or trips, one teacher may carry a phone for emergencies only.'],
     ['Field trips','Car seats and seat belts every time. No sharing belts, and never in a seat with an airbag.']],
-  clips:[ {id:'3a', title:'Just a minute', note:'A teacher asks her coworker to watch her group before stepping out.', yt:''},
-          {id:'3b', title:'Coming in from outside', note:'A teacher counts every child at the door, then checks the playground.', yt:''} ],
+  clips:[ {id:'3a', title:'Just a minute', note:'A teacher asks her coworker to watch her group before stepping out.', yt:'', mp4:'media/orientation/3a.mp4'},
+          {id:'3b', title:'Coming in from outside', note:'A teacher counts every child at the door, then checks the playground.', yt:'', mp4:'media/orientation/3b.mp4'} ],
   quiz:[
-    {clip:{id:'3c', title:'The phone', note:'A teacher looks at her phone while a child climbs a chair.', yt:''},
+    {clip:{id:'3c', title:'The phone', note:'A teacher looks at her phone while a child climbs up the bookshelf.', yt:'', mp4:'media/orientation/3c.mp4'},
      q:'What went wrong in that clip?', a:['She looked at her phone instead of watching the children.','The child should have been sitting at the table.','She should have been standing, not sitting.','Nothing; she was on a break.'],
      why:'Phones stay put away while you’re clocked in. Her eyes needed to be on the children.'},
     {q:'You have 6 toddlers by yourself. Is the room in ratio?', a:['No. Toddlers are 1 teacher to 5 children.','Yes. The limit is 1 to 10.','Yes, if they’re all sitting down.','Only during nap.'], why:'Birth to 3 is 1 to 5. Six toddlers needs a second teacher.'},
@@ -945,7 +945,8 @@ var OR_LESSON={ n:3, title:'Keeping kids safe', mins:7,
 function orInit(){ if(S.or) return; var L=OR_LESSON, qs=L.quiz.slice(0,1).concat(L.quiz.slice(1).sort(function(){ return Math.random()-.5; }).slice(0,L.pick-1));
   S.or={ step:0, qs:qs.map(function(q){ var ord=q.a.map(function(_,i){ return i; }).sort(function(){ return Math.random()-.5; }); return Object.assign({ord:ord},q); }), qi:0, pick:null, first:{}, found:{} }; }
 function orSteps(){ var L=OR_LESSON; return ['intro'].concat(L.slides.map(function(_,i){ return 'slide'+i; })).concat(L.clips.map(function(_,i){ return 'clip'+i; })).concat(['quiz','hazard','done']); }
-function orClip(c){ return c.yt ? '<div class="or-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(c.yt)+'?rel=0&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="'+esc(c.title)+'"></iframe></div>'
+function orClip(c){ if(c.mp4) return '<div class="or-vid" style="aspect-ratio:1024/864"><video src="'+esc(c.mp4)+'#t=0.1" controls playsinline preload="metadata" title="'+esc(c.title)+'"></video></div>';
+  return c.yt ? '<div class="or-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(c.yt)+'?rel=0&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="'+esc(c.title)+'"></iframe></div>'
   : '<div class="or-vid ph"><span class="or-play">'+svg('chev','#fff')+'</span><b>Clip '+esc(c.id)+' · '+esc(c.title)+'</b><small>'+esc(c.note)+'<br>The Grok clip plays here once it’s added.</small></div>'; }
 function orView(){ orInit(); var L=OR_LESSON, st=orSteps(), k=st[S.or.step], pct=Math.round(100*S.or.step/(st.length-1)), h;
   var top='<div class="or-top"><button type="button" class="link" data-or="exit">Exit</button><span class="or-bar"><i style="width:'+pct+'%"></i></span><span class="sm">Lesson '+L.n+'</span></div>';
