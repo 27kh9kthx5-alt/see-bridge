@@ -787,8 +787,8 @@ function waitTasks(needs){
       hrs+= s.otHours!=null ? s.otHours : gc.reduce(function(n,p){ return n+Math.max(0,(p.projected||0)-40); },0); });
     if(g.length){
       g.sort(function(a,b){ return (b.cost||0)-(a.cost||0) || (b.over||0)-(a.over||0) || (b.projected||0)-(a.projected||0); });
-      t.push({ key:'otr', kind:'overtime', c:cs.length===1?cs[0]:'', k:'OVERTIME', b:String(g[0].name||'').trim()+(g.length>1?' + '+(g.length-1):''),
-        s:'Overtime · '+hrs1(hrs)+' OT hrs '+(o.preview?'next week':'this week'),
+      t.push({ key:'otr', kind:'overtime', c:cs.length===1?cs[0]:'', k:'OVERTIME', b:'Overtime report'+(o.preview?' · next week':''),
+        s:new Date(o.runAt).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' at '+new Date(o.runAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),
         tap:'data-go="overtime" data-otall="1"' }); } }
   (S.stasks||[]).filter(function(x){ return x.k!=='OVERTIME' && (!S.center || S.center==='all' || x.center===S.center); }).forEach(function(x){
     var k=esc(x.key), acts = x.type==='toff'||x.type==='req'||x.type==='offer' ? '<button type="button" class="wic ghost" data-stask="deny" data-key="'+k+'" aria-label="Deny" title="Deny">'+svg('x')+'</button><button type="button" class="wic ok" data-stask="approve" data-key="'+k+'" aria-label="Approve" title="Approve">'+svg('check')+'</button>'
