@@ -719,7 +719,7 @@ function render(){
   else if(S.view==='users') v.innerHTML=usersView();
   else if(S.view==='useredit') v.innerHTML=userEdit();
   else if(S.view==='password') v.innerHTML=passwordView();
-  else if(S.view==='overtime') v.innerHTML=overtimeView();
+  else if(S.view==='overtime'){ v.innerHTML=overtimeView(); otMarkSeen(); }
   else if(S.view==='sched') v.innerHTML=schedView();
   else if(S.view==='orient') v.innerHTML=orientView();
   else if(S.view==='search'){ v.innerHTML=searchView(); var q=$('sq'); if(q && document.activeElement!==q && !S.sqBlur){ q.focus(); try{ q.setSelectionRange(q.value.length,q.value.length); }catch(e){} } }
@@ -783,6 +783,15 @@ var W_ACT={ onboard:'Enter new hire', term:'Finish termination', enroll:'Set up 
 function wShort(str){ var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], y=String(new Date().getFullYear());
   return String(str||'').replace(/\b(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,? )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2})(?:, (\d{4}))?/g, function(m,mo,d,yy){ return (M.indexOf(mo)+1)+'/'+d+(yy&&yy!==y?'/'+yy.slice(2):''); })
     .replace(/:00 ?([AP]M)/gi,' $1').replace(/(\d)([AP]M)\b/g,'$1 $2').replace(/ → back /g,' → back '); }
+// The overtime row is news, not a task: it goes away once you've opened THAT report; the next night's report brings it back.
+var OT_SEEN='seeBridgeOtSeen';
+function otWho(){ return String((S.data&&(S.data.username||S.data.name))||'')+'|'+((S.data&&S.data.overtime&&S.data.overtime.runAt)||''); }
+function otFeed(){ var o=S.data&&S.data.overtime, r=o&&Date.parse(o.runAt); return ((S.data&&S.data.feed)||[]).filter(function(x){ return x.kind==='overtime' && Math.abs(Date.parse(x.at)-r)<6*36e5; }); }
+function otSeen(){ if(S.otSeen===otWho()) return true; try{ if(localStorage.getItem(OT_SEEN)===otWho()) return true; }catch(e){}
+  var f=otFeed(); return f.length>0 && !f.some(function(x){ return x.unread; }); }  // opened on another device
+function otMarkSeen(){ if(!S.data || !S.data.overtime || !S.data.overtime.runAt) return;
+  S.otSeen=otWho(); try{ localStorage.setItem(OT_SEEN, S.otSeen); }catch(e){}
+  var ids=otFeed().filter(function(x){ return x.unread; }).map(function(x){ return x.id; }); if(ids.length) markRead(ids); }
 function waitTasks(needs){
   var ctr=function(c){ return c==='SF'?'Sioux Falls':'Brandon'; }, both=S.data && S.data.role==='ALL';
   var at=function(){ return ''; };  // the row icon's color says the center
@@ -794,7 +803,7 @@ function waitTasks(needs){
   // Overtime: ONE row for everything you can see (both centers for the office), straight from the nightly report.
   // Tapping it opens the report on All locations; filter there.
   var o=S.data && S.data.overtime;
-  if(o && !o.none && o.runAt && Date.now()-Date.parse(o.runAt)<4*864e5){
+  if(o && !o.none && o.runAt && !otSeen() && Date.now()-Date.parse(o.runAt)<4*864e5){
     var g=[], hrs=0, cs=[];
     otCenters().forEach(function(c){ var s=o.centers[c]||{}; if(s.ran===false) return;
       var gc=(s.people||[]).filter(otGoing); if(!gc.length) return; cs.push(c);
@@ -985,6 +994,11 @@ function plusMenuItems(){ var a=[];
   if(can('hiring')) a.push(['data-go="hiring-jobs"','Post a job']);
   if(can('onboard')) a.push(['data-go="onboardform"','On Board form']);
   return a; }
+function waitRows(w){ return '<div class="hm-card">'+w.map(function(x){
+    var inner=kIco(x.kind,x.c)+'<span class="grow"><b>'+esc(x.b)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span>';
+    if(x.acts) return '<div class="hm-w">'+inner+'<span class="hm-acts">'+x.acts+'</span></div>';
+    if(x.tap && x.tap.href) return '<a class="hm-w" href="'+esc(x.tap.href)+'" target="_blank" rel="noopener" '+x.tap.attrs+'>'+inner+svg('chev')+'</a>';
+    return '<button type="button" class="hm-w" '+(x.tap||'')+'>'+inner+svg('chev')+'</button>'; }).join('')+'</div>'; }
 function home(){
   var f=feed(), needs=f.filter(function(x){ return x.steps ? myStepsLeft(x) : (x.needs && (x.kind!=='pto' || x.pto)); });
   var cnt=function(k){ return f.filter(function(x){ return x.kind===k && badgeOn(x); }).length; };
@@ -1004,11 +1018,7 @@ function home(){
   var w=waitTasks(needs);
   h+='<div class="hm-wh"><h2 class="sec" style="margin:0">Waiting on you'+(w.length?'<span class="hm-cnt">'+w.length+'</span>':'')+'</h2>'+(w.length?'<button type="button" class="link" data-go="needs">See all</button>':'')+'</div>';
   if(!w.length) h+='<div class="hm-card"><div class="hm-w"><span class="okb">'+svg('check','#fff')+'</span><span class="grow"><b>You’re all caught up</b></span></div></div>';
-  else h+='<div class="hm-card">'+w.slice(0,5).map(function(x){
-    var inner=kIco(x.kind,x.c)+'<span class="grow"><b>'+esc(x.b)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span>';
-    if(x.acts) return '<div class="hm-w">'+inner+'<span class="hm-acts">'+x.acts+'</span></div>';
-    if(x.tap && x.tap.href) return '<a class="hm-w" href="'+esc(x.tap.href)+'" target="_blank" rel="noopener" '+x.tap.attrs+'>'+inner+svg('chev')+'</a>';
-    return '<button type="button" class="hm-w" '+(x.tap||'')+'>'+inner+svg('chev')+'</button>'; }).join('')+'</div>';
+  else h+=waitRows(w.slice(0,5));
   var team=[
     ['pto', cnt('pto'), ptoN? ptoN+(isOffice()?' to approve':' waiting') : 'Nothing waiting'],
     ['hiring', cnt('hiring'), [newApps?newApps+' new':'', ivN?ivN+' to confirm':''].filter(Boolean).join(' · ')||'Caught up'],
@@ -1194,12 +1204,15 @@ function listHtml(items, emptyText){
 function inbox(){
   if(S.filter!=='all' && S.filter!=='needs') S.filter='all';
   var f=pfApply(feed(),'inbox').filter(function(x){ return inFilter(x,S.filter); });
+  // Home's "Waiting on you" rows that aren't inbox items (schedules, overtime): list them under Needs me too, so the two agree.
+  var extra=S.filter==='needs' ? pfApply(waitTasks([]).filter(function(x){ return x.kind!=='print'; }).map(function(x){ return Object.assign({center:x.c},x); }),'inbox') : [];
   var anyUnread=feed().some(function(x){ return x.unread; });
   return headRow('Inbox')+
     '<div class="chips" role="group" aria-label="Show">'+FILTERS.slice(0,2).map(function(c){ return '<button type="button" data-filter="'+c[0]+'" aria-pressed="'+(S.filter===c[0])+'">'+c[1]+'</button>'; }).join('')+
     (anyUnread?'<button type="button" class="link ibread" data-readall="1">Mark all read</button>':'')+'</div>'+
     (S.filter==='needs'||S.filter==='all'?signBanners(false):'')+
-    (f.length || !signList(true).length || S.filter!=='needs' ? inboxSections(f, S.filter==='needs'?'Nothing is waiting on you.':'Nothing here from the last 45 days.') : '');
+    (extra.length?'<div style="margin-top:14px">'+waitRows(extra)+'</div>':'')+
+    (f.length || !(signList(true).length || extra.length) || S.filter!=='needs' ? inboxSections(f, S.filter==='needs'?'Nothing is waiting on you.':'Nothing here from the last 45 days.') : '');
 }
 // Inbox in sections, one per area (like the alert stacks on a phone): an area with something new floats to the top,
 // shows its newest 3, and "Show more" opens the rest. Team members first, then Families, like Home.
