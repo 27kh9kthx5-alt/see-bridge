@@ -646,7 +646,7 @@ function refresh(quiet){
 // Everything else (new applicants, overtime, PTO heads-ups for managers…) keeps it until you open it.
 function myStepsLeft(x){
   if(!x.steps || x.done) return false;
-  var defs=(S.data && S.data.checklists || {})[x.steps]; if(!defs || !defs.length) return true;
+  var defs=x.defs || (S.data && S.data.checklists || {})[x.steps]; if(!defs || !defs.length) return true;
   var c=x.checks||{}, office=isOffice();
   return defs.some(function(d){ if(d.office && !office) return false;
     return d.subs ? d.subs.some(function(b){ return !c[d.k+'.'+b.k]; }) : !c[d.k]; });
@@ -1158,7 +1158,7 @@ function overtimeView(){
 function shortDay(at){ return new Date(at).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
 function isOpen(x){ return S.open[x.id]!==undefined ? S.open[x.id] : (S.view==='list' && !x.done); }
 function checklistHtml(x){
-  var defs=(S.data.checklists||{})[x.steps]||[], c=x.checks||{}, office=isOffice();
+  var defs=x.defs||(S.data.checklists||{})[x.steps]||[], c=x.checks||{}, office=isOffice();
   var row=function(key,label,off){ var v=c[key], locked=off&&!office;
     return '<button type="button" class="ck'+(v?' on':'')+'" data-check="'+esc(key)+'" data-id="'+esc(x.id)+'" aria-pressed="'+(v?'true':'false')+'"'+(locked?' disabled':'')+'><span class="bx">'+(v?svg('check','#fff'):'')+'</span><span class="cl">'+esc(label)+(v?'<small>'+esc(v.by)+' · '+esc(shortDay(v.at))+'</small>':locked?'<small>Brent or Chelsea</small>':'')+'</span></button>'; };
   return '<div class="cks">'+defs.map(function(s){
