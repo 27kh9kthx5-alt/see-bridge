@@ -187,10 +187,11 @@ h1.hd{margin:4px 0 0}
 .back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--blue);font-size:17px;cursor:pointer;padding:6px 0;min-height:44px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;max-width:calc(100% - 32px);z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #d8d8dd;padding:6px env(safe-area-inset-right,0px) calc(env(safe-area-inset-bottom) + 6px) env(safe-area-inset-left,0px);z-index:40}
-nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--sub);font-size:11px;font-weight:500;min-width:72px;min-height:48px;cursor:pointer}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--sub);font-size:11px;font-weight:500;flex:1;max-width:120px;min-width:0;padding:1px 2px;min-height:48px;cursor:pointer}
+#dock-menu .ctrdim{z-index:39}.ctrmenu.dkm{position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom) + 70px);left:max(calc(env(safe-area-inset-left,0px) + 8px),calc(env(safe-area-inset-left,0px) + (100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))*.3 - 110px))}#nav-plus[aria-expanded=true]{color:var(--blue)}
 nav button[aria-current=page]{color:var(--blue);font-weight:600}
 nav svg{width:24px;height:24px}
-nav .badge{top:-2px;right:14px}
+nav .badge{top:-2px;right:auto;left:calc(50% + 3px)}
 .set{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .set:last-child{border-bottom:0}
 .set .grow{flex:1;min-width:0}
@@ -578,10 +579,13 @@ tr.sc-open .sc-cell.sc-chg .sc-chip.sc-chip:not(.sc-other):not(.sc-timeoff),.sc-
 <body>
 <div id="wrap"><div id="view"></div><div id="embed-hiring" class="hidden"></div><div id="embed-pto" class="hidden"></div><div id="embed-onboard" class="hidden"></div></div>
 <nav id="nav" class="hidden" aria-label="SEE Bridge">
+  <button type="button" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.900-3.900"/></svg>Search</button>
+  <button type="button" id="nav-plus" data-plus="1" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</button>
   <button type="button" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>Home</button>
   <button type="button" data-tab="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Inbox<span id="nav-badge" class="badge hidden"></span></button>
   <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
 </nav>
+<div id="dock-menu"></div>
 <script>
 (function(){
 var API = window.SEE_FORM_ENDPOINT || 'https://www.see.school/_functions/seeForm';
@@ -639,7 +643,7 @@ function apply(r){
   setTimeout(signFetch, 0);
   (r.feed||[]).forEach(function(x){ if(x.kind==='term' && x.id.indexOf('toc:')===0) x.kind='termcare'; });
   S.data=r; S.prefs=r.prefs;
-  var ib=document.querySelector('nav [data-tab=inbox]'); if(ib) ib.classList.toggle('hidden', !!r.staff);
+  ['inbox','search'].forEach(function(k){ var ib=document.querySelector('nav [data-tab='+k+']'); if(ib) ib.classList.toggle('hidden', !!r.staff); });
   navBadge();
   return true;
 }
@@ -710,6 +714,7 @@ function setView(v, arg){
   var tab = v==='list'||v==='overtime'||v==='sched'||v==='emp'||emb ? 'home' : (v==='users'||v==='useredit'||v==='password') ? 'settings' : v;
   Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){ if(b.getAttribute('data-tab')===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   if(v==='hiring') openEmbed('hiring'); else if(v==='ptoadmin') openEmbed('pto'); else if(v==='onboardform') openEmbed('onboard'); else render();
+  dockMenu();
   if(v==='sched' && (!S.sc || !S.sc.data) && !(S.sc && S.sc.busy)) scLoad();
   window.scrollTo(0,0);
 }
@@ -718,7 +723,7 @@ var CENTER_COLOR={all:'#D1D1D6',SF:'#0B6BEB',BV:'#40B549'};  // SEE is a light g
 function paintCenter(){ var c=!S.data?'all':(S.data.role==='ALL'?S.center:S.data.role), see=!(c==='SF'||c==='BV'), r=document.documentElement.style;
   r.setProperty('--c-main', see?'#E5E5EA':CENTER_COLOR[c]); r.setProperty('--c-on', see?'#3a3a3f':'#fff'); }
 function render(){
-  var v=$('view'); paintCenter();
+  var v=$('view'); paintCenter(); dockMenu();
   if(!S.data){ v.innerHTML='<div class="empty"><span class="spin"></span> Loading…</div>'; return; }
   if(S.data.staff && ['inbox','list','users','useredit','overtime','sched','search','orient','emp'].indexOf(S.view)>=0) S.view='home';
   if(S.view==='home') v.innerHTML=S.data.staff?myView():home();
@@ -1000,6 +1005,12 @@ function orClick(t){ var a=t.getAttribute('data-or'), L=OR_LESSON;
   if(a==='hz'){ S.or.found[+t.getAttribute('data-i')]=true; render(); return; }
 }
 function orientView(){ return orView(); }
+// The dock's + button: its menu opens just above the dock, on any page. No + for people who can't start anything (staff, some managers).
+function dockMenu(){
+  var pm=S.data&&!S.data.staff?plusMenuItems():[], b=$('nav-plus'), m=$('dock-menu'), open=!!S.plusMenu&&pm.length>0; if(!b||!m) return;
+  b.classList.toggle('hidden',!pm.length); b.setAttribute('aria-expanded',String(open));
+  m.innerHTML=open?'<button type="button" class="ctrdim" data-ctrclose="1" aria-label="Close"></button><div class="ctrmenu dkm" role="menu">'+pm.map(function(x){ return '<button type="button" role="menuitem" '+x[0]+'>'+svg('plus')+'<span>'+x[1]+'</span></button>'; }).join('')+'</div>':'';
+}
 function plusMenuItems(){ var a=[];
   if(issuer()&&can('pto')) a.push(['data-go="ptoadmin"','Issue PTO']);
   if(can('hiring')) a.push(['data-go="hiring-jobs"','Post a job']);
@@ -1030,12 +1041,7 @@ function home(){
   var newApps=f.filter(function(x){ return x.kind==='hiring' && x.unread && x.id.indexOf('app:')===0; }).length;
   var openN=function(k){ return f.filter(function(x){ return x.kind===k && x.steps && !x.done; }).length; };
   var d=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
-  var pm=plusMenuItems();
-  var h='<div class="top" style="align-items:center"><div class="eyebrow">'+esc(d)+'</div><span class="hm-btns">'+
-    '<button type="button" class="round" data-go="search" aria-label="Search">'+svg('search')+'</button>'+
-    (pm.length?'<span class="hdt"><button type="button" class="round" data-plus="1" aria-haspopup="menu" aria-expanded="'+!!S.plusMenu+'" aria-label="New">'+svg('plus')+'</button>'+
-      (S.plusMenu?'<button type="button" class="ctrdim" data-ctrclose="1" aria-label="Close"></button><div class="ctrmenu" role="menu" style="left:auto;right:0">'+pm.map(function(m){ return '<button type="button" role="menuitem" '+m[0]+'>'+svg('plus')+'<span>'+m[1]+'</span></button>'; }).join('')+'</div>':'')+'</span>':'')+
-    '</span></div>'+pageHead('Bridge',true)+ticker()+signBanners(true);
+  var h='<div class="top"><div class="eyebrow">'+esc(d)+'</div></div>'+pageHead('Bridge',true)+ticker()+signBanners(true);
   if(PUSH.ask) h+='<div class="ask"><span class="ico" style="background:var(--blue)">'+svg('bell','#fff')+'</span><div class="grow"><b>Alerts for this phone</b>One tap to turn on.</div><button type="button" class="pill go" data-push="on">Turn on</button><button type="button" class="link" data-push="later" aria-label="Not now">Not now</button></div>';
   // Waiting on you: a short list (first 5), each with its action right there.
   var w=waitTasks(needs);
