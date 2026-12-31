@@ -579,7 +579,7 @@ tr.sc-open .sc-cell.sc-chg .sc-chip.sc-chip:not(.sc-other):not(.sc-timeoff),.sc-
 <div id="wrap"><div id="view"></div><div id="embed-hiring" class="hidden"></div><div id="embed-pto" class="hidden"></div><div id="embed-onboard" class="hidden"></div></div>
 <nav id="nav" class="hidden" aria-label="SEE Bridge">
   <button type="button" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>Home</button>
-  <button type="button" data-tab="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z"/></svg>Inbox<span id="nav-badge" class="badge hidden"></span></button>
+  <button type="button" data-tab="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Inbox<span id="nav-badge" class="badge hidden"></span></button>
   <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
 </nav>
 <script>
@@ -1030,12 +1030,12 @@ function home(){
   var newApps=f.filter(function(x){ return x.kind==='hiring' && x.unread && x.id.indexOf('app:')===0; }).length;
   var openN=function(k){ return f.filter(function(x){ return x.kind===k && x.steps && !x.done; }).length; };
   var d=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
-  var n=f.filter(badgeOn).length, pm=plusMenuItems();
+  var pm=plusMenuItems();
   var h='<div class="top" style="align-items:center"><div class="eyebrow">'+esc(d)+'</div><span class="hm-btns">'+
     '<button type="button" class="round" data-go="search" aria-label="Search">'+svg('search')+'</button>'+
     (pm.length?'<span class="hdt"><button type="button" class="round" data-plus="1" aria-haspopup="menu" aria-expanded="'+!!S.plusMenu+'" aria-label="New">'+svg('plus')+'</button>'+
       (S.plusMenu?'<button type="button" class="ctrdim" data-ctrclose="1" aria-label="Close"></button><div class="ctrmenu" role="menu" style="left:auto;right:0">'+pm.map(function(m){ return '<button type="button" role="menuitem" '+m[0]+'>'+svg('plus')+'<span>'+m[1]+'</span></button>'; }).join('')+'</div>':'')+'</span>':'')+
-    '<button type="button" class="round" data-go="inbox" aria-label="Inbox, '+n+' new">'+svg('bell')+(n?'<span class="badge">'+(n>99?'99+':n)+'</span>':'')+'</button></span></div>'+pageHead('Bridge',true)+ticker()+signBanners(true);
+    '</span></div>'+pageHead('Bridge',true)+ticker()+signBanners(true);
   if(PUSH.ask) h+='<div class="ask"><span class="ico" style="background:var(--blue)">'+svg('bell','#fff')+'</span><div class="grow"><b>Alerts for this phone</b>One tap to turn on.</div><button type="button" class="pill go" data-push="on">Turn on</button><button type="button" class="link" data-push="later" aria-label="Not now">Not now</button></div>';
   // Waiting on you: a short list (first 5), each with its action right there.
   var w=waitTasks(needs);
